@@ -59,4 +59,3 @@ python -m http.server 8000 --directory docs
 
 - **Live URL:** https://harishletsgo.github.io/fuzzypaper/
 - **Publishing Source:** `main` branch → `/docs` folder
-- **Custom Domain (CNAME):** To map a subdomain (e.g., `fuzzy.yourdomain.com`), add a `CNAME` DNS record pointing to `harishletsgo.github.io` (without `https://` or `/fuzzypaper`), then enter the custom domain in **Settings → Pages → Custom domain** and enable **Enforce HTTPS**.
