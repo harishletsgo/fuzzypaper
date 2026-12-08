@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const s = localStorage.getItem("color-scheme");
+      if (s === "light" || s === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch (_) {}
+  </script>
+  <title>Triadic Contextual Branching &amp; Fuzzy C-Means on Matthew 5:3–12 | 2013 → 2026 Technical Yellowpaper</title>
+  <meta name="description" content="A cleaned 2026 technical yellowpaper reconstructing and stress-testing Rajkumar, Devadoss, &amp; Prasanna (IJARCSSE, Oct. 2013) with spherical embeddings, anisotropy correction, matched-topology null tests, triadic ablation, and a 2013–2026 NLP timeline.">
+
+  <!-- Editorial & Technical Fonts (with instant system-font fallbacks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+
+  <!-- KaTeX for publication-grade mathematical typesetting -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="#paper-title" class="skip-link visually-hidden">Skip to main content</a>
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#paper-title" class="brand-mark">
+        <span class="brand-badge">YP · 2013→2026</span>
+        <span>Contextual Branching &amp; Triadic FCM</span>
+      </a>
+      <div class="header-actions">
+        <nav class="header-nav" aria-label="Quick sections">
+          <a href="#timeline">Timeline</a>
+          <a href="#formalization">Math</a>
+          <a href="#anisotropy">Audit</a>
+          <a href="#explorer">Explorer</a>
+          <a href="#ablation">Ablation</a>
+          <a href="#multihop">Multi-Hop</a>
+          <a href="#errata">Errata</a>
+        </nav>
+        <a class="btn" href="./assets/Rajkumar-Devadoss-Prasanna-2013-IJARCSSE.pdf" download>
+          <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>2013 PDF</span>
+        </a>
+        <button type="button" id="theme-toggle" class="btn btn-icon theme-toggle">
+          <span class="icon-moon">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span class="visually-hidden">Switch to dark theme</span>
+          </span>
+          <span class="icon-sun">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <span class="visually-hidden">Switch to light theme</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <aside class="toc-sidebar" aria-label="Document outline">
+      <p class="toc-heading">Yellowpaper Contents</p>
+      <nav aria-label="Table of contents">
+        <ol class="toc-list" id="toc-list">
+          <li><a href="#origin"><span class="toc-num">§1</span>Origin &amp; 2013 Context</a></li>
+          <li><a href="#timeline"><span class="toc-num">§2</span>Impact &amp; 2013–2026 Timeline</a></li>
+          <li><a href="#formalization"><span class="toc-num">§3</span>Formal Specification</a></li>
+          <li><a href="#anisotropy"><span class="toc-num">§4</span>Anisotropy Mirage &amp; Audit</a></li>
+          <li><a href="#explorer"><span class="toc-num">§5</span>Matt. 5:3 Interactive Explorer</a></li>
+          <li><a href="#ablation"><span class="toc-num">§6</span>Triadic Ablation (c=2 vs c=3)</a></li>
+          <li><a href="#multihop"><span class="toc-num">§7</span>Multi-Hop Decay (k=0→3)</a></li>
+          <li><a href="#errata"><span class="toc-num">§8</span>Errata Ledger &amp; 2013 PDF</a></li>
+          <li><a href="#reproducibility"><span class="toc-num">§9</span>Reproducibility &amp; Horizon</a></li>
+        </ol>
+      </nav>
+      <div class="toc-meta-box">
+        <p><strong>Corpus</strong><br>30,290 TSK nodes<br>341,478 directed edges<br>31,102 KJV verses (66 books)</p>
+        <p><strong>Embedding Model</strong><br><code>all-MiniLM-L6-v2</code> (384-d)</p>
+        <p><strong>Fuzzifier</strong><br><code>m = 1.6</code>, <code>tol = 1e-6</code></p>
+      </div>
+    </aside>
+
+    <main>
+      <!-- ==================== MASTHEAD ==================== -->
+      <header class="masthead">
+        <div class="doc-eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>Technical Yellowpaper</span>
+          <span>·</span>
+          <span>Cleaned &amp; AI-Improved 2026 Reconstruction</span>
+          <span>·</span>
+          <span>v2.0 (Dec 2026)</span>
+        </div>
+        <h1 id="paper-title" tabindex="-1">Triadic Contextual Branching &amp; Fuzzy C-Means on the Beatitudes (Matthew 5:3–12)</h1>
+        <p class="subtitle">
+          Formalizing, Stress-Testing, and Situating the October 2013 IJARCSSE Architecture Across Thirteen Years of Embeddings, Graph Reasoning, and GraphRAG
+        </p>
+
+        <dl class="meta-grid">
+          <div class="meta-item">
+            <dt>Original 2013 Paper</dt>
+            <dd>A. Rajkumar, A. Victor Devadoss, <strong>N.D.P. Harish Prasanna</strong><br><em>IJARCSSE</em>, Vol. 3, Issue 10, Oct 2013, pp. 611–616</dd>
+          </div>
+          <div class="meta-item">
+            <dt>2026 Reconstruction</dt>
+            <dd><strong>N.D.P. Harish Prasanna</strong><br>Cleaned AI-assisted mathematical formalization, empirical audit &amp; open code</dd>
+          </div>
+          <div class="meta-item">
+            <dt>Data &amp; Computation</dt>
+            <dd>OpenBible / TSK Cross-Reference Graph (341,478 edges) · 66-book Public-Domain KJV · 10,201 embedded verses</dd>
+          </div>
+          <div class="meta-item">
+            <dt>Epistemic Scope</dt>
+            <dd>Measures <em>intra-corpus structural &amp; semantic cohesion</em>—not metaphysical or apologetic truth claims</dd>
+          </div>
+        </dl>
+
+        <div class="masthead-cta">
+          <a class="btn btn-primary" href="#explorer">Explore Matthew 5:3 Graph</a>
+          <a class="btn" href="./assets/Rajkumar-Devadoss-Prasanna-2013-IJARCSSE.pdf" download>Download Original 2013 PDF (541 KB)</a>
+          <a class="btn" href="#timeline">View 2013–2026 Timeline</a>
+          <a class="btn" href="#errata">Read 2013→2026 Errata Ledger</a>
+        </div>
+      </header>
+
+      <!-- ==================== ABSTRACT & KEY FINDINGS ==================== -->
+      <section class="abstract-box" aria-labelledby="abstract-heading">
+        <p class="abstract-label" id="abstract-heading">Executive Abstract</p>
+        <p>
+          In October 2013—the same year dense neural word vectors first entered mainstream NLP—Rajkumar, Devadoss, and Prasanna proposed analyzing the Beatitudes (Matthew 5:3–12) by splitting each verse into a triadic structure (<em>Input</em> premise, <em>Output</em> promise, and <em>Hidden</em> mediating concepts), expanding each layer across the Bible’s historical cross-reference network (<em>Contextual Branching</em>), and quantifying thematic cohesion via Fuzzy C-Means (FCM) clustering. Produced during a one-week undergraduate sprint and compressed into a six-page journal summary, the 2013 manuscript captured an intuitive proto-GraphRAG architecture while leaving its vectorization mapping, distance metric, and null baselines under-specified.
+        </p>
+        <p>
+          This yellowpaper republishes the core 2013 architecture in cleaned, mathematically rigorous 2026 form—replacing surface lexical chains with 384-dimensional spherical embeddings (<code>all-MiniLM-L6-v2</code>) over the full 30,290-node Treasury of Scripture Knowledge (TSK) graph and 31,102-verse KJV corpus. Crucially, we apply strict statistical hardening: uncovering and eliminating an <strong>anisotropy mirage</strong> (where raw KJV 30-verse random centroids share <code>0.9205</code> cosine similarity), validating the Beatitudes against 500 matched-topology random graph branches per verse, ablating dyadic ($c=2$) against triadic ($c=3$) partitions, and characterizing multi-hop semantic dilution across $k \in \{0, 1, 2, 3\}$ graph hops.
+        </p>
+      </section>
+
+      <div class="kpi-grid" aria-label="Headline empirical results">
+        <article class="kpi-card">
+          <div class="kpi-tag">Discovery 1 · Anisotropy Audit</div>
+          <div class="kpi-value danger">0.9205 → 0.0122</div>
+          <p class="kpi-desc">Random 30-verse KJV centroids collapse to <code>0.9205</code> cosine similarity in raw space; corpus mean-centering restores a true <code>0.0122</code> null floor.</p>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-tag">Discovery 2 · Dual Structure</div>
+          <div class="kpi-value output">8/10 Coupled · +9.01σ Sep</div>
+          <p class="kpi-desc">8 of 10 Beatitudes beat matched TSK nulls (p &lt; 0.03), while paradoxical verses like <code>Matt.5.3</code> separate OT/NT clusters at <strong>+9.01σ</strong> (p &lt; 0.001).</p>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-tag">Discovery 3 · Hidden Bridge</div>
+          <div class="kpi-value accent">8/10 Wins · p = 0.0278</div>
+          <p class="kpi-desc">Unconstrained FCM prefers c=2 spatially (V<sub>XB</sub> 1.399 vs 1.924), yet the Hidden Layer acts as a significant <strong>geodesic midpoint bridge</strong> (t = 2.62).</p>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-tag">Discovery 4 · Goldilocks Radius</div>
+          <div class="kpi-value input">k = 1 Hop Peak</div>
+          <p class="kpi-desc">Expanding past 1 hop triggers small-world graph oversmoothing: separation margin collapses from <code>0.369</code> (k=0) and <code>0.195</code> (k=1) to <code>0.019</code> (k=3).</p>
+        </article>
+      </div>
+
+      <!-- ==================== §1 ORIGIN STORY ==================== -->
+      <section class="yp-section" id="origin">
+        <h2><span class="sec-num">§1</span>Origin Story &amp; The 2013 Prototype</h2>
+        <div class="prose-col">
+          <p>
+            Before evaluating the 2013 paper against 2026 standards, its historical engineering constraints deserve clear documentation. The original study—<em>Analysis of The Beatitudes (Happiness) from The Holy Bible using Fuzzy Clustering based on Contextual Branching of Artificial Neural Networks</em>—was conceptualized, formulated, implemented in Python, and written in LaTeX during a <strong>one-week undergraduate sprint</strong> in October 2013 at Hindustan University (Chennai, India), alongside a 40-hour/week campus coursework load.
+          </p>
+          <p>
+            Computation ran locally on a consumer 2010 HCL Pentium laptop (₹30,000) manually upgraded to <strong>32 GB of RAM</strong> specifically to hold the biblical text corpus, synonym chains, and fuzzy partition matrices in memory without cloud GPUs or modern vector databases. As a Hindu undergraduate collaborating with a pastor and mathematics faculty advisor, the student author deliberately framed the prose in pastoral vernacular (e.g., adopting the co-authors’ "Ten Commandments" framing for Matthew 5:3–12 and Section VI’s apologetics register) while the journal’s MS Word re-typesetting stripped out the underlying Python vectorization pipeline and introduced several typographical artifacts.
+          </p>
+          <div class="callout finding">
+            <p class="callout-title">Core Idea Preserved in This Yellowpaper</p>
+            <p>
+              Strip away the metaphorical "Artificial Neural Network" label and the devotional register, and a surprisingly durable computer-science hypothesis remains: <strong>a closed corpus’s human-curated cross-reference graph can be expanded into local semantic neighborhoods (<em>Contextual Branching</em>) and partitioned softly (<em>Fuzzy C-Means</em>) to measure whether an aphorism’s premise and promise form a structurally coherent, latent-bridged semantic relationship.</strong>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== §2 TIMELINE & IMPACT ==================== -->
+      <section class="yp-section" id="timeline">
+        <h2><span class="sec-num">§2</span>Historical Impact &amp; The 2013–2026 NLP Timeline</h2>
+        <div class="prose-col">
+          <p>
+            Placing <strong>October 2013</strong> on a verified publication timeline reveals why several intuitions inside the original paper feel strikingly familiar to 2026 AI engineers—and where formal theory subsequently diverged from the 2013 metaphors. Every date below has been verified against primary arXiv v1 deposits and conference proceedings.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter timeline milestones">
+          <button type="button" class="pill-btn" data-tl-filter="all" aria-pressed="true">All Milestones (19)</button>
+          <button type="button" class="pill-btn" data-tl-filter="foundation" aria-pressed="false">Pre-2013 Foundations</button>
+          <button type="button" class="pill-btn" data-tl-filter="anchor" aria-pressed="false">2013 Inflection</button>
+          <button type="button" class="pill-btn" data-tl-filter="embed" aria-pressed="false">Embeddings &amp; NLI</button>
+          <button type="button" class="pill-btn" data-tl-filter="graph" aria-pressed="false">Graphs &amp; GraphRAG</button>
+        </div>
+
+        <div class="timeline-track" id="timeline-track"></div>
+
+        <h3>Concept Translation Matrix: 2013 Intuitions vs. Modern Formalisms</h3>
+        <div class="prose-col">
+          <p>
+            Honest retrospective writing requires distinguishing between <em>anticipating a problem shape</em> and <em>inventing the formal solution</em>. The table below maps each mechanism in Rajkumar et al. (2013) to the modern literature that formalized it—highlighting both what held up and what required replacement.
+          </p>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="cap-translation" class="table-wrapper responsive-stack">
+          <table>
+            <caption id="cap-translation">Table 1 — Conceptual Lineage: 2013 Beatitudes Architecture Mapped to 2013–2026 Formal Literature</caption>
+            <thead>
+              <tr>
+                <th scope="col">2013 Mechanism</th>
+                <th scope="col">What It Actually Did</th>
+                <th scope="col">Modern Equivalent &amp; Formal Date</th>
+                <th scope="col">2026 Verdict</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Contextual Branching</th>
+                <td data-label="2013 Behavior">Expanded premise/promise tags along Bible cross-reference pointers into book-grouped trees (p. 614).</td>
+                <td data-label="Modern Formalism">Knowledge-graph ego-subgraph expansion; <strong>QA-GNN</strong> (Apr 2021), <strong>GraphRAG</strong> (Apr 2024).</td>
+                <td data-label="2026 Verdict"><span class="val-sig">Validated (at k=1 hop)</span> — 1-hop TSK branching enriches context 5×; k ≥ 2 suffers GNN oversmoothing.</td>
+              </tr>
+              <tr>
+                <th scope="row">Lexical Chaining &amp; Polarity Filtering</th>
+                <td data-label="2013 Behavior">Removed connector stop-words (<em>in, of, to, his</em>) and built synonym chains citing Silber &amp; McCoy (2002).</td>
+                <td data-label="Modern Formalism"><strong>Word2Vec</strong> (Jan 2013) → <strong>BERT</strong> (Oct 2018) → <strong>Sentence-BERT</strong> (Aug 2019) + mean-centering (Sep 2019).</td>
+                <td data-label="2026 Verdict"><span class="val-accent">Upgraded</span> — Dense embeddings capture abstract theological bridges that surface synonyms missed, once KJV anisotropy is removed.</td>
+              </tr>
+              <tr>
+                <th scope="row">Triadic Input / Hidden / Output "ANN"</th>
+                <td data-label="2013 Behavior">Partitioned each Beatitude into Condition → Latent Bridge → Promise without neural weights or backprop.</td>
+                <td data-label="Modern Formalism"><strong>TransE</strong> relation bridges (Dec 2013), <strong>SNLI</strong> entailment (Aug 2015), <strong>Chain-of-Thought</strong> bridges (Jan 2022).</td>
+                <td data-label="2026 Verdict"><span class="val-accent">Reframed</span> — Not a parameterized ANN and not a 3rd spatial cluster; acts empirically as a <em>geodesic midpoint mediator</em> (p = 0.0278).</td>
+              </tr>
+              <tr>
+                <th scope="row">Fuzzy C-Means Soft Partitioning</th>
+                <td data-label="2013 Behavior">Assigned continuous memberships w<sub>ik</sub> ∈ [0,1] across branched clusters (Bezdek, 1981).</td>
+                <td data-label="Modern Formalism">Spherical cosine FCM on unit hypersphere S<sup>d-1</sup> with Bezdek V<sub>PC</sub><sup>*</sup>, V<sub>PE</sub><sup>*</sup> &amp; Xie-Beni V<sub>XB</sub>.</td>
+                <td data-label="2026 Verdict"><span class="val-sig">Enduring Fit</span> — Soft memberships capture poetic overlap across OT/NT verses far better than hard k-means.</td>
+              </tr>
+              <tr>
+                <th scope="row">"Contextual Perfectness" Claim</th>
+                <td data-label="2013 Behavior">Interpreted <code>0.72332</code> as proof of biblical authenticity without a random-pair null hypothesis.</td>
+                <td data-label="Modern Formalism">Matched-topology graph permutation tests &amp; label-shuffle p-values.</td>
+                <td data-label="2026 Verdict"><span class="val-warn">Scoped Strictly</span> — Measures <em>intra-corpus thematic coherence</em> inside TSK+KJV; never proves metaphysical truth.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== §3 FORMAL MATHEMATICAL SPECIFICATION ==================== -->
+      <section class="yp-section" id="formalization">
+        <h2><span class="sec-num">§3</span>Formal Mathematical Specification (2026 Cleaned Form)</h2>
+        <div class="prose-col">
+          <p>
+            The primary technical omission of the 2013 manuscript was the missing mathematical bridge between discrete scripture cross-reference trees and the continuous vector inputs $x_i \in \mathbb{R}^d$ required by Fuzzy C-Means. Below is the complete, self-contained specification implemented in <code>experiments.py</code>.
+          </p>
+        </div>
+
+        <div class="math-card">
+          <div class="math-card-head">
+            <span class="math-card-title">1. Weighted Contextual Branching Operator</span>
+            <span class="math-eq-id">Eq. (1)</span>
+          </div>
+          <div class="math-body">
+            $$\mathcal{B}_k(S;\, G, b) \;=\; \bigcup_{h=0}^{k} F_h, \qquad F_0 = S, \qquad F_{h} = \bigcup_{u \in F_{h-1}} \operatorname{Top}_{b}\!\Big(\{v \in N_G(u) \setminus \textstyle\bigcup_{j < h} F_j\}\,,\; \omega(u, v)\Big)$$
+          </div>
+          <p class="math-note">
+            Given the Treasury of Scripture Knowledge cross-reference graph $G = (V, E, \omega)$ with community relevance weights $\omega(u, v) \ge 1$, seed set $S \subset V$, hop depth $k \in \{0,1,2,3\}$, and per-node fan-out budget $b$, contextual branching deterministically expands each Beatitude’s Input seeds $S_{\text{in}}$, Output seeds $S_{\text{out}}$, and root verse $\{r_i\}$ into a deduplicated verse pool $P_i = \mathcal{B}_k(S_{\text{in}}) \cup \mathcal{B}_1(\{r_i\}) \cup \mathcal{B}_k(S_{\text{out}})$.
+          </p>
+        </div>
+
+        <div class="math-card">
+          <div class="math-card-head">
+            <span class="math-card-title">2. Anisotropy-Corrected Spherical Embedding Map</span>
+            <span class="math-eq-id">Eq. (2)</span>
+          </div>
+          <div class="math-body">
+            $$\mu_{\mathcal{C}} = \frac{1}{|R|}\sum_{v \in R} \phi(v), \qquad \tilde{x}_v = \frac{\phi(v) - \mu_{\mathcal{C}}}{\left\|\phi(v) - \mu_{\mathcal{C}}\right\|_2} \in \mathbb{S}^{383}, \qquad d_{\cos}(a, b) = 1 - \langle a, b \rangle$$
+          </div>
+          <p class="math-note">
+            Here $\phi: \text{Text} \to \mathbb{S}^{383}$ is the $L_2$-normalized sentence encoder (<code>all-MiniLM-L6-v2</code>), and $\mu_{\mathcal{C}}$ is the empirical mean vector estimated over $|R| = 1{,}500$ stratified random KJV verses across all 66 books (following Ethayarajh, 2019). Concept anchors $\{a_{\text{in}}, a_{\text{hid}}, a_{\text{out}}\}$ are centered against their modern-English anchor mean $\mu_{\mathcal{A}}$ so both spaces lie on isotropic unit hyperspheres.
+          </p>
+        </div>
+
+        <div class="math-card">
+          <div class="math-card-head">
+            <span class="math-card-title">3. Spherical Cosine Fuzzy C-Means (Restoring the 2013 Exponent $m$)</span>
+            <span class="math-eq-id">Eq. (3)–(5)</span>
+          </div>
+          <div class="math-body">
+            $$J_m(W, C) = \sum_{i=1}^{n}\sum_{k=1}^{c} w_{ik}^{m}\, d_{\cos}(\tilde{x}_i, c_k)^2 \qquad \text{s.t.} \quad \sum_{k=1}^{c} w_{ik} = 1,\;\; w_{ik} \in [0, 1]$$
+            $$c_k^{(t)} = \frac{\sum_{i=1}^{n} \left(w_{ik}^{(t-1)}\right)^{m} \tilde{x}_i}{\left\|\sum_{i=1}^{n} \left(w_{ik}^{(t-1)}\right)^{m} \tilde{x}_i\right\|_2}, \qquad w_{ik}^{(t)} = \left[\sum_{j=1}^{c} \left(\frac{d_{\cos}(\tilde{x}_i, c_k^{(t)})}{d_{\cos}(\tilde{x}_i, c_j^{(t)})}\right)^{\!\frac{2}{m-1}}\right]^{-1}$$
+          </div>
+          <p class="math-note">
+            Note that the 2013 PDF’s Eq. (3) omitted the fuzzifier exponent $m$ in the centroid update; Eq. (4) above restores Bezdek’s exact $w_{ik}^m$ weighting with spherical re-normalization and terminates at exact Frobenius convergence $\|W^{(t)} - W^{(t-1)}\|_F &lt; 10^{-6}$ (rather than averaging intermediate iterations 12, 47, and 89).
+          </p>
+        </div>
+
+        <div class="math-card">
+          <div class="math-card-head">
+            <span class="math-card-title">4. Separation Margin, Validity Indices &amp; Geodesic Bridge Test</span>
+            <span class="math-eq-id">Eq. (6)–(8)</span>
+          </div>
+          <div class="math-body">
+            $$\Delta_{\text{sep}} = \frac{1}{2}\!\left(\frac{1}{|I|}\sum_{i \in I}(w_{i,0} - w_{i,2}) + \frac{1}{|O|}\sum_{j \in O}(w_{j,2} - w_{j,0})\right), \qquad \hat{m}_{IO} = \frac{\hat{c}_{\text{in}} + \hat{c}_{\text{out}}}{\|\hat{c}_{\text{in}} + \hat{c}_{\text{out}}\|_2}, \qquad B_i = \langle \tilde{h}_i, \hat{m}_{IO} \rangle$$
+            $$V_{PC}^{*} = \frac{c\left(\frac{1}{n}\sum_{i,k} w_{ik}^2\right) - 1}{c - 1}, \qquad V_{PE}^{*} = \frac{-\frac{1}{n}\sum_{i,k} w_{ik}\ln w_{ik}}{\ln c}, \qquad V_{XB} = \frac{\sum_{i,k} w_{ik}^m d_{\cos}(\tilde{x}_i, c_k)^2}{n \cdot \min_{j \neq k} d_{\cos}(c_j, c_k)^2}$$
+          </div>
+          <p class="math-note">
+            Unlike the prototype’s <code>in_score = mean(W[in,0] + 0.5*W[in,1])</code> (whose uniform chance baseline is <code>0.50</code>), $\Delta_{\text{sep}}$ has an exact chance baseline of <code>0.00</code>, while $B_i$ tests whether each Beatitude’s Hidden Layer anchor $\tilde{h}_i$ aligns more closely with the empirical Input–Output geodesic midpoint $\hat{m}_{IO}$ than the other 9 Beatitudes’ Hidden Layers.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== §4 ANISOTROPY MIRAGE & HARDENED AUDIT ==================== -->
+      <section class="yp-section" id="anisotropy">
+        <h2><span class="sec-num">§4</span>The Anisotropy Mirage &amp; Hardened 10-Beatitude Audit</h2>
+        <div class="prose-col">
+          <p>
+            A rigorous reconstruction must interrogate its own prototype as aggressively as the 2013 paper. In the initial 2026 script (<code>prog.py</code>), Matthew 5:3 appeared to clear a random baseline at <code>+5.67σ</code> to <code>+6.04σ</code>. When we audited the underlying geometry across 1,500 stratified KJV verses, we uncovered a classic high-dimensional statistical trap: <strong>comparing averaged centroids against single-verse pairs inside an anisotropic domain cone</strong>.
+          </p>
+        </div>
+
+        <figure class="figure-card">
+          <div class="figure-head">
+            <div>
+              <h3 class="figure-title">Figure 1 — The KJV Anisotropy Mirage (1,500-Verse Stratified Audit)</h3>
+              <p class="figure-sub">Why comparing raw centroid cosine similarity against random single-verse pairs artificially inflates Z-scores</p>
+            </div>
+          </div>
+          <div class="aniso-grid" id="anisotropy-visual"></div>
+          <figcaption class="figure-caption">
+            Because King James English shares dense archaic syntax (<em>LORD, unto, thee, shall</em>), the 1,500-verse corpus mean has norm <strong>‖μ<sub>KJV</sub>‖ = 0.5187</strong>. Averaging any 30 completely random KJV verses amplifies that shared cone to <strong>0.9205 ± 0.0127</strong> cosine similarity. Subtracting μ<sub>KJV</sub> (Eq. 2) restores an unbiased null floor of <strong>0.0122 ± 0.1096</strong>.
+          </figcaption>
+        </figure>
+
+        <div class="callout insight">
+          <p class="callout-title">The Structural Duality Revealed After Hardening</p>
+          <p>
+            Once we strip out the KJV anisotropy cone and test every Beatitude against <strong>500 matched-size, 1-hop TSK random branches</strong>, a remarkably clean two-regime taxonomy emerges across Matthew 5:3–12:
+          </p>
+          <ul>
+            <li><strong>Thematically Symmetric Beatitudes</strong> (<code>Matt.5.4</code> Mourn→Comfort, <code>5.6</code> Hunger→Filled, <code>5.7</code> Merciful→Mercy): Input and Output cross-reference neighborhoods strongly <em>converge</em> in semantic space (<code>+3.53σ</code> to <code>+4.92σ</code>, <em>p</em> = 0.002), leaving low spatial separation.</li>
+            <li><strong>Paradoxically Polarized Beatitudes</strong> (<code>Matt.5.3</code> Poor in Spirit→Kingdom, <code>5.5</code> Meek→Earth, <code>5.9</code> Peacemakers→Children of God, <code>5.12</code> Persecuted Prophets→Eternal Reward): Input (Old Testament humility/suffering) and Output (New Testament eschatology) form <em>strongly separated clusters</em> (<code>+4.37σ</code> to <strong>+9.01σ</strong> label-permutation significance, <em>p</em> &lt; 0.001)—explaining why <code>Matt.5.3</code> sits at Rank #1 for Hidden Layer geodesic mediation!</li>
+          </ul>
+        </div>
+
+        <div class="tabs-container" data-tabs="audit-tabs">
+          <div class="tablist" role="tablist" aria-label="10-Beatitude benchmark views">
+            <button type="button" role="tab" id="tab-quadrant" aria-selected="true">Coupling vs. Polarity Quadrant</button>
+            <button type="button" role="tab" id="tab-hardened-table" aria-selected="false">Hardened Table (Centered)</button>
+            <button type="button" role="tab" id="tab-raw-table" aria-selected="false">Prototype Audit (Raw vs. Matched)</button>
+          </div>
+
+          <div role="tabpanel" aria-labelledby="tab-quadrant" tabindex="0">
+            <div class="tabpanel-inner">
+              <figure class="figure-card">
+                <div class="figure-head">
+                  <div>
+                    <h3 class="figure-title">Figure 2 — Semantic Coupling ($Z_{\text{match}}$) vs. Branch Polarity ($Z_{\text{sep}}$)</h3>
+                    <p class="figure-sub">Anisotropy-corrected matched-topology Z-scores across all 10 Beatitudes (Matthew 5:3–12)</p>
+                  </div>
+                </div>
+                <div class="chart-svg-wrap" id="chart-quadrant"></div>
+                <figcaption class="figure-caption">
+                  Horizontal axis: empirical Input–Output centroid similarity relative to 500 matched-size TSK random branches (dashed line at $Z = +1.96$, $p &lt; 0.05$). Vertical axis: disjoint Input-vs-Output FCM separation significance (1,000 label permutations). Circle color indicates whether the Beatitude’s true Hidden Layer ranks in the top half of geodesic bridge alignment.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div role="tabpanel" aria-labelledby="tab-hardened-table" hidden="until-found">
+            <div class="tabpanel-inner">
+              <div tabindex="0" role="region" aria-labelledby="cap-hardened" class="table-wrapper responsive-stack">
+                <table>
+                  <caption id="cap-hardened">Table 2A — Anisotropy-Corrected Hardened 2026 Results (500 Matched TSK Nulls · 1,000 Separation Permutations)</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Verse</th>
+                      <th scope="col">Premise → Promise</th>
+                      <th scope="col" class="num">Pool</th>
+                      <th scope="col" class="num">In (C)</th>
+                      <th scope="col" class="num">Out (C)</th>
+                      <th scope="col" class="num">Z<sub>match</sub></th>
+                      <th scope="col" class="num">p<sub>match</sub></th>
+                      <th scope="col" class="num">Δ<sub>sep</sub></th>
+                      <th scope="col" class="num">Z<sub>sep</sub></th>
+                      <th scope="col" class="num">Bridge Rk</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody-hardened"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div role="tabpanel" aria-labelledby="tab-raw-table" hidden="until-found">
+            <div class="tabpanel-inner">
+              <div tabindex="0" role="region" aria-labelledby="cap-raw" class="table-wrapper responsive-stack">
+                <table>
+                  <caption id="cap-raw">Table 2B — Prototype Audit: How Naive Single-Verse Z-Scores Collapse Under Matched Raw Centroids vs. Centered Embeddings</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Verse</th>
+                      <th scope="col" class="num">Nodes</th>
+                      <th scope="col" class="num">Raw In</th>
+                      <th scope="col" class="num">Raw Out</th>
+                      <th scope="col" class="num">Raw Hid</th>
+                      <th scope="col" class="num">Z<sub>naive</sub> (Mirage)</th>
+                      <th scope="col" class="num">Z<sub>match,raw</sub></th>
+                      <th scope="col" class="num">Z<sub>match,cen</sub></th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody-raw"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== §5 CASE 1 INTERACTIVE EXPLORER ==================== -->
+      <section class="yp-section" id="explorer">
+        <h2><span class="sec-num">§5</span>Case 1 Deep Dive: Interactive Matthew 5:3 Explorer &amp; Seeding Audit</h2>
+        <div class="prose-col">
+          <p>
+            Matthew 5:3 (<em>“Blessed are the poor in spirit: for theirs is the kingdom of heaven”</em>) was the sole fully worked case study in Rajkumar et al. (2013), scoring <code>Input 0.73455</code>, <code>Output 0.86766</code>, <code>Hidden 0.56777</code> (<code>Mean 0.72332</code>). Below, inspect every one of its <strong>184 TSK-branched KJV verses</strong> and <strong>476 cross-reference edges</strong> directly in browser—either projected onto the top two principal components of the anisotropy-corrected embedding sphere, or laid out as a modern reconstruction of the 2013 p. 614 Context Branching trees.
+          </p>
+        </div>
+
+        <figure class="figure-card">
+          <div class="figure-head">
+            <div>
+              <h3 class="figure-title">Figure 3 — Matthew 5:3 Interactive Contextual Branching Explorer</h3>
+              <p class="figure-sub">Click or focus any verse node to inspect its KJV text and converged spherical FCM membership vector <code>[w_In, w_Hid, w_Out]</code></p>
+            </div>
+            <div class="filter-bar" style="margin:0" role="group" aria-label="Explorer display mode">
+              <button type="button" class="pill-btn" data-exp-mode="pca" aria-pressed="true">2D Semantic Sphere (PCA)</button>
+              <button type="button" class="pill-btn" data-exp-mode="tree" aria-pressed="false">2013 Branch Tree View</button>
+            </div>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter Matthew 5:3 nodes">
+            <button type="button" class="pill-btn" data-exp-filter="all" aria-pressed="true">All 184 Nodes</button>
+            <button type="button" class="pill-btn" data-exp-filter="seeds" aria-pressed="false">2013 Seeds Only (29)</button>
+            <button type="button" class="pill-btn" data-exp-filter="ot" aria-pressed="false">Old Testament Only</button>
+            <button type="button" class="pill-btn" data-exp-filter="nt" aria-pressed="false">New Testament Only</button>
+            <button type="button" class="pill-btn" data-exp-filter="ambiguous" aria-pressed="false">High Hidden Bridge (w<sub>H</sub> &gt; 0.30)</button>
+          </div>
+
+          <div class="chart-legend" aria-label="Node color legend">
+            <span class="legend-item"><span class="legend-swatch round" style="background:var(--c-input)"></span>Input Branch (Premise / OT)</span>
+            <span class="legend-item"><span class="legend-swatch round" style="background:var(--c-output)"></span>Output Branch (Promise / NT)</span>
+            <span class="legend-item"><span class="legend-swatch round" style="background:var(--c-hidden)"></span>Root / Overlap Bridge</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--ink-primary)"></span>Converged FCM Centroid (◆)</span>
+          </div>
+
+          <div class="explorer-grid">
+            <div class="explorer-canvas-box" id="case1-explorer-svg"></div>
+            <aside class="verse-inspector" id="verse-inspector" aria-live="polite" aria-label="Selected verse details">
+              <p class="inspector-ref" id="insp-ref">Matt.5.3</p>
+              <div class="inspector-badges" id="insp-badges"></div>
+              <blockquote class="inspector-quote" id="insp-text">Loading verse data…</blockquote>
+              <h4 style="margin-block-start:0">Converged Fuzzy Membership Vector</h4>
+              <div class="membership-bars" id="insp-bars"></div>
+              <p class="figure-caption" id="insp-meta" style="margin-block-start:0.85rem; padding-block-start:0.65rem;"></p>
+            </aside>
+          </div>
+        </figure>
+
+        <h3>Convergence Trajectory: 2013 Iteration Snapshots vs. 2026 Exact Frobenius Stopping</h3>
+        <figure class="figure-card">
+          <div class="figure-head">
+            <div>
+              <h3 class="figure-title">Figure 4 — Matthew 5:3 Exact FCM Convergence (72 Iterations to tol = 10⁻⁶)</h3>
+              <p class="figure-sub">Tracking centered Input/Output scores, branch margin Δ<sub>sep</sub>, and log Frobenius delta alongside the 2013 paper’s 3 snapshots</p>
+            </div>
+          </div>
+          <div class="chart-svg-wrap" id="chart-convergence"></div>
+          <figcaption class="figure-caption">
+            In 2013, the authors reported monotonic convergence across iterations <code>12</code>, <code>47</code>, and <code>89</code> and averaged those snapshots. In 2026, spherical FCM on centered embeddings monotonically expands branch separation from <code>+0.1928</code> (iter 1) to <code>+0.2959</code> (iter 72) while driving Frobenius step change below <code>10⁻⁶</code>.
+          </figcaption>
+        </figure>
+
+        <h3>Seeding Sensitivity Audit: Does Matthew 5:3 Survive Zero Hand-Picked Seeds?</h3>
+        <div class="prose-col">
+          <p>
+            A natural critique of both the 2013 paper and <code>prog.py</code> is that Case 1 used 28 hand-selected branch seeds (17 Input, 11–12 Output) whereas Cases 2–10 used 4+4 seeds. Table 3 audits four progressively stricter seeding regimes—culminating in a <strong>Zero-Seed Pure TSK</strong> run that deletes every manual reference and lets the 1830 cross-reference graph expand blindly from <code>Matt.5.3</code> alone.
+          </p>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="cap-seeding" class="table-wrapper responsive-stack">
+          <table>
+            <caption id="cap-seeding">Table 3 — Case 1 (Matthew 5:3) Seeding Sensitivity Audit (Raw Collapse vs. Anisotropy-Corrected Invariance)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Protocol</th>
+                <th scope="col" class="num">Seeds</th>
+                <th scope="col" class="num">Pool</th>
+                <th scope="col" class="num">Raw In/Out</th>
+                <th scope="col" class="num">Cen In/Out</th>
+                <th scope="col" class="num">Δ<sub>sep</sub></th>
+                <th scope="col" class="num">Bridge</th>
+                <th scope="col">Out &gt; In</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-seeding"></tbody>
+          </table>
+        </div>
+
+        <div class="callout finding">
+          <p class="callout-title">Key Audit Takeaway</p>
+          <p>
+            In raw anisotropic space, the exact 2013 PDF seed list actually <strong>collapses to uniform 0.5000 / 0.5000</strong> memberships! Once corpus mean-centering is applied, <em>all four protocols</em>—including <strong>Zero-Seed Pure TSK</strong>—preserve <code>Output &gt; Input</code>, positive cluster separation (<code>+0.249</code> to <code>+0.317</code>), and strong Hidden Layer geodesic alignment (peaking at <code>+0.3638</code> under zero manual seeds).
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== §6 TRIADIC ABLATION ==================== -->
+      <section class="yp-section" id="ablation">
+        <h2><span class="sec-num">§6</span>Experiment C: Triadic Ablation ($c=2$ vs. $c=3$) — Cluster vs. Bridge</h2>
+        <div class="prose-col">
+          <p>
+            Does adding the 2013 Hidden Layer as a <em>third unsupervised cluster</em> ($c=3$) improve fuzzy partition quality over dyadic Input-vs-Output clustering ($c=2$)? To answer cleanly—and prevent wishful thinking—we compared three configurations across all 10 Beatitudes on centered embeddings: <strong>Dyadic ($c=2$)</strong>, <strong>Triadic True Hidden ($c=3$)</strong>, and a <strong>Shuffled-Hidden Control ($c=3$)</strong> initialized with an unrelated Beatitude’s hidden concepts.
+          </p>
+        </div>
+
+        <div class="tabs-container" data-tabs="ablation-tabs">
+          <div class="tablist" role="tablist" aria-label="Triadic ablation views">
+            <button type="button" role="tab" id="tab-bridge" aria-selected="true">Geodesic Midpoint Bridge (8/10 Wins)</button>
+            <button type="button" role="tab" id="tab-validity" aria-selected="false">Spatial Validity Indices (c=2 vs c=3)</button>
+          </div>
+
+          <div role="tabpanel" aria-labelledby="tab-bridge" tabindex="0">
+            <div class="tabpanel-inner">
+              <figure class="figure-card">
+                <div class="figure-head">
+                  <div>
+                    <h3 class="figure-title">Figure 5 — Geodesic Bridge Validation Across Matthew 5:3–12</h3>
+                    <p class="figure-sub">True Hidden Layer cosine alignment to empirical Input–Output midpoint $\hat{m}_{IO}$ vs. mean of the other 9 Beatitudes’ Hidden Layers</p>
+                  </div>
+                </div>
+                <div class="chart-svg-wrap" id="chart-bridge"></div>
+                <figcaption class="figure-caption">
+                  True Hidden concepts outperform the 9 in-domain theological negatives on <strong>8 of 10 Beatitudes</strong> (mean +0.1142 vs. −0.0109, margin +0.1251; paired <em>t</em> = 2.62, <strong>p = 0.0278</strong>), achieving <strong>Rank #1 out of 10</strong> on <code>Matt.5.3</code>, <code>Matt.5.4</code>, <code>Matt.5.6</code>, and <code>Matt.5.7</code>.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div role="tabpanel" aria-labelledby="tab-validity" hidden="until-found">
+            <div class="tabpanel-inner">
+              <figure class="figure-card">
+                <div class="figure-head">
+                  <div>
+                    <h3 class="figure-title">Figure 6 — Unsupervised Fuzzy Cluster Validity ($c=2$ vs. $c=3$ True vs. $c=3$ Shuffled)</h3>
+                    <p class="figure-sub">Mean normalized Partition Coefficient $V_{PC}^*$, Partition Entropy $V_{PE}^*$, Xie-Beni $V_{XB}$, and Cosine Silhouette across all 10 Beatitudes</p>
+                  </div>
+                </div>
+                <div class="chart-svg-wrap" id="chart-ablation"></div>
+                <figcaption class="figure-caption">
+                  Dyadic $c=2$ outperforms triadic $c=3$ on every spatial compactness metric ($V_{PC}^*$: 0.3072 vs. 0.2774; $V_{XB}$: 1.3990 vs. 1.9240; Silhouette: 0.0967 vs. 0.0803). Tellingly, $c=3$ initialized with true vs. shuffled hidden anchors converges to the <em>exact same attractor</em>.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout insight">
+          <p class="callout-title">Why This Negative Spatial Result Strengthens the Positive Bridge Finding</p>
+          <p>
+            Together, Figures 5 and 6 resolve a 13-year puzzle. In the 2013 paper, the Hidden Layer consistently scored lowest as a cluster (`0.56777` vs. `0.73455` and `0.86766`). Our ablation shows why: <strong>the scripture corpus does not contain a third isolated spatial blob between Input and Output; instead, the Hidden Layer behaves like a TransE relation vector (Bordes et al., Dec. 2013) or geodesic midpoint mediator connecting the two poles.</strong> Unconstrained spatial clustering forgets the hidden anchor, whereas explicit geodesic-midpoint evaluation validates it at <em>p</em> = 0.0278.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== §7 MULTI-HOP DECAY ==================== -->
+      <section class="yp-section" id="multihop">
+        <h2><span class="sec-num">§7</span>Experiment D: Multi-Hop Contextual Branching Decay ($k = 0 \to 3$)</h2>
+        <div class="prose-col">
+          <p>
+            How far should contextual branching walk through a 341,478-edge cross-reference network before semantic focus dissolves? We swept weighted BFS expansion depths $k \in \{0, 1, 2, 3\}$ (top-5 highest-voted neighbors per frontier node) across both the <strong>Directed (outgoing)</strong> and <strong>Undirected</strong> TSK graphs, tracking intra-branch cohesion, Input–Output cluster separation margin $\Delta_{\text{sep}}$, centroid similarity, and cross-branch Jaccard overlap.
+          </p>
+        </div>
+
+        <div class="tabs-container" data-tabs="hop-tabs">
+          <div class="tablist" role="tablist" aria-label="Multi-hop graph directionality">
+            <button type="button" role="tab" id="tab-hop-dir" aria-selected="true">Directed TSK (Outgoing Edges)</button>
+            <button type="button" role="tab" id="tab-hop-undir" aria-selected="false">Undirected TSK (Bidirectional)</button>
+          </div>
+
+          <div role="tabpanel" aria-labelledby="tab-hop-dir" tabindex="0">
+            <div class="tabpanel-inner">
+              <figure class="figure-card">
+                <div class="figure-head">
+                  <div>
+                    <h3 class="figure-title">Figure 7A — Directed Multi-Hop Decay &amp; Small-World Oversmoothing ($k = 0 \to 3$)</h3>
+                    <p class="figure-sub">Mean across all 10 Beatitudes as active pool expands from 11.0 → 55.1 → 201.7 → 345.1 verses</p>
+                  </div>
+                </div>
+                <div class="chart-svg-wrap" id="chart-hop-directed"></div>
+                <figcaption class="figure-caption">
+                  Intra-branch cohesion and branch separation decay monotonically while cross-branch Input–Output cosine climbs artificially from <code>+0.258</code> to <code>+0.775</code> as both branches flood into the same high-degree biblical hubs (Jaccard overlap rises from 0% to 11.8%).
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div role="tabpanel" aria-labelledby="tab-hop-undir" hidden="until-found">
+            <div class="tabpanel-inner">
+              <figure class="figure-card">
+                <div class="figure-head">
+                  <div>
+                    <h3 class="figure-title">Figure 7B — Undirected Multi-Hop Decay ($k = 0 \to 3$)</h3>
+                    <p class="figure-sub">Bidirectional edges accelerate small-world mixing: separation collapses to 0.0189 and I/O cosine hits +0.841 at k=3</p>
+                  </div>
+                </div>
+                <div class="chart-svg-wrap" id="chart-hop-undirected"></div>
+                <figcaption class="figure-caption">
+                  Notice that <strong>k = 1 undirected hop achieves the highest geodesic bridge score (0.1206)</strong> before decaying sharply at k=2 (0.0938) and k=3 (0.0554)—quantifying the exact small-world oversmoothing phenomenon later formalized for GNNs by Li, Han, &amp; Wu (AAAI 2018).
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="cap-multihop" class="table-wrapper responsive-stack">
+          <table>
+            <caption id="cap-multihop">Table 4 — Multi-Hop Decay Summary (Directed vs. Undirected TSK, Mean Across Matthew 5:3–12)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Traversal</th>
+                <th scope="col" class="num">Hops</th>
+                <th scope="col" class="num">Pool</th>
+                <th scope="col" class="num">Cohesion</th>
+                <th scope="col" class="num">Δ<sub>sep</sub></th>
+                <th scope="col" class="num">I/O Cos</th>
+                <th scope="col" class="num">Bridge B</th>
+                <th scope="col" class="num">Overlap</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-multihop"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== §8 TRANSPARENT ERRATA LEDGER & ARCHIVE ==================== -->
+      <section class="yp-section" id="errata">
+        <h2><span class="sec-num">§8</span>Transparent 2013 → 2026 Errata Ledger &amp; Archival PDF</h2>
+        <div class="prose-col">
+          <p>
+            A credible technical retrospective hides nothing. Below is a complete item-by-item ledger documenting every reporting gap, typesetting slip, and statistical correction identified across both the original October 2013 <em>IJARCSSE</em> PDF and the initial 2026 prototype (<code>prog.py</code>).
+          </p>
+        </div>
+
+        <section class="accordion-group" aria-label="2013 and 2026 errata items">
+          <details open>
+            <summary><span class="chip danger">2013 Math</span> Omitted fuzzifier exponent m in Eq. (3) &amp; missing vectorization map</summary>
+            <div class="accordion-body">
+              <p>Page 613 printed the centroid update as $c_k = \frac{\sum_x w_k(x)x}{\sum_x w_k(x)}$ (missing the $w_k(x)^m$ power), even though Eq. (4) used $2/(m-1)$, and omitted the feature map from discrete verses to $\mathbb{R}^d$ and the distance metric $d(\cdot,\cdot)$. Section §3 above restores exact spherical cosine FCM with $w_{ik}^m$ and explicit 384-d embeddings.</p>
+            </div>
+          </details>
+          <details>
+            <summary><span class="chip danger">2013 Framing</span> Metaphorical "Artificial Neural Network" &amp; iteration averaging (12, 47, 89)</summary>
+            <div class="accordion-body">
+              <p>The 2013 paper labeled its Premise / Bridge / Promise triad as Input / Hidden / Output ANN layers without learnable weights, activations, or gradient updates, and averaged three intermediate FCM snapshots (`12, 47, 89`) rather than reporting final converged state $\|W^{(t)} - W^{(t-1)}\|_F &lt; \epsilon$. This yellowpaper reframes the architecture accurately as a <strong>triadic semantic graph with spherical FCM</strong> and reports exact convergence (72 iterations on <code>Matt.5.3</code>).</p>
+            </div>
+          </details>
+          <details>
+            <summary><span class="chip hidden">2013 Typesetting</span> Sprint typos in p. 613 table, p. 614 trees, and p. 615 chart</summary>
+            <div class="accordion-body">
+              <p>Verified directly from the journal PDF: (1) p. 613 Row 1 spells <code>Poor In Sprit</code>; (2) Row 2 maps <code>Mourn</code> to Output <code>Inherit The Earth</code> (copy-pasted from Row 3 instead of <code>Comforted</code>) and misspells <code>Salivation</code> for <code>Salvation</code>; (3) p. 614’s Output tree splits <code>Matthew</code> and <code>Matt</code> into separate branches; (4) p. 614 prints <code>Psalms 72:15</code>, <code>Job 24:5</code>, <code>Mark 4:17</code>, and <code>Luke 4:42</code> (which we audited explicitly in Table 3 alongside corrected parallel verses); (5) p. 615 fits a linear trendline across categorical x-axis indices 1, 2, 3; (6) Section III is spelled <code>PRELEMINARIES</code>.</p>
+            </div>
+          </details>
+          <details>
+            <summary><span class="chip hidden">2013 Register</span> "Ten Commandments" nomenclature &amp; Section VI apologetics</summary>
+            <div class="accordion-body">
+              <p>To align with the pastoral audience and co-authors, the 2013 paper referred to the 8–9 Beatitudes as "The Ten Commandments" (splitting Matthew 5:11–12 to reach $N=10$) and included presuppositional apologetics in Section VI. This 2026 edition preserves the original $N=10$ verse partition for exact continuity while strictly bounding all empirical claims to measurable intra-corpus graph &amp; semantic statistics.</p>
+            </div>
+          </details>
+          <details>
+            <summary><span class="chip input">2026 Audit</span> Prototype bugs caught &amp; fixed between prog.py and experiments.py</summary>
+            <div class="accordion-body">
+              <p>Auditing the initial 2026 reconstruction (<code>prog.py</code>) revealed four issues resolved here: (1) iterating an unsorted Python <code>set</code> (<code>needed_refs</code>) caused slight per-run Z-score drift (`+5.67σ` vs. `+6.04σ`) due to <code>PYTHONHASHSEED</code>; (2) comparing two averaged centroids against two single verses in raw anisotropic space created the <code>0.9205</code> centroid mirage; (3) raw <code>in_score</code> had a non-zero uniform chance floor of <code>0.50</code>; and (4) `hid_score` evaluated the static anchor rather than tracking converged cluster `c1` vs. geodesic midpoint $\hat{m}_{IO}$.</p>
+            </div>
+          </details>
+        </section>
+
+        <div class="archive-grid">
+          <article class="archive-card">
+            <div>
+              <h3>Original 2013 Journal PDF</h3>
+              <p style="font-size:0.88rem; color:var(--ink-secondary)">
+                Unmodified archival PDF as typeset and published by <em>IJARCSSE</em> (Vol. 3, Issue 10, October 2013, pp. 611–616, ISSN 2277-128X, Paper ID <code>V3I10-0217</code>). Hosted directly in this repository for transparent side-by-side verification.
+              </p>
+            </div>
+            <div>
+              <a class="btn btn-primary" href="./assets/Rajkumar-Devadoss-Prasanna-2013-IJARCSSE.pdf" download>Download Archival 2013 PDF (541 KB)</a>
+            </div>
+          </article>
+
+          <article class="archive-card">
+            <div>
+              <h3>BibTeX Citations</h3>
+              <pre id="bibtex-block" style="margin:0.5rem 0; font-size:0.76rem"><code>@article{rajkumar2013beatitudes,
+  author  = {Rajkumar, A. and Devadoss, A. Victor and Prasanna, N. D. P. Harish},
+  title   = {Analysis of The Beatitudes (Happiness) from The Holy Bible using Fuzzy Clustering based on Contextual Branching of Artificial Neural Networks},
+  journal = {International Journal of Advanced Research in Computer Science and Software Engineering (IJARCSSE)},
+  volume  = {3},
+  number  = {10},
+  pages   = {611--616},
+  month   = oct,
+  year    = {2013},
+  issn    = {2277-128X}
+}
+
+@misc{prasanna2026beatitudes_yp,
+  author  = {Prasanna, N. D. P. Harish},
+  title   = {Triadic Contextual Branching \& Fuzzy C-Means on Matthew 5:3--12: A 2026 Cleaned Reconstruction, Anisotropy Audit, and NLP Timeline Yellowpaper},
+  year    = {2026},
+  month   = dec,
+  note    = {AI-assisted reconstruction and empirical stress-test of Rajkumar et al. (IJARCSSE, 2013)}
+}</code></pre>
+            </div>
+            <div>
+              <button type="button" class="btn" id="copy-bibtex-btn">Copy BibTeX</button>
+              <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== §9 REPRODUCIBILITY & HORIZON ==================== -->
+      <section class="yp-section" id="reproducibility">
+        <h2><span class="sec-num">§9</span>Reproducibility, Hardware Contrast &amp; Future Horizon</h2>
+        <div class="prose-col">
+          <p>
+            Every chart, table, p-value, and interactive verse coordinate on this page is generated deterministically from a single JSON artifact (<code>docs/data/results.json</code>) produced by <code>experiments.py</code>, while the initial 2026 prototype (<code>prog.py</code>) remains preserved verbatim in the repository.
+          </p>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="cap-hardware" class="table-wrapper responsive-stack">
+          <table>
+            <caption id="cap-hardware">Table 5 — Thirteen-Year Computational Contrast (October 2013 vs. December 2026)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Dimension</th>
+                <th scope="col">October 2013 Sprint</th>
+                <th scope="col">December 2026 Yellowpaper Suite</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Hardware</th>
+                <td data-label="2013">2010 HCL Pentium laptop (₹30,000), Windows 7, upgraded to 32 GB RAM</td>
+                <td data-label="2026">Apple Silicon Mac, Python 3.12.14, PyTorch 2.15 (local CPU/MPS)</td>
+              </tr>
+              <tr>
+                <th scope="row">Semantic Representation</th>
+                <td data-label="2013">Sparse lexical chains &amp; synonym trees (Silber &amp; McCoy, 2002)</td>
+                <td data-label="2026">384-d L2-normalized Sentence-BERT (<code>all-MiniLM-L6-v2</code>), KJV mean-centered</td>
+              </tr>
+              <tr>
+                <th scope="row">Knowledge Graph</th>
+                <td data-label="2013">Manual/parsed Bible cross-reference trees (29 nodes documented for Case 1)</td>
+                <td data-label="2026">Full OpenBible / TSK Graph: 30,290 nodes, 341,478 directed edges, 31,102 KJV verses</td>
+              </tr>
+              <tr>
+                <th scope="row">Validation Rigor</th>
+                <td data-label="2013">Single case study (Matt. 5:3); 3 iteration snapshots; no null hypothesis</td>
+                <td data-label="2026">All 10 Beatitudes; 500 matched-topology TSK nulls/verse; 1,000 separation shuffles; c=2/c=3 ablation; k=0..3 decay</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Reproduce Locally Bit-for-Bit</h3>
+        <pre><code># 1. Activate environment (Python 3.12+) and install dependencies
+pip install numpy scipy scikit-learn networkx sentence-transformers requests
+
+# 2. Run the preserved initial 2026 baseline prototype
+python prog.py
+
+# 3. Run the hardened 2026 benchmark suite (regenerates docs/data/results.json)
+python experiments.py
+
+# 4. Preview this GitHub Pages yellowpaper locally
+python -m http.server 8000 --directory docs</code></pre>
+
+        <div class="prose-col">
+          <h3>Open Research Horizon</h3>
+          <p>
+            Two natural extensions follow directly from these findings: (1) <strong>Cross-Tradition Generalization</strong>—porting the identical anisotropy-corrected triadic graph + geodesic bridge protocol to the <em>Bhagavad Gita</em> and <em>Upanishadic</em> commentary graphs to test whether paradox-and-bridge structure is a cross-cultural invariant of aphoristic wisdom literature; and (2) <strong>Learned Relation-Bridge Projections</strong>—replacing unconstrained $c=3$ FCM with a TransE-inspired regularized bridge objective explicitly penalizing deviation from the Input–Output geodesic arc.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>
+        <strong>Technical Yellowpaper (2013 → 2026)</strong> · Reconstructing Rajkumar, Devadoss, &amp; Prasanna (<em>IJARCSSE</em>, Oct. 2013, pp. 611–616).
+      </p>
+      <p id="footer-meta">
+        Powered by reproducible Python data (<code>docs/data/results.json</code>) · Public-domain KJV &amp; OpenBible TSK data.
+      </p>
+    </div>
+  </footer>
+
+  <script defer src="./app.js"></script>
+</body>
+</html>

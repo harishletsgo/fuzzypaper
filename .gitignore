@@ -1,0 +1,16 @@
+# Local cached datasets (auto-downloaded by prog.py / experiments.py)
+bible_graph_cache/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# OS & editor files
+.DS_Store
+*.swp
+.vscode/
+.idea/

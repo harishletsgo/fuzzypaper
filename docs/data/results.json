@@ -1,0 +1,7214 @@
+{
+  "metadata": {
+    "generated_at_utc": "2026-12-08T16:35:05.628314+00:00",
+    "python_version": "3.12.14",
+    "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_dim": 384,
+    "fcm_fuzzifier_m": 1.6,
+    "fcm_tol": 1e-06,
+    "n_null_trials": 500,
+    "tsk_nodes": 30290,
+    "tsk_directed_edges": 341478,
+    "tsk_undirected_edges": 298757,
+    "kjv_total_verses": 31102,
+    "embedded_unique_verses": 10201,
+    "versions": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "networkx": "3.7",
+      "scikit_learn": "1.9.1",
+      "sentence_transformers": "6.3.0",
+      "torch": "2.15.0"
+    }
+  },
+  "paper_2013_case1": {
+    "citation": "A. Rajkumar, A. Victor Devadoss, N.D.P. Harish Prasanna, IJARCSSE, Vol. 3, Issue 10, Oct 2013, pp. 611-616",
+    "iterations": [
+      {
+        "iter": 12,
+        "input": 0.72467,
+        "output": 0.8659,
+        "hidden": 0.56494
+      },
+      {
+        "iter": 47,
+        "input": 0.73434,
+        "output": 0.86721,
+        "hidden": 0.56844
+      },
+      {
+        "iter": 89,
+        "input": 0.74464,
+        "output": 0.86987,
+        "hidden": 0.56993
+      }
+    ],
+    "average": {
+      "input": 0.73455,
+      "output": 0.86766,
+      "hidden": 0.56777,
+      "mean": 0.72332
+    }
+  },
+  "anisotropy_audit": {
+    "n_corpus_sample": 1500,
+    "corpus_mean_norm": 0.5187,
+    "raw_single_verse_cos_mean": 0.27121,
+    "raw_single_verse_cos_std": 0.10939,
+    "centered_single_verse_cos_mean": -0.0008,
+    "centered_single_verse_cos_std": 0.10163,
+    "raw_random_30verse_centroid_cos_mean": 0.92048,
+    "raw_random_30verse_centroid_cos_std": 0.01266,
+    "centered_random_30verse_centroid_cos_mean": 0.01224,
+    "centered_random_30verse_centroid_cos_std": 0.10957
+  },
+  "beatitudes": [
+    {
+      "index": 1,
+      "verse_ref": "Matt.5.3",
+      "verse_text": "Blessed are the poor in spirit: for theirs is the kingdom of heaven.",
+      "input_label": "Poor in Spirit",
+      "output_label": "Kingdom of Heaven",
+      "input_concept": "spiritual poverty, humility of spirit, dependence on divine grace",
+      "hidden_concepts": "humble, empty of pride, contrite dependence, looking to divine word",
+      "output_concept": "inheriting the heavenly kingdom and spiritual reign",
+      "n_pool": 184,
+      "n_in": 99,
+      "n_out": 76,
+      "n_overlap": 0,
+      "iters_raw": 168,
+      "iters_centered": 72,
+      "raw": {
+        "input_strength": 0.55041,
+        "output_strength": 0.57063,
+        "hidden_strength": 0.68448,
+        "mean_score": 0.60184,
+        "conv_hidden_align": 0.52895,
+        "branch_margin": 0.12104,
+        "emp_io_cos": 0.86357,
+        "z_naive_single_verse": 6.25,
+        "z_matched_centroid": -5.86,
+        "p_matched_centroid": 1.0,
+        "null_matched_mean": 0.94222
+      },
+      "centered": {
+        "input_strength": 0.64682,
+        "output_strength": 0.64905,
+        "conv_hidden_align": 0.22565,
+        "branch_margin": 0.29587,
+        "disjoint_sep_margin": 0.29587,
+        "z_sep_perm": 9.01,
+        "p_sep_perm": 0.001,
+        "emp_io_cos": 0.19429,
+        "z_matched_centroid": 0.2,
+        "p_matched_centroid": 0.4132,
+        "null_matched_mean": 0.16153,
+        "true_bridge_sim": 0.15082,
+        "other_bridge_mean": -0.04261,
+        "bridge_margin": 0.19343,
+        "bridge_rank": 1
+      }
+    },
+    {
+      "index": 2,
+      "verse_ref": "Matt.5.4",
+      "verse_text": "Blessed are they that mourn: for they shall be comforted.",
+      "input_label": "Those Who Mourn",
+      "output_label": "Will Be Comforted",
+      "input_concept": "grief, godly sorrow, mourning over brokenness and sin",
+      "hidden_concepts": "contrite heart, repentance, spiritual restoration and healing",
+      "output_concept": "divine consolation, comfort, and restoration of joy",
+      "n_pool": 56,
+      "n_in": 24,
+      "n_out": 25,
+      "n_overlap": 2,
+      "iters_raw": 200,
+      "iters_centered": 58,
+      "raw": {
+        "input_strength": 0.55432,
+        "output_strength": 0.50905,
+        "hidden_strength": 0.64445,
+        "mean_score": 0.56927,
+        "conv_hidden_align": 0.51724,
+        "branch_margin": 0.06337,
+        "emp_io_cos": 0.90286,
+        "z_naive_single_verse": 6.03,
+        "z_matched_centroid": 1.81,
+        "p_matched_centroid": 0.008,
+        "null_matched_mean": 0.82665
+      },
+      "centered": {
+        "input_strength": 0.57999,
+        "output_strength": 0.47907,
+        "conv_hidden_align": 0.24466,
+        "branch_margin": 0.05906,
+        "disjoint_sep_margin": 0.06354,
+        "z_sep_perm": 1.03,
+        "p_sep_perm": 0.1548,
+        "emp_io_cos": 0.63491,
+        "z_matched_centroid": 3.53,
+        "p_matched_centroid": 0.002,
+        "null_matched_mean": 0.05935,
+        "true_bridge_sim": 0.29109,
+        "other_bridge_mean": -0.02784,
+        "bridge_margin": 0.31893,
+        "bridge_rank": 1
+      }
+    },
+    {
+      "index": 3,
+      "verse_ref": "Matt.5.5",
+      "verse_text": "Blessed are the meek: for they shall inherit the earth.",
+      "input_label": "The Meek",
+      "output_label": "Inherit the Earth",
+      "input_concept": "meekness, gentleness, restrained strength under divine authority",
+      "hidden_concepts": "obedience, patience, quiet trust, non-retaliation",
+      "output_concept": "inheriting the earth and enduring stewardship of creation",
+      "n_pool": 55,
+      "n_in": 25,
+      "n_out": 23,
+      "n_overlap": 1,
+      "iters_raw": 116,
+      "iters_centered": 54,
+      "raw": {
+        "input_strength": 0.574,
+        "output_strength": 0.64273,
+        "hidden_strength": 0.53675,
+        "mean_score": 0.5845,
+        "conv_hidden_align": 0.37665,
+        "branch_margin": 0.21673,
+        "emp_io_cos": 0.85765,
+        "z_naive_single_verse": 5.28,
+        "z_matched_centroid": 0.84,
+        "p_matched_centroid": 0.1976,
+        "null_matched_mean": 0.8207
+      },
+      "centered": {
+        "input_strength": 0.61533,
+        "output_strength": 0.67571,
+        "conv_hidden_align": 0.07268,
+        "branch_margin": 0.29104,
+        "disjoint_sep_margin": 0.30559,
+        "z_sep_perm": 5.13,
+        "p_sep_perm": 0.001,
+        "emp_io_cos": 0.45033,
+        "z_matched_centroid": 2.54,
+        "p_matched_centroid": 0.008,
+        "null_matched_mean": 0.03994,
+        "true_bridge_sim": -0.08228,
+        "other_bridge_mean": 0.00708,
+        "bridge_margin": -0.08936,
+        "bridge_rank": 8
+      }
+    },
+    {
+      "index": 4,
+      "verse_ref": "Matt.5.6",
+      "verse_text": "Blessed are they which do hunger and thirst after righteousness: for they shall be filled.",
+      "input_label": "Hunger for Righteousness",
+      "output_label": "Will Be Filled",
+      "input_concept": "intense hunger and thirst for moral righteousness and justice",
+      "hidden_concepts": "moral longing, pursuit of holiness, spiritual appetite",
+      "output_concept": "complete spiritual satisfaction and moral fulfillment",
+      "n_pool": 50,
+      "n_in": 25,
+      "n_out": 24,
+      "n_overlap": 3,
+      "iters_raw": 200,
+      "iters_centered": 112,
+      "raw": {
+        "input_strength": 0.4774,
+        "output_strength": 0.47769,
+        "hidden_strength": 0.64525,
+        "mean_score": 0.53345,
+        "conv_hidden_align": 0.55519,
+        "branch_margin": -0.04491,
+        "emp_io_cos": 0.91267,
+        "z_naive_single_verse": 5.33,
+        "z_matched_centroid": 2.13,
+        "p_matched_centroid": 0.008,
+        "null_matched_mean": 0.82242
+      },
+      "centered": {
+        "input_strength": 0.47428,
+        "output_strength": 0.48874,
+        "conv_hidden_align": 0.15098,
+        "branch_margin": -0.03698,
+        "disjoint_sep_margin": -0.04188,
+        "z_sep_perm": -0.53,
+        "p_sep_perm": 0.6983,
+        "emp_io_cos": 0.63361,
+        "z_matched_centroid": 3.92,
+        "p_matched_centroid": 0.002,
+        "null_matched_mean": 0.04345,
+        "true_bridge_sim": 0.25383,
+        "other_bridge_mean": -0.05975,
+        "bridge_margin": 0.31358,
+        "bridge_rank": 1
+      }
+    },
+    {
+      "index": 5,
+      "verse_ref": "Matt.5.7",
+      "verse_text": "Blessed are the merciful: for they shall obtain mercy.",
+      "input_label": "The Merciful",
+      "output_label": "Shown Mercy",
+      "input_concept": "compassion, active mercy, forgiveness toward the vulnerable",
+      "hidden_concepts": "lovingkindness, pardon, empathetic grace, benevolence",
+      "output_concept": "receiving divine mercy and compassionate judgment",
+      "n_pool": 44,
+      "n_in": 24,
+      "n_out": 18,
+      "n_overlap": 1,
+      "iters_raw": 68,
+      "iters_centered": 41,
+      "raw": {
+        "input_strength": 0.4666,
+        "output_strength": 0.57047,
+        "hidden_strength": 0.57484,
+        "mean_score": 0.5373,
+        "conv_hidden_align": 0.56366,
+        "branch_margin": 0.03707,
+        "emp_io_cos": 0.93315,
+        "z_naive_single_verse": 4.17,
+        "z_matched_centroid": 2.54,
+        "p_matched_centroid": 0.002,
+        "null_matched_mean": 0.81687
+      },
+      "centered": {
+        "input_strength": 0.52308,
+        "output_strength": 0.55417,
+        "conv_hidden_align": 0.2676,
+        "branch_margin": 0.07725,
+        "disjoint_sep_margin": 0.08719,
+        "z_sep_perm": 1.02,
+        "p_sep_perm": 0.1668,
+        "emp_io_cos": 0.79912,
+        "z_matched_centroid": 4.92,
+        "p_matched_centroid": 0.002,
+        "null_matched_mean": 0.05137,
+        "true_bridge_sim": 0.23728,
+        "other_bridge_mean": -0.01223,
+        "bridge_margin": 0.24951,
+        "bridge_rank": 1
+      }
+    },
+    {
+      "index": 6,
+      "verse_ref": "Matt.5.8",
+      "verse_text": "Blessed are the pure in heart: for they shall see God.",
+      "input_label": "Pure in Heart",
+      "output_label": "Will See God",
+      "input_concept": "inner purity of heart, undivided devotion, sincerity without deceit",
+      "hidden_concepts": "sanctification, moral integrity, cleansing of inward motives",
+      "output_concept": "direct spiritual perception and beatific vision of God",
+      "n_pool": 53,
+      "n_in": 25,
+      "n_out": 22,
+      "n_overlap": 2,
+      "iters_raw": 114,
+      "iters_centered": 154,
+      "raw": {
+        "input_strength": 0.55628,
+        "output_strength": 0.57815,
+        "hidden_strength": 0.56986,
+        "mean_score": 0.56809,
+        "conv_hidden_align": 0.42544,
+        "branch_margin": 0.13442,
+        "emp_io_cos": 0.88514,
+        "z_naive_single_verse": 5.48,
+        "z_matched_centroid": 1.45,
+        "p_matched_centroid": 0.0419,
+        "null_matched_mean": 0.82139
+      },
+      "centered": {
+        "input_strength": 0.61862,
+        "output_strength": 0.61304,
+        "conv_hidden_align": 0.05373,
+        "branch_margin": 0.23165,
+        "disjoint_sep_margin": 0.25537,
+        "z_sep_perm": 3.55,
+        "p_sep_perm": 0.001,
+        "emp_io_cos": 0.56635,
+        "z_matched_centroid": 3.19,
+        "p_matched_centroid": 0.002,
+        "null_matched_mean": 0.04576,
+        "true_bridge_sim": -0.05837,
+        "other_bridge_mean": 0.02847,
+        "bridge_margin": -0.08685,
+        "bridge_rank": 7
+      }
+    },
+    {
+      "index": 7,
+      "verse_ref": "Matt.5.9",
+      "verse_text": "Blessed are the peacemakers: for they shall be called the children of God.",
+      "input_label": "Peacemakers",
+      "output_label": "Children of God",
+      "input_concept": "active peacemaking, reconciliation, healing division and conflict",
+      "hidden_concepts": "harmony, prophetic reconciliation, spiritual kinship",
+      "output_concept": "adoption and recognition as children of the divine",
+      "n_pool": 49,
+      "n_in": 23,
+      "n_out": 17,
+      "n_overlap": 0,
+      "iters_raw": 55,
+      "iters_centered": 54,
+      "raw": {
+        "input_strength": 0.60872,
+        "output_strength": 0.73304,
+        "hidden_strength": 0.55085,
+        "mean_score": 0.63087,
+        "conv_hidden_align": 0.56405,
+        "branch_margin": 0.34176,
+        "emp_io_cos": 0.76471,
+        "z_naive_single_verse": 3.34,
+        "z_matched_centroid": -0.94,
+        "p_matched_centroid": 0.8723,
+        "null_matched_mean": 0.81018
+      },
+      "centered": {
+        "input_strength": 0.64786,
+        "output_strength": 0.73474,
+        "conv_hidden_align": -0.01136,
+        "branch_margin": 0.3826,
+        "disjoint_sep_margin": 0.3826,
+        "z_sep_perm": 4.37,
+        "p_sep_perm": 0.001,
+        "emp_io_cos": 0.3272,
+        "z_matched_centroid": 1.94,
+        "p_matched_centroid": 0.0279,
+        "null_matched_mean": 0.0406,
+        "true_bridge_sim": 0.05969,
+        "other_bridge_mean": 0.00594,
+        "bridge_margin": 0.05375,
+        "bridge_rank": 4
+      }
+    },
+    {
+      "index": 8,
+      "verse_ref": "Matt.5.10",
+      "verse_text": "Blessed are they which are persecuted for righteousness\u2019 sake: for theirs is the kingdom of heaven.",
+      "input_label": "Persecuted for Righteousness",
+      "output_label": "Kingdom of Heaven",
+      "input_concept": "enduring persecution and suffering for the sake of righteousness",
+      "hidden_concepts": "steadfast endurance, moral courage, covenant fidelity under trial",
+      "output_concept": "citizenship and inheritance in the heavenly kingdom",
+      "n_pool": 58,
+      "n_in": 26,
+      "n_out": 24,
+      "n_overlap": 3,
+      "iters_raw": 200,
+      "iters_centered": 126,
+      "raw": {
+        "input_strength": 0.50401,
+        "output_strength": 0.50022,
+        "hidden_strength": 0.63791,
+        "mean_score": 0.54738,
+        "conv_hidden_align": 0.48016,
+        "branch_margin": 0.00423,
+        "emp_io_cos": 0.89126,
+        "z_naive_single_verse": 6.21,
+        "z_matched_centroid": 1.43,
+        "p_matched_centroid": 0.0459,
+        "null_matched_mean": 0.82251
+      },
+      "centered": {
+        "input_strength": 0.59328,
+        "output_strength": 0.56784,
+        "conv_hidden_align": -0.02106,
+        "branch_margin": 0.16112,
+        "disjoint_sep_margin": 0.18287,
+        "z_sep_perm": 2.98,
+        "p_sep_perm": 0.003,
+        "emp_io_cos": 0.58016,
+        "z_matched_centroid": 3.41,
+        "p_matched_centroid": 0.004,
+        "null_matched_mean": 0.04853,
+        "true_bridge_sim": 0.00308,
+        "other_bridge_mean": -0.00089,
+        "bridge_margin": 0.00397,
+        "bridge_rank": 6
+      }
+    },
+    {
+      "index": 9,
+      "verse_ref": "Matt.5.11",
+      "verse_text": "Blessed are ye, when men shall revile you, and persecute you, and shall say all manner of evil against you falsely, for my sake.",
+      "input_label": "Reviled & Slandered",
+      "output_label": "Blessed Vindication",
+      "input_concept": "bearing reviling, slander, and false accusation for faithful witness",
+      "hidden_concepts": "patient reproach, loyalty under defamation, prophetic solidarity",
+      "output_concept": "blessedness and vindication amid unjust reproach",
+      "n_pool": 61,
+      "n_in": 25,
+      "n_out": 27,
+      "n_overlap": 1,
+      "iters_raw": 200,
+      "iters_centered": 200,
+      "raw": {
+        "input_strength": 0.52376,
+        "output_strength": 0.59561,
+        "hidden_strength": 0.59104,
+        "mean_score": 0.57014,
+        "conv_hidden_align": 0.45473,
+        "branch_margin": 0.11937,
+        "emp_io_cos": 0.85798,
+        "z_naive_single_verse": 5.52,
+        "z_matched_centroid": 0.72,
+        "p_matched_centroid": 0.2395,
+        "null_matched_mean": 0.82462
+      },
+      "centered": {
+        "input_strength": 0.53643,
+        "output_strength": 0.60183,
+        "conv_hidden_align": 0.01904,
+        "branch_margin": 0.13826,
+        "disjoint_sep_margin": 0.14496,
+        "z_sep_perm": 2.55,
+        "p_sep_perm": 0.006,
+        "emp_io_cos": 0.44634,
+        "z_matched_centroid": 2.44,
+        "p_matched_centroid": 0.02,
+        "null_matched_mean": 0.05887,
+        "true_bridge_sim": 0.15005,
+        "other_bridge_mean": -0.00828,
+        "bridge_margin": 0.15833,
+        "bridge_rank": 2
+      }
+    },
+    {
+      "index": 10,
+      "verse_ref": "Matt.5.12",
+      "verse_text": "Rejoice, and be exceeding glad: for great is your reward in heaven: for so persecuted they the prophets which were before you.",
+      "input_label": "Rejoice With the Prophets",
+      "output_label": "Great Reward in Heaven",
+      "input_concept": "rejoicing in tribulation alongside the persecuted prophets of old",
+      "hidden_concepts": "prophetic lineage, transcendent joy, eschatological hope",
+      "output_concept": "abundant eternal reward laid up in heaven",
+      "n_pool": 58,
+      "n_in": 24,
+      "n_out": 25,
+      "n_overlap": 1,
+      "iters_raw": 96,
+      "iters_centered": 193,
+      "raw": {
+        "input_strength": 0.66079,
+        "output_strength": 0.66205,
+        "hidden_strength": 0.57898,
+        "mean_score": 0.63394,
+        "conv_hidden_align": 0.55898,
+        "branch_margin": 0.32284,
+        "emp_io_cos": 0.75275,
+        "z_naive_single_verse": 3.87,
+        "z_matched_centroid": -1.55,
+        "p_matched_centroid": 0.9281,
+        "null_matched_mean": 0.82463
+      },
+      "centered": {
+        "input_strength": 0.73027,
+        "output_strength": 0.66603,
+        "conv_hidden_align": 0.13932,
+        "branch_margin": 0.3963,
+        "disjoint_sep_margin": 0.41327,
+        "z_sep_perm": 5.13,
+        "p_sep_perm": 0.001,
+        "emp_io_cos": -0.12335,
+        "z_matched_centroid": -1.04,
+        "p_matched_centroid": 0.8603,
+        "null_matched_mean": 0.04459,
+        "true_bridge_sim": 0.13661,
+        "other_bridge_mean": 0.00111,
+        "bridge_margin": 0.1355,
+        "bridge_rank": 2
+      }
+    }
+  ],
+  "case1_convergence_trace": [
+    {
+      "iter": 1,
+      "delta_fro": 1.669897,
+      "objective_jm": 58.1835,
+      "input_score": 0.59174,
+      "output_score": 0.60101,
+      "hidden_score": 0.25812,
+      "branch_margin": 0.19275
+    },
+    {
+      "iter": 2,
+      "delta_fro": 0.935699,
+      "objective_jm": 57.7301,
+      "input_score": 0.61457,
+      "output_score": 0.63209,
+      "hidden_score": 0.18406,
+      "branch_margin": 0.24666
+    },
+    {
+      "iter": 3,
+      "delta_fro": 0.611748,
+      "objective_jm": 57.6432,
+      "input_score": 0.62531,
+      "output_score": 0.64366,
+      "hidden_score": 0.14323,
+      "branch_margin": 0.26897
+    },
+    {
+      "iter": 4,
+      "delta_fro": 0.480981,
+      "objective_jm": 57.5734,
+      "input_score": 0.63168,
+      "output_score": 0.64817,
+      "hidden_score": 0.12795,
+      "branch_margin": 0.27985
+    },
+    {
+      "iter": 5,
+      "delta_fro": 0.352049,
+      "objective_jm": 57.5316,
+      "input_score": 0.6361,
+      "output_score": 0.65014,
+      "hidden_score": 0.12107,
+      "branch_margin": 0.28623
+    },
+    {
+      "iter": 6,
+      "delta_fro": 0.241989,
+      "objective_jm": 57.5133,
+      "input_score": 0.63913,
+      "output_score": 0.65097,
+      "hidden_score": 0.1177,
+      "branch_margin": 0.2901
+    },
+    {
+      "iter": 7,
+      "delta_fro": 0.169309,
+      "objective_jm": 57.5035,
+      "input_score": 0.64118,
+      "output_score": 0.65123,
+      "hidden_score": 0.11606,
+      "branch_margin": 0.29242
+    },
+    {
+      "iter": 8,
+      "delta_fro": 0.125458,
+      "objective_jm": 57.496,
+      "input_score": 0.64258,
+      "output_score": 0.65123,
+      "hidden_score": 0.11521,
+      "branch_margin": 0.29381
+    },
+    {
+      "iter": 9,
+      "delta_fro": 0.097712,
+      "objective_jm": 57.4895,
+      "input_score": 0.64356,
+      "output_score": 0.65108,
+      "hidden_score": 0.11472,
+      "branch_margin": 0.29464
+    },
+    {
+      "iter": 10,
+      "delta_fro": 0.078393,
+      "objective_jm": 57.4841,
+      "input_score": 0.64427,
+      "output_score": 0.65088,
+      "hidden_score": 0.11441,
+      "branch_margin": 0.29515
+    },
+    {
+      "iter": 11,
+      "delta_fro": 0.06387,
+      "objective_jm": 57.4797,
+      "input_score": 0.64479,
+      "output_score": 0.65066,
+      "hidden_score": 0.11418,
+      "branch_margin": 0.29546
+    },
+    {
+      "iter": 12,
+      "delta_fro": 0.05245,
+      "objective_jm": 57.4762,
+      "input_score": 0.64519,
+      "output_score": 0.65045,
+      "hidden_score": 0.11401,
+      "branch_margin": 0.29564
+    },
+    {
+      "iter": 13,
+      "delta_fro": 0.043257,
+      "objective_jm": 57.4734,
+      "input_score": 0.6455,
+      "output_score": 0.65025,
+      "hidden_score": 0.11389,
+      "branch_margin": 0.29576
+    },
+    {
+      "iter": 14,
+      "delta_fro": 0.035766,
+      "objective_jm": 57.4712,
+      "input_score": 0.64575,
+      "output_score": 0.65008,
+      "hidden_score": 0.11379,
+      "branch_margin": 0.29583
+    },
+    {
+      "iter": 15,
+      "delta_fro": 0.029621,
+      "objective_jm": 57.4694,
+      "input_score": 0.64594,
+      "output_score": 0.64992,
+      "hidden_score": 0.11372,
+      "branch_margin": 0.29587
+    },
+    {
+      "iter": 16,
+      "delta_fro": 0.02456,
+      "objective_jm": 57.468,
+      "input_score": 0.6461,
+      "output_score": 0.64979,
+      "hidden_score": 0.11366,
+      "branch_margin": 0.29589
+    },
+    {
+      "iter": 17,
+      "delta_fro": 0.020382,
+      "objective_jm": 57.4669,
+      "input_score": 0.64623,
+      "output_score": 0.64967,
+      "hidden_score": 0.11361,
+      "branch_margin": 0.2959
+    },
+    {
+      "iter": 18,
+      "delta_fro": 0.016926,
+      "objective_jm": 57.4661,
+      "input_score": 0.64633,
+      "output_score": 0.64957,
+      "hidden_score": 0.11358,
+      "branch_margin": 0.29591
+    },
+    {
+      "iter": 19,
+      "delta_fro": 0.014063,
+      "objective_jm": 57.4654,
+      "input_score": 0.64642,
+      "output_score": 0.64949,
+      "hidden_score": 0.11355,
+      "branch_margin": 0.29591
+    },
+    {
+      "iter": 20,
+      "delta_fro": 0.01169,
+      "objective_jm": 57.4648,
+      "input_score": 0.64649,
+      "output_score": 0.64942,
+      "hidden_score": 0.11352,
+      "branch_margin": 0.29591
+    },
+    {
+      "iter": 21,
+      "delta_fro": 0.009721,
+      "objective_jm": 57.4643,
+      "input_score": 0.64655,
+      "output_score": 0.64936,
+      "hidden_score": 0.11351,
+      "branch_margin": 0.2959
+    },
+    {
+      "iter": 22,
+      "delta_fro": 0.008086,
+      "objective_jm": 57.4639,
+      "input_score": 0.64659,
+      "output_score": 0.64931,
+      "hidden_score": 0.11349,
+      "branch_margin": 0.2959
+    },
+    {
+      "iter": 23,
+      "delta_fro": 0.006728,
+      "objective_jm": 57.4636,
+      "input_score": 0.64663,
+      "output_score": 0.64927,
+      "hidden_score": 0.11348,
+      "branch_margin": 0.2959
+    },
+    {
+      "iter": 24,
+      "delta_fro": 0.005599,
+      "objective_jm": 57.4634,
+      "input_score": 0.64667,
+      "output_score": 0.64923,
+      "hidden_score": 0.11347,
+      "branch_margin": 0.2959
+    },
+    {
+      "iter": 25,
+      "delta_fro": 0.00466,
+      "objective_jm": 57.4632,
+      "input_score": 0.64669,
+      "output_score": 0.6492,
+      "hidden_score": 0.11346,
+      "branch_margin": 0.29589
+    },
+    {
+      "iter": 26,
+      "delta_fro": 0.003879,
+      "objective_jm": 57.463,
+      "input_score": 0.64671,
+      "output_score": 0.64917,
+      "hidden_score": 0.11346,
+      "branch_margin": 0.29589
+    },
+    {
+      "iter": 27,
+      "delta_fro": 0.003229,
+      "objective_jm": 57.4628,
+      "input_score": 0.64673,
+      "output_score": 0.64915,
+      "hidden_score": 0.11345,
+      "branch_margin": 0.29589
+    },
+    {
+      "iter": 28,
+      "delta_fro": 0.002689,
+      "objective_jm": 57.4627,
+      "input_score": 0.64675,
+      "output_score": 0.64914,
+      "hidden_score": 0.11345,
+      "branch_margin": 0.29588
+    },
+    {
+      "iter": 29,
+      "delta_fro": 0.002239,
+      "objective_jm": 57.4626,
+      "input_score": 0.64676,
+      "output_score": 0.64912,
+      "hidden_score": 0.11344,
+      "branch_margin": 0.29588
+    },
+    {
+      "iter": 30,
+      "delta_fro": 0.001864,
+      "objective_jm": 57.4626,
+      "input_score": 0.64677,
+      "output_score": 0.64911,
+      "hidden_score": 0.11344,
+      "branch_margin": 0.29588
+    },
+    {
+      "iter": 31,
+      "delta_fro": 0.001553,
+      "objective_jm": 57.4625,
+      "input_score": 0.64678,
+      "output_score": 0.6491,
+      "hidden_score": 0.11344,
+      "branch_margin": 0.29588
+    },
+    {
+      "iter": 32,
+      "delta_fro": 0.001293,
+      "objective_jm": 57.4624,
+      "input_score": 0.64679,
+      "output_score": 0.64909,
+      "hidden_score": 0.11344,
+      "branch_margin": 0.29588
+    },
+    {
+      "iter": 33,
+      "delta_fro": 0.001077,
+      "objective_jm": 57.4624,
+      "input_score": 0.64679,
+      "output_score": 0.64908,
+      "hidden_score": 0.11344,
+      "branch_margin": 0.29588
+    },
+    {
+      "iter": 34,
+      "delta_fro": 0.000897,
+      "objective_jm": 57.4623,
+      "input_score": 0.6468,
+      "output_score": 0.64908,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29588
+    },
+    {
+      "iter": 35,
+      "delta_fro": 0.000747,
+      "objective_jm": 57.4623,
+      "input_score": 0.6468,
+      "output_score": 0.64907,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29588
+    },
+    {
+      "iter": 36,
+      "delta_fro": 0.000622,
+      "objective_jm": 57.4623,
+      "input_score": 0.64681,
+      "output_score": 0.64907,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29588
+    },
+    {
+      "iter": 37,
+      "delta_fro": 0.000518,
+      "objective_jm": 57.4623,
+      "input_score": 0.64681,
+      "output_score": 0.64907,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29587
+    },
+    {
+      "iter": 38,
+      "delta_fro": 0.000432,
+      "objective_jm": 57.4622,
+      "input_score": 0.64681,
+      "output_score": 0.64906,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29587
+    },
+    {
+      "iter": 39,
+      "delta_fro": 0.00036,
+      "objective_jm": 57.4622,
+      "input_score": 0.64681,
+      "output_score": 0.64906,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29587
+    },
+    {
+      "iter": 40,
+      "delta_fro": 0.000299,
+      "objective_jm": 57.4622,
+      "input_score": 0.64682,
+      "output_score": 0.64906,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29587
+    },
+    {
+      "iter": 41,
+      "delta_fro": 0.000249,
+      "objective_jm": 57.4622,
+      "input_score": 0.64682,
+      "output_score": 0.64906,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29587
+    },
+    {
+      "iter": 42,
+      "delta_fro": 0.000208,
+      "objective_jm": 57.4622,
+      "input_score": 0.64682,
+      "output_score": 0.64906,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29587
+    },
+    {
+      "iter": 43,
+      "delta_fro": 0.000173,
+      "objective_jm": 57.4622,
+      "input_score": 0.64682,
+      "output_score": 0.64905,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29587
+    },
+    {
+      "iter": 44,
+      "delta_fro": 0.000144,
+      "objective_jm": 57.4622,
+      "input_score": 0.64682,
+      "output_score": 0.64905,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29587
+    },
+    {
+      "iter": 45,
+      "delta_fro": 0.00012,
+      "objective_jm": 57.4622,
+      "input_score": 0.64682,
+      "output_score": 0.64905,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29587
+    },
+    {
+      "iter": 46,
+      "delta_fro": 0.0001,
+      "objective_jm": 57.4622,
+      "input_score": 0.64682,
+      "output_score": 0.64905,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29587
+    },
+    {
+      "iter": 47,
+      "delta_fro": 8.3e-05,
+      "objective_jm": 57.4622,
+      "input_score": 0.64682,
+      "output_score": 0.64905,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29587
+    },
+    {
+      "iter": 48,
+      "delta_fro": 6.9e-05,
+      "objective_jm": 57.4622,
+      "input_score": 0.64682,
+      "output_score": 0.64905,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29587
+    },
+    {
+      "iter": 49,
+      "delta_fro": 5.8e-05,
+      "objective_jm": 57.4622,
+      "input_score": 0.64682,
+      "output_score": 0.64905,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29587
+    },
+    {
+      "iter": 50,
+      "delta_fro": 4.8e-05,
+      "objective_jm": 57.4622,
+      "input_score": 0.64682,
+      "output_score": 0.64905,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29587
+    },
+    {
+      "iter": 51,
+      "delta_fro": 4e-05,
+      "objective_jm": 57.4622,
+      "input_score": 0.64682,
+      "output_score": 0.64905,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29587
+    },
+    {
+      "iter": 52,
+      "delta_fro": 3.3e-05,
+      "objective_jm": 57.4622,
+      "input_score": 0.64682,
+      "output_score": 0.64905,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29587
+    },
+    {
+      "iter": 53,
+      "delta_fro": 2.8e-05,
+      "objective_jm": 57.4622,
+      "input_score": 0.64682,
+      "output_score": 0.64905,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29587
+    },
+    {
+      "iter": 54,
+      "delta_fro": 2.3e-05,
+      "objective_jm": 57.4622,
+      "input_score": 0.64682,
+      "output_score": 0.64905,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29587
+    },
+    {
+      "iter": 55,
+      "delta_fro": 1.9e-05,
+      "objective_jm": 57.4622,
+      "input_score": 0.64682,
+      "output_score": 0.64905,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29587
+    },
+    {
+      "iter": 56,
+      "delta_fro": 1.6e-05,
+      "objective_jm": 57.4622,
+      "input_score": 0.64682,
+      "output_score": 0.64905,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29587
+    },
+    {
+      "iter": 57,
+      "delta_fro": 1.3e-05,
+      "objective_jm": 57.4622,
+      "input_score": 0.64682,
+      "output_score": 0.64905,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29587
+    },
+    {
+      "iter": 58,
+      "delta_fro": 1.1e-05,
+      "objective_jm": 57.4622,
+      "input_score": 0.64682,
+      "output_score": 0.64905,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29587
+    },
+    {
+      "iter": 59,
+      "delta_fro": 9e-06,
+      "objective_jm": 57.4622,
+      "input_score": 0.64682,
+      "output_score": 0.64905,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29587
+    },
+    {
+      "iter": 60,
+      "delta_fro": 8e-06,
+      "objective_jm": 57.4622,
+      "input_score": 0.64682,
+      "output_score": 0.64905,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29587
+    },
+    {
+      "iter": 61,
+      "delta_fro": 6e-06,
+      "objective_jm": 57.4622,
+      "input_score": 0.64682,
+      "output_score": 0.64905,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29587
+    },
+    {
+      "iter": 62,
+      "delta_fro": 5e-06,
+      "objective_jm": 57.4622,
+      "input_score": 0.64682,
+      "output_score": 0.64905,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29587
+    },
+    {
+      "iter": 63,
+      "delta_fro": 4e-06,
+      "objective_jm": 57.4622,
+      "input_score": 0.64682,
+      "output_score": 0.64905,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29587
+    },
+    {
+      "iter": 64,
+      "delta_fro": 4e-06,
+      "objective_jm": 57.4622,
+      "input_score": 0.64682,
+      "output_score": 0.64905,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29587
+    },
+    {
+      "iter": 65,
+      "delta_fro": 3e-06,
+      "objective_jm": 57.4622,
+      "input_score": 0.64682,
+      "output_score": 0.64905,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29587
+    },
+    {
+      "iter": 66,
+      "delta_fro": 3e-06,
+      "objective_jm": 57.4622,
+      "input_score": 0.64682,
+      "output_score": 0.64905,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29587
+    },
+    {
+      "iter": 67,
+      "delta_fro": 2e-06,
+      "objective_jm": 57.4622,
+      "input_score": 0.64682,
+      "output_score": 0.64905,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29587
+    },
+    {
+      "iter": 68,
+      "delta_fro": 2e-06,
+      "objective_jm": 57.4622,
+      "input_score": 0.64682,
+      "output_score": 0.64905,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29587
+    },
+    {
+      "iter": 69,
+      "delta_fro": 1e-06,
+      "objective_jm": 57.4622,
+      "input_score": 0.64682,
+      "output_score": 0.64905,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29587
+    },
+    {
+      "iter": 70,
+      "delta_fro": 1e-06,
+      "objective_jm": 57.4622,
+      "input_score": 0.64682,
+      "output_score": 0.64905,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29587
+    },
+    {
+      "iter": 71,
+      "delta_fro": 1e-06,
+      "objective_jm": 57.4622,
+      "input_score": 0.64682,
+      "output_score": 0.64905,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29587
+    },
+    {
+      "iter": 72,
+      "delta_fro": 1e-06,
+      "objective_jm": 57.4622,
+      "input_score": 0.64682,
+      "output_score": 0.64905,
+      "hidden_score": 0.11343,
+      "branch_margin": 0.29587
+    }
+  ],
+  "seeding_audit": [
+    {
+      "protocol": "exact_2013_pdf",
+      "description": "Exact 17 Input + 12 Output refs printed on p. 614 of Rajkumar et al. (2013)",
+      "n_in_seeds": 17,
+      "n_out_seeds": 12,
+      "n_pool": 194,
+      "n_in_nodes": 103,
+      "n_out_nodes": 82,
+      "raw_input": 0.50003,
+      "raw_output": 0.50004,
+      "raw_hidden": 0.70131,
+      "raw_mean": 0.56713,
+      "centered_input": 0.62284,
+      "centered_output": 0.62608,
+      "centered_margin": 0.24892,
+      "centered_emp_io_cos": 0.21258,
+      "centered_bridge_sim": 0.17133,
+      "output_gt_input_raw": true,
+      "output_gt_input_centered": true
+    },
+    {
+      "protocol": "prog_py_repaired",
+      "description": "17 Input + 11 Output refs from initial 2026 prototype (correcting Ps.72.13, Job.24.4, Luke.4.43)",
+      "n_in_seeds": 17,
+      "n_out_seeds": 11,
+      "n_pool": 184,
+      "n_in_nodes": 99,
+      "n_out_nodes": 76,
+      "raw_input": 0.55041,
+      "raw_output": 0.57063,
+      "raw_hidden": 0.68448,
+      "raw_mean": 0.60184,
+      "centered_input": 0.64682,
+      "centered_output": 0.64905,
+      "centered_margin": 0.29587,
+      "centered_emp_io_cos": 0.19429,
+      "centered_bridge_sim": 0.15082,
+      "output_gt_input_raw": true,
+      "output_gt_input_centered": true
+    },
+    {
+      "protocol": "unified_4plus4",
+      "description": "Standardized 4 Input + 4 Output seeds matching Cases 2-10 branch budget",
+      "n_in_seeds": 4,
+      "n_out_seeds": 4,
+      "n_pool": 63,
+      "n_in_nodes": 26,
+      "n_out_nodes": 28,
+      "raw_input": 0.557,
+      "raw_output": 0.56508,
+      "raw_hidden": 0.64541,
+      "raw_mean": 0.58916,
+      "centered_input": 0.64449,
+      "centered_output": 0.67222,
+      "centered_margin": 0.31671,
+      "centered_emp_io_cos": 0.27198,
+      "centered_bridge_sim": 0.14958,
+      "output_gt_input_raw": true,
+      "output_gt_input_centered": true
+    },
+    {
+      "protocol": "zero_seed_pure_tsk",
+      "description": "Zero hand-picked seeds: pure top-30 1-hop TSK expansion from Matt.5.3 split by OT vs. NT",
+      "n_in_seeds": 0,
+      "n_out_seeds": 0,
+      "n_pool": 30,
+      "n_in_nodes": 22,
+      "n_out_nodes": 7,
+      "raw_input": 0.46184,
+      "raw_output": 0.44791,
+      "raw_hidden": 0.69117,
+      "raw_mean": 0.53364,
+      "centered_input": 0.62329,
+      "centered_output": 0.63599,
+      "centered_margin": 0.25929,
+      "centered_emp_io_cos": 0.45905,
+      "centered_bridge_sim": 0.36377,
+      "output_gt_input_raw": false,
+      "output_gt_input_centered": true
+    }
+  ],
+  "triadic_ablation": {
+    "c2_mean": {
+      "v_pc": 0.65358,
+      "v_pc_norm": 0.30716,
+      "v_pe_norm": 0.74961,
+      "v_xb": 1.39897,
+      "silhouette": 0.09672,
+      "branch_margin": 0.24445
+    },
+    "c3_true_mean": {
+      "v_pc": 0.51826,
+      "v_pc_norm": 0.27739,
+      "v_pe_norm": 0.7511,
+      "v_xb": 1.92401,
+      "silhouette": 0.08027,
+      "branch_margin": 0.19962,
+      "hidden_mass_all": 0.33406,
+      "conv_hidden_anchor_sim": 0.11412
+    },
+    "c3_shuffled_mean": {
+      "v_pc": 0.51826,
+      "v_pc_norm": 0.27739,
+      "v_pe_norm": 0.7511,
+      "v_xb": 1.92401,
+      "silhouette": 0.08027,
+      "conv_hidden_anchor_sim": 0.0007
+    },
+    "geodesic_bridge_validation": {
+      "true_bridge_mean": 0.11418,
+      "other_bridge_mean": -0.0109,
+      "mean_margin": 0.12508,
+      "wins_vs_other_mean": 8,
+      "rank_1_wins": 4,
+      "paired_t": 2.62,
+      "paired_p": 0.0278125
+    },
+    "per_beatitude": [
+      {
+        "index": 1,
+        "verse_ref": "Matt.5.3",
+        "c2": {
+          "v_pc": 0.63841,
+          "v_pc_norm": 0.27682,
+          "v_pe": 0.53651,
+          "v_pe_norm": 0.77402,
+          "v_xb": 0.75049,
+          "silhouette": 0.08002,
+          "active_clusters": 2,
+          "branch_margin": 0.35911,
+          "iters": 37
+        },
+        "c3_true": {
+          "v_pc": 0.48387,
+          "v_pc_norm": 0.2258,
+          "v_pe": 0.87708,
+          "v_pe_norm": 0.79835,
+          "v_xb": 1.35377,
+          "silhouette": 0.07298,
+          "active_clusters": 3,
+          "branch_margin": 0.29587,
+          "iters": 72,
+          "hidden_mass_all": 0.32312,
+          "hidden_mass_root_bridge": 0.48993,
+          "conv_hidden_anchor_sim": 0.22565
+        },
+        "c3_shuffled_hidden": {
+          "v_pc": 0.48387,
+          "v_pc_norm": 0.2258,
+          "v_pe": 0.87708,
+          "v_pe_norm": 0.79835,
+          "v_xb": 1.35377,
+          "silhouette": 0.07298,
+          "active_clusters": 3,
+          "conv_hidden_anchor_sim": -0.0366
+        }
+      },
+      {
+        "index": 2,
+        "verse_ref": "Matt.5.4",
+        "c2": {
+          "v_pc": 0.60131,
+          "v_pc_norm": 0.20263,
+          "v_pe": 0.58189,
+          "v_pe_norm": 0.8395,
+          "v_xb": 2.67613,
+          "silhouette": 0.06787,
+          "active_clusters": 2,
+          "branch_margin": 0.16655,
+          "iters": 79
+        },
+        "c3_true": {
+          "v_pc": 0.49916,
+          "v_pc_norm": 0.24875,
+          "v_pe": 0.85417,
+          "v_pe_norm": 0.7775,
+          "v_xb": 1.66823,
+          "silhouette": 0.07421,
+          "active_clusters": 3,
+          "branch_margin": 0.05906,
+          "iters": 58,
+          "hidden_mass_all": 0.33482,
+          "hidden_mass_root_bridge": 0.28202,
+          "conv_hidden_anchor_sim": 0.24466
+        },
+        "c3_shuffled_hidden": {
+          "v_pc": 0.49916,
+          "v_pc_norm": 0.24875,
+          "v_pe": 0.85417,
+          "v_pe_norm": 0.7775,
+          "v_xb": 1.66823,
+          "silhouette": 0.07421,
+          "active_clusters": 3,
+          "conv_hidden_anchor_sim": -0.11072
+        }
+      },
+      {
+        "index": 3,
+        "verse_ref": "Matt.5.5",
+        "c2": {
+          "v_pc": 0.6538,
+          "v_pc_norm": 0.3076,
+          "v_pe": 0.5212,
+          "v_pe_norm": 0.75194,
+          "v_xb": 1.59384,
+          "silhouette": 0.10057,
+          "active_clusters": 2,
+          "branch_margin": 0.4129,
+          "iters": 33
+        },
+        "c3_true": {
+          "v_pc": 0.50737,
+          "v_pc_norm": 0.26105,
+          "v_pe": 0.84232,
+          "v_pe_norm": 0.76671,
+          "v_xb": 3.7474,
+          "silhouette": 0.06984,
+          "active_clusters": 3,
+          "branch_margin": 0.29104,
+          "iters": 54,
+          "hidden_mass_all": 0.32107,
+          "hidden_mass_root_bridge": 0.3311,
+          "conv_hidden_anchor_sim": 0.07268
+        },
+        "c3_shuffled_hidden": {
+          "v_pc": 0.50737,
+          "v_pc_norm": 0.26105,
+          "v_pe": 0.84232,
+          "v_pe_norm": 0.76671,
+          "v_xb": 3.7474,
+          "silhouette": 0.06984,
+          "active_clusters": 3,
+          "conv_hidden_anchor_sim": -0.04537
+        }
+      },
+      {
+        "index": 4,
+        "verse_ref": "Matt.5.6",
+        "c2": {
+          "v_pc": 0.65656,
+          "v_pc_norm": 0.31312,
+          "v_pe": 0.5151,
+          "v_pe_norm": 0.74313,
+          "v_xb": 1.01025,
+          "silhouette": 0.08883,
+          "active_clusters": 2,
+          "branch_margin": -0.01372,
+          "iters": 32
+        },
+        "c3_true": {
+          "v_pc": 0.52162,
+          "v_pc_norm": 0.28243,
+          "v_pe": 0.82041,
+          "v_pe_norm": 0.74677,
+          "v_xb": 1.34689,
+          "silhouette": 0.06759,
+          "active_clusters": 3,
+          "branch_margin": -0.03698,
+          "iters": 112,
+          "hidden_mass_all": 0.32702,
+          "hidden_mass_root_bridge": 0.26446,
+          "conv_hidden_anchor_sim": 0.15098
+        },
+        "c3_shuffled_hidden": {
+          "v_pc": 0.52162,
+          "v_pc_norm": 0.28243,
+          "v_pe": 0.82041,
+          "v_pe_norm": 0.74677,
+          "v_xb": 1.34689,
+          "silhouette": 0.06759,
+          "active_clusters": 3,
+          "conv_hidden_anchor_sim": -0.07605
+        }
+      },
+      {
+        "index": 5,
+        "verse_ref": "Matt.5.7",
+        "c2": {
+          "v_pc": 0.64465,
+          "v_pc_norm": 0.28929,
+          "v_pe": 0.53015,
+          "v_pe_norm": 0.76484,
+          "v_xb": 1.75827,
+          "silhouette": 0.09576,
+          "active_clusters": 2,
+          "branch_margin": 0.06488,
+          "iters": 44
+        },
+        "c3_true": {
+          "v_pc": 0.5387,
+          "v_pc_norm": 0.30805,
+          "v_pe": 0.79632,
+          "v_pe_norm": 0.72484,
+          "v_xb": 1.81831,
+          "silhouette": 0.09211,
+          "active_clusters": 3,
+          "branch_margin": 0.07725,
+          "iters": 41,
+          "hidden_mass_all": 0.3328,
+          "hidden_mass_root_bridge": 0.51702,
+          "conv_hidden_anchor_sim": 0.2676
+        },
+        "c3_shuffled_hidden": {
+          "v_pc": 0.5387,
+          "v_pc_norm": 0.30805,
+          "v_pe": 0.79632,
+          "v_pe_norm": 0.72484,
+          "v_xb": 1.81831,
+          "silhouette": 0.09211,
+          "active_clusters": 3,
+          "conv_hidden_anchor_sim": -0.19211
+        }
+      },
+      {
+        "index": 6,
+        "verse_ref": "Matt.5.8",
+        "c2": {
+          "v_pc": 0.63094,
+          "v_pc_norm": 0.26187,
+          "v_pe": 0.54846,
+          "v_pe_norm": 0.79126,
+          "v_xb": 1.48436,
+          "silhouette": 0.09162,
+          "active_clusters": 2,
+          "branch_margin": 0.22276,
+          "iters": 37
+        },
+        "c3_true": {
+          "v_pc": 0.49827,
+          "v_pc_norm": 0.2474,
+          "v_pe": 0.85766,
+          "v_pe_norm": 0.78068,
+          "v_xb": 2.22109,
+          "silhouette": 0.07706,
+          "active_clusters": 3,
+          "branch_margin": 0.23165,
+          "iters": 154,
+          "hidden_mass_all": 0.32432,
+          "hidden_mass_root_bridge": 0.34158,
+          "conv_hidden_anchor_sim": 0.05373
+        },
+        "c3_shuffled_hidden": {
+          "v_pc": 0.49827,
+          "v_pc_norm": 0.2474,
+          "v_pe": 0.85766,
+          "v_pe_norm": 0.78068,
+          "v_xb": 2.22109,
+          "silhouette": 0.07706,
+          "active_clusters": 3,
+          "conv_hidden_anchor_sim": 0.11941
+        }
+      },
+      {
+        "index": 7,
+        "verse_ref": "Matt.5.9",
+        "c2": {
+          "v_pc": 0.69683,
+          "v_pc_norm": 0.39367,
+          "v_pe": 0.46748,
+          "v_pe_norm": 0.67444,
+          "v_xb": 0.67219,
+          "silhouette": 0.1246,
+          "active_clusters": 2,
+          "branch_margin": 0.46773,
+          "iters": 29
+        },
+        "c3_true": {
+          "v_pc": 0.56606,
+          "v_pc_norm": 0.34909,
+          "v_pe": 0.75133,
+          "v_pe_norm": 0.68389,
+          "v_xb": 1.35516,
+          "silhouette": 0.10257,
+          "active_clusters": 3,
+          "branch_margin": 0.3826,
+          "iters": 54,
+          "hidden_mass_all": 0.35504,
+          "hidden_mass_root_bridge": 0.36766,
+          "conv_hidden_anchor_sim": -0.01136
+        },
+        "c3_shuffled_hidden": {
+          "v_pc": 0.56606,
+          "v_pc_norm": 0.34909,
+          "v_pe": 0.75133,
+          "v_pe_norm": 0.68389,
+          "v_xb": 1.35516,
+          "silhouette": 0.10257,
+          "active_clusters": 3,
+          "conv_hidden_anchor_sim": 0.13503
+        }
+      },
+      {
+        "index": 8,
+        "verse_ref": "Matt.5.10",
+        "c2": {
+          "v_pc": 0.61369,
+          "v_pc_norm": 0.22739,
+          "v_pe": 0.56994,
+          "v_pe_norm": 0.82224,
+          "v_xb": 2.22802,
+          "silhouette": 0.07318,
+          "active_clusters": 2,
+          "branch_margin": -0.0597,
+          "iters": 84
+        },
+        "c3_true": {
+          "v_pc": 0.4938,
+          "v_pc_norm": 0.2407,
+          "v_pe": 0.86794,
+          "v_pe_norm": 0.79004,
+          "v_xb": 1.31027,
+          "silhouette": 0.08043,
+          "active_clusters": 3,
+          "branch_margin": 0.16112,
+          "iters": 126,
+          "hidden_mass_all": 0.36576,
+          "hidden_mass_root_bridge": 0.42032,
+          "conv_hidden_anchor_sim": -0.02106
+        },
+        "c3_shuffled_hidden": {
+          "v_pc": 0.4938,
+          "v_pc_norm": 0.2407,
+          "v_pe": 0.86794,
+          "v_pe_norm": 0.79004,
+          "v_xb": 1.31027,
+          "silhouette": 0.08043,
+          "active_clusters": 3,
+          "conv_hidden_anchor_sim": 0.05655
+        }
+      },
+      {
+        "index": 9,
+        "verse_ref": "Matt.5.11",
+        "c2": {
+          "v_pc": 0.62364,
+          "v_pc_norm": 0.24728,
+          "v_pe": 0.55654,
+          "v_pe_norm": 0.80291,
+          "v_xb": 1.593,
+          "silhouette": 0.07808,
+          "active_clusters": 2,
+          "branch_margin": 0.258,
+          "iters": 78
+        },
+        "c3_true": {
+          "v_pc": 0.50285,
+          "v_pc_norm": 0.25427,
+          "v_pe": 0.85093,
+          "v_pe_norm": 0.77455,
+          "v_xb": 1.25669,
+          "silhouette": 0.07637,
+          "active_clusters": 3,
+          "branch_margin": 0.13826,
+          "iters": 200,
+          "hidden_mass_all": 0.31261,
+          "hidden_mass_root_bridge": 0.30916,
+          "conv_hidden_anchor_sim": 0.01904
+        },
+        "c3_shuffled_hidden": {
+          "v_pc": 0.50285,
+          "v_pc_norm": 0.25427,
+          "v_pe": 0.85093,
+          "v_pe_norm": 0.77455,
+          "v_xb": 1.25669,
+          "silhouette": 0.07637,
+          "active_clusters": 3,
+          "conv_hidden_anchor_sim": 0.12208
+        }
+      },
+      {
+        "index": 10,
+        "verse_ref": "Matt.5.12",
+        "c2": {
+          "v_pc": 0.77597,
+          "v_pc_norm": 0.55194,
+          "v_pe": 0.3686,
+          "v_pe_norm": 0.53178,
+          "v_xb": 0.22317,
+          "silhouette": 0.1667,
+          "active_clusters": 2,
+          "branch_margin": 0.56603,
+          "iters": 19
+        },
+        "c3_true": {
+          "v_pc": 0.5709,
+          "v_pc_norm": 0.35634,
+          "v_pe": 0.73349,
+          "v_pe_norm": 0.66765,
+          "v_xb": 3.16229,
+          "silhouette": 0.08951,
+          "active_clusters": 3,
+          "branch_margin": 0.3963,
+          "iters": 193,
+          "hidden_mass_all": 0.344,
+          "hidden_mass_root_bridge": 0.43313,
+          "conv_hidden_anchor_sim": 0.13932
+        },
+        "c3_shuffled_hidden": {
+          "v_pc": 0.5709,
+          "v_pc_norm": 0.35634,
+          "v_pe": 0.73349,
+          "v_pe_norm": 0.66765,
+          "v_xb": 3.16225,
+          "silhouette": 0.08951,
+          "active_clusters": 3,
+          "conv_hidden_anchor_sim": 0.0348
+        }
+      }
+    ]
+  },
+  "multihop_decay": {
+    "directed": [
+      {
+        "hops": 0,
+        "mean_pool_nodes": 11.0,
+        "mean_uncapped_nodes": 10.0,
+        "mean_in_cohesion": 0.6381,
+        "mean_out_cohesion": 0.64637,
+        "mean_cohesion": 0.64223,
+        "mean_io_centroid_cos": 0.25833,
+        "mean_bridge_sim": 0.11868,
+        "mean_branch_margin": 0.36874,
+        "mean_jaccard_overlap": 0.0,
+        "case1": {
+          "n_pool": 29,
+          "mean_cohesion": 0.52255,
+          "io_centroid_cos": 0.01308,
+          "bridge_sim": 0.08708,
+          "branch_margin": 0.56486,
+          "jaccard_overlap": 0.0
+        }
+      },
+      {
+        "hops": 1,
+        "mean_pool_nodes": 55.1,
+        "mean_uncapped_nodes": 52.1,
+        "mean_in_cohesion": 0.38594,
+        "mean_out_cohesion": 0.42275,
+        "mean_cohesion": 0.40434,
+        "mean_io_centroid_cos": 0.43291,
+        "mean_bridge_sim": 0.11379,
+        "mean_branch_margin": 0.19524,
+        "mean_jaccard_overlap": 0.02764,
+        "case1": {
+          "n_pool": 160,
+          "mean_cohesion": 0.29609,
+          "io_centroid_cos": 0.20217,
+          "bridge_sim": 0.17218,
+          "branch_margin": 0.29439,
+          "jaccard_overlap": 0.0
+        }
+      },
+      {
+        "hops": 2,
+        "mean_pool_nodes": 201.7,
+        "mean_uncapped_nodes": 212.5,
+        "mean_in_cohesion": 0.30384,
+        "mean_out_cohesion": 0.32048,
+        "mean_cohesion": 0.31216,
+        "mean_io_centroid_cos": 0.62412,
+        "mean_bridge_sim": 0.09308,
+        "mean_branch_margin": 0.10241,
+        "mean_jaccard_overlap": 0.06625,
+        "case1": {
+          "n_pool": 386,
+          "mean_cohesion": 0.26212,
+          "io_centroid_cos": 0.4498,
+          "bridge_sim": 0.19988,
+          "branch_margin": 0.18749,
+          "jaccard_overlap": 0.0084
+        }
+      },
+      {
+        "hops": 3,
+        "mean_pool_nodes": 345.1,
+        "mean_uncapped_nodes": 605.2,
+        "mean_in_cohesion": 0.28465,
+        "mean_out_cohesion": 0.29706,
+        "mean_cohesion": 0.29086,
+        "mean_io_centroid_cos": 0.77482,
+        "mean_bridge_sim": 0.07227,
+        "mean_branch_margin": 0.04601,
+        "mean_jaccard_overlap": 0.11759,
+        "case1": {
+          "n_pool": 386,
+          "mean_cohesion": 0.26212,
+          "io_centroid_cos": 0.4498,
+          "bridge_sim": 0.19988,
+          "branch_margin": 0.18749,
+          "jaccard_overlap": 0.0084
+        }
+      }
+    ],
+    "undirected": [
+      {
+        "hops": 0,
+        "mean_pool_nodes": 11.0,
+        "mean_uncapped_nodes": 10.0,
+        "mean_in_cohesion": 0.6381,
+        "mean_out_cohesion": 0.64637,
+        "mean_cohesion": 0.64223,
+        "mean_io_centroid_cos": 0.25833,
+        "mean_bridge_sim": 0.11868,
+        "mean_branch_margin": 0.36874,
+        "mean_jaccard_overlap": 0.0,
+        "case1": {
+          "n_pool": 29,
+          "mean_cohesion": 0.52255,
+          "io_centroid_cos": 0.01308,
+          "bridge_sim": 0.08708,
+          "branch_margin": 0.56486,
+          "jaccard_overlap": 0.0
+        }
+      },
+      {
+        "hops": 1,
+        "mean_pool_nodes": 53.0,
+        "mean_uncapped_nodes": 51.1,
+        "mean_in_cohesion": 0.38556,
+        "mean_out_cohesion": 0.41361,
+        "mean_cohesion": 0.39958,
+        "mean_io_centroid_cos": 0.45762,
+        "mean_bridge_sim": 0.12065,
+        "mean_branch_margin": 0.17122,
+        "mean_jaccard_overlap": 0.05242,
+        "case1": {
+          "n_pool": 160,
+          "mean_cohesion": 0.31283,
+          "io_centroid_cos": 0.19415,
+          "bridge_sim": 0.1459,
+          "branch_margin": 0.31742,
+          "jaccard_overlap": 0.0
+        }
+      },
+      {
+        "hops": 2,
+        "mean_pool_nodes": 183.6,
+        "mean_uncapped_nodes": 197.0,
+        "mean_in_cohesion": 0.30698,
+        "mean_out_cohesion": 0.32575,
+        "mean_cohesion": 0.31637,
+        "mean_io_centroid_cos": 0.71125,
+        "mean_bridge_sim": 0.0938,
+        "mean_branch_margin": 0.06979,
+        "mean_jaccard_overlap": 0.09019,
+        "case1": {
+          "n_pool": 377,
+          "mean_cohesion": 0.27316,
+          "io_centroid_cos": 0.55887,
+          "bridge_sim": 0.16396,
+          "branch_margin": 0.14891,
+          "jaccard_overlap": 0.02273
+        }
+      },
+      {
+        "hops": 3,
+        "mean_pool_nodes": 329.9,
+        "mean_uncapped_nodes": 504.4,
+        "mean_in_cohesion": 0.29572,
+        "mean_out_cohesion": 0.29601,
+        "mean_cohesion": 0.29586,
+        "mean_io_centroid_cos": 0.84119,
+        "mean_bridge_sim": 0.05538,
+        "mean_branch_margin": 0.01891,
+        "mean_jaccard_overlap": 0.1373,
+        "case1": {
+          "n_pool": 377,
+          "mean_cohesion": 0.27316,
+          "io_centroid_cos": 0.55887,
+          "bridge_sim": 0.16396,
+          "branch_margin": 0.14891,
+          "jaccard_overlap": 0.02273
+        }
+      }
+    ]
+  },
+  "case1_interactive": {
+    "explained_variance_2d": [
+      0.0676,
+      0.0465
+    ],
+    "centroids": [
+      {
+        "label": "Input Centroid (c0)",
+        "cluster": "Input",
+        "x": -0.6784,
+        "y": -0.2064
+      },
+      {
+        "label": "Hidden Centroid (c1)",
+        "cluster": "Hidden",
+        "x": -0.1633,
+        "y": 0.555
+      },
+      {
+        "label": "Output Centroid (c2)",
+        "cluster": "Output",
+        "x": 0.615,
+        "y": -0.2478
+      },
+      {
+        "label": "Static Hidden Anchor (H1)",
+        "cluster": "Anchor",
+        "x": -0.2126,
+        "y": 0.0057
+      }
+    ],
+    "nodes": [
+      {
+        "id": "Matt.5.3",
+        "book": "Matthew",
+        "osis_book": "Matt",
+        "testament": "NT",
+        "role": "root",
+        "text": "Blessed are the poor in spirit: for theirs is the kingdom of heaven.",
+        "w": [
+          0.6798,
+          0.1755,
+          0.1447
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.1944,
+        "y": -0.1328
+      },
+      {
+        "id": "1Cor.1.26",
+        "book": "1Corinthians",
+        "osis_book": "1Cor",
+        "testament": "NT",
+        "role": "branch_input",
+        "text": "For ye see your calling, brethren, how that not many wise men after the flesh, not many mighty, not many noble, are called:",
+        "w": [
+          0.3222,
+          0.3788,
+          0.299
+        ],
+        "dominant_cluster": "Hidden",
+        "x": -0.0104,
+        "y": -0.0082
+      },
+      {
+        "id": "1Kgs.8.45",
+        "book": "1Kings",
+        "osis_book": "1Kgs",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "Then hear thou in heaven their prayer and their supplication, and maintain their cause.",
+        "w": [
+          0.1095,
+          0.7228,
+          0.1677
+        ],
+        "dominant_cluster": "Hidden",
+        "x": 0.1359,
+        "y": 0.386
+      },
+      {
+        "id": "1Kgs.8.49",
+        "book": "1Kings",
+        "osis_book": "1Kgs",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "Then hear thou their prayer and their supplication in heaven thy dwelling place, and maintain their cause,",
+        "w": [
+          0.1347,
+          0.6749,
+          0.1904
+        ],
+        "dominant_cluster": "Hidden",
+        "x": 0.1221,
+        "y": 0.355
+      },
+      {
+        "id": "1Sam.15.17",
+        "book": "1Samuel",
+        "osis_book": "1Sam",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "And Samuel said, When thou wast little in thine own sight, wast thou not made the head of the tribes of Israel, and the LORD anointed thee king over Israel?",
+        "w": [
+          0.282,
+          0.2013,
+          0.5166
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.2205,
+        "y": -0.2695
+      },
+      {
+        "id": "1Sam.2.7",
+        "book": "1Samuel",
+        "osis_book": "1Sam",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "The LORD maketh poor, and maketh rich: he bringeth low, and lifteth up.",
+        "w": [
+          0.8486,
+          0.0945,
+          0.0569
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.3862,
+        "y": -0.2463
+      },
+      {
+        "id": "1Sam.2.8",
+        "book": "1Samuel",
+        "osis_book": "1Sam",
+        "testament": "OT",
+        "role": "seed_input",
+        "text": "He raiseth up the poor out of the dust, and lifteth up the beggar from the dunghill, to set them among princes, and to make them inherit the throne of glory: for the pillars of the earth are the LORD\u2019s, and he hath set the world upon them.",
+        "w": [
+          0.6327,
+          0.1676,
+          0.1997
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.1951,
+        "y": -0.3119
+      },
+      {
+        "id": "1Sam.25.17",
+        "book": "1Samuel",
+        "osis_book": "1Sam",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "Now therefore know and consider what thou wilt do; for evil is determined against our master, and against all his household: for he is such a son of Belial, that a man cannot speak to him.",
+        "w": [
+          0.2651,
+          0.4403,
+          0.2947
+        ],
+        "dominant_cluster": "Hidden",
+        "x": 0.0711,
+        "y": 0.1065
+      },
+      {
+        "id": "2Cor.8.9",
+        "book": "2Corinthians",
+        "osis_book": "2Cor",
+        "testament": "NT",
+        "role": "branch_input",
+        "text": "For ye know the grace of our Lord Jesus Christ, that, though he was rich, yet for your sakes he became poor, that ye through his poverty might be rich.",
+        "w": [
+          0.9326,
+          0.0419,
+          0.0255
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.4336,
+        "y": -0.2908
+      },
+      {
+        "id": "2Sam.20.22",
+        "book": "2Samuel",
+        "osis_book": "2Sam",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "Then the woman went unto all the people in her wisdom. And they cut off the head of Sheba the son of Bichri, and cast it out to Joab. And he blew a trumpet, and they retired from the city, every man to his tent. And Joab returned to Jerusalem unto the king.",
+        "w": [
+          0.3587,
+          0.2239,
+          0.4174
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.126,
+        "y": -0.2473
+      },
+      {
+        "id": "2Sam.22.1",
+        "book": "2Samuel",
+        "osis_book": "2Sam",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "And David spake unto the LORD the words of this song in the day that the LORD had delivered him out of the hand of all his enemies, and out of the hand of Saul:",
+        "w": [
+          0.4092,
+          0.275,
+          0.3157
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.0004,
+        "y": -0.1172
+      },
+      {
+        "id": "2Sam.22.28",
+        "book": "2Samuel",
+        "osis_book": "2Sam",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "And the afflicted people thou wilt save: but thine eyes are upon the haughty, that thou mayest bring them down.",
+        "w": [
+          0.3488,
+          0.4965,
+          0.1547
+        ],
+        "dominant_cluster": "Hidden",
+        "x": -0.1285,
+        "y": 0.1701
+      },
+      {
+        "id": "2Sam.7.8",
+        "book": "2Samuel",
+        "osis_book": "2Sam",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "Now therefore so shalt thou say unto my servant David, Thus saith the LORD of hosts, I took thee from the sheepcote, from following the sheep, to be ruler over my people, over Israel:",
+        "w": [
+          0.2931,
+          0.2603,
+          0.4467
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.1628,
+        "y": -0.0805
+      },
+      {
+        "id": "Acts.5.18",
+        "book": "Acts",
+        "osis_book": "Acts",
+        "testament": "NT",
+        "role": "branch_input",
+        "text": "And laid their hands on the apostles, and put them in the common prison.",
+        "w": [
+          0.354,
+          0.305,
+          0.341
+        ],
+        "dominant_cluster": "Input",
+        "x": 0.0569,
+        "y": -0.091
+      },
+      {
+        "id": "Amos.2.7",
+        "book": "Amos",
+        "osis_book": "Amos",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "That pant after the dust of the earth on the head of the poor, and turn aside the way of the meek: and a man and his father will go in unto the same maid, to profane my holy name:",
+        "w": [
+          0.4751,
+          0.3411,
+          0.1837
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.1489,
+        "y": 0.0464
+      },
+      {
+        "id": "Dan.2.48",
+        "book": "Daniel",
+        "osis_book": "Dan",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "Then the king made Daniel a great man, and gave him many great gifts, and made him ruler over the whole province of Babylon, and chief of the governors over all the wise men of Babylon.",
+        "w": [
+          0.3149,
+          0.173,
+          0.5122
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.1465,
+        "y": -0.4131
+      },
+      {
+        "id": "Dan.6.3",
+        "book": "Daniel",
+        "osis_book": "Dan",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "Then this Daniel was preferred above the presidents and princes, because an excellent spirit was in him; and the king thought to set him over the whole realm.",
+        "w": [
+          0.2915,
+          0.1759,
+          0.5326
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.1364,
+        "y": -0.3787
+      },
+      {
+        "id": "Eccl.2.16",
+        "book": "Ecclesiastes",
+        "osis_book": "Eccl",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "For there is no remembrance of the wise more than of the fool for ever; seeing that which now is in the days to come shall all be forgotten. And how dieth the wise man? as the fool.",
+        "w": [
+          0.4209,
+          0.3736,
+          0.2055
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.1053,
+        "y": 0.0105
+      },
+      {
+        "id": "Eccl.4.13",
+        "book": "Ecclesiastes",
+        "osis_book": "Eccl",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "Better is a poor and a wise child than an old and foolish king, who will no more be admonished.",
+        "w": [
+          0.6251,
+          0.2246,
+          0.1503
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.2331,
+        "y": -0.1205
+      },
+      {
+        "id": "Eccl.4.14",
+        "book": "Ecclesiastes",
+        "osis_book": "Eccl",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "For out of prison he cometh to reign; whereas also he that is born in his kingdom becometh poor.",
+        "w": [
+          0.7121,
+          0.0952,
+          0.1927
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.2005,
+        "y": -0.4379
+      },
+      {
+        "id": "Eccl.9.15",
+        "book": "Ecclesiastes",
+        "osis_book": "Eccl",
+        "testament": "OT",
+        "role": "seed_input",
+        "text": "Now there was found in it a poor wise man, and he by his wisdom delivered the city; yet no man remembered that same poor man.",
+        "w": [
+          0.6899,
+          0.1707,
+          0.1394
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.2694,
+        "y": -0.313
+      },
+      {
+        "id": "Eph.4.28",
+        "book": "Ephesians",
+        "osis_book": "Eph",
+        "testament": "NT",
+        "role": "branch_input",
+        "text": "Let him that stole steal no more: but rather let him labour, working with his hands the thing which is good, that he may have to give to him that needeth.",
+        "w": [
+          0.6839,
+          0.2355,
+          0.0806
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.3857,
+        "y": 0.0062
+      },
+      {
+        "id": "Esth.6.2",
+        "book": "Esther",
+        "osis_book": "Esth",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "And it was found written, that Mordecai had told of Bigthana and Teresh, two of the king\u2019s chamberlains, the keepers of the door, who sought to lay hand on the king Ahasuerus.",
+        "w": [
+          0.4085,
+          0.2163,
+          0.3752
+        ],
+        "dominant_cluster": "Input",
+        "x": 0.0221,
+        "y": -0.2492
+      },
+      {
+        "id": "Exod.5.2",
+        "book": "Exodus",
+        "osis_book": "Exod",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "And Pharaoh said, Who is the LORD, that I should obey his voice to let Israel go? I know not the LORD, neither will I let Israel go.",
+        "w": [
+          0.2387,
+          0.2097,
+          0.5516
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.2409,
+        "y": -0.1819
+      },
+      {
+        "id": "Ezek.17.24",
+        "book": "Ezekiel",
+        "osis_book": "Ezek",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "And all the trees of the field shall know that I the LORD have brought down the high tree, have exalted the low tree, have dried up the green tree, and have made the dry tree to flourish: I the LORD have spoken and have done it.",
+        "w": [
+          0.2771,
+          0.4126,
+          0.3103
+        ],
+        "dominant_cluster": "Hidden",
+        "x": 0.0648,
+        "y": 0.0541
+      },
+      {
+        "id": "Ezek.22.29",
+        "book": "Ezekiel",
+        "osis_book": "Ezek",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "The people of the land have used oppression, and exercised robbery, and have vexed the poor and needy: yea, they have oppressed the stranger wrongfully.",
+        "w": [
+          0.6953,
+          0.2428,
+          0.0619
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.4269,
+        "y": 0.0765
+      },
+      {
+        "id": "Ezek.34.16",
+        "book": "Ezekiel",
+        "osis_book": "Ezek",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "I will seek that which was lost, and bring again that which was driven away, and will bind up that which was broken, and will strengthen that which was sick: but I will destroy the fat and the strong; I will feed them with judgment.",
+        "w": [
+          0.3267,
+          0.535,
+          0.1383
+        ],
+        "dominant_cluster": "Hidden",
+        "x": -0.1371,
+        "y": 0.2706
+      },
+      {
+        "id": "Ezek.35.10",
+        "book": "Ezekiel",
+        "osis_book": "Ezek",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "Because thou hast said, These two nations and these two countries shall be mine, and we will possess it; whereas the LORD was there:",
+        "w": [
+          0.1872,
+          0.2156,
+          0.5972
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.2618,
+        "y": -0.13
+      },
+      {
+        "id": "Gen.40.23",
+        "book": "Genesis",
+        "osis_book": "Gen",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "Yet did not the chief butler remember Joseph, but forgat him.",
+        "w": [
+          0.3825,
+          0.3035,
+          0.3139
+        ],
+        "dominant_cluster": "Input",
+        "x": 0.0205,
+        "y": -0.1292
+      },
+      {
+        "id": "Heb.13.16",
+        "book": "Hebrews",
+        "osis_book": "Heb",
+        "testament": "NT",
+        "role": "branch_input",
+        "text": "But to do good and to communicate forget not: for with such sacrifices God is well pleased.",
+        "w": [
+          0.3077,
+          0.4996,
+          0.1927
+        ],
+        "dominant_cluster": "Hidden",
+        "x": -0.065,
+        "y": 0.0938
+      },
+      {
+        "id": "Isa.10.2",
+        "book": "Isaiah",
+        "osis_book": "Isa",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "To turn aside the needy from judgment, and to take away the right from the poor of my people, that widows may be their prey, and that they may rob the fatherless!",
+        "w": [
+          0.4462,
+          0.4603,
+          0.0935
+        ],
+        "dominant_cluster": "Hidden",
+        "x": -0.2773,
+        "y": 0.2378
+      },
+      {
+        "id": "Isa.57.15",
+        "book": "Isaiah",
+        "osis_book": "Isa",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "For thus saith the high and lofty One that inhabiteth eternity, whose name is Holy; I dwell in the high and holy place, with him also that is of a contrite and humble spirit, to revive the spirit of the humble, and to revive the heart of the contrite ones.",
+        "w": [
+          0.2469,
+          0.4629,
+          0.2902
+        ],
+        "dominant_cluster": "Hidden",
+        "x": 0.0511,
+        "y": 0.0592
+      },
+      {
+        "id": "Isa.66.2",
+        "book": "Isaiah",
+        "osis_book": "Isa",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "For all those things hath mine hand made, and all those things have been, saith the LORD: but to this man will I look, even to him that is poor and of a contrite spirit, and trembleth at my word.",
+        "w": [
+          0.4016,
+          0.4632,
+          0.1352
+        ],
+        "dominant_cluster": "Hidden",
+        "x": -0.1568,
+        "y": 0.103
+      },
+      {
+        "id": "Jas.1.9",
+        "book": "James",
+        "osis_book": "Jas",
+        "testament": "NT",
+        "role": "branch_input",
+        "text": "Let the brother of low degree rejoice in that he is exalted:",
+        "w": [
+          0.4166,
+          0.3732,
+          0.2102
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.1314,
+        "y": 0.0266
+      },
+      {
+        "id": "Jas.2.3",
+        "book": "James",
+        "osis_book": "Jas",
+        "testament": "NT",
+        "role": "branch_input",
+        "text": "And ye have respect to him that weareth the gay clothing, and say unto him, Sit thou here in a good place; and say to the poor, Stand thou there, or sit here under my footstool:",
+        "w": [
+          0.3335,
+          0.4309,
+          0.2356
+        ],
+        "dominant_cluster": "Hidden",
+        "x": -0.0375,
+        "y": 0.0778
+      },
+      {
+        "id": "Jas.2.5",
+        "book": "James",
+        "osis_book": "Jas",
+        "testament": "NT",
+        "role": "seed_input",
+        "text": "Hearken, my beloved brethren, Hath not God chosen the poor of this world rich in faith, and heirs of the kingdom which he hath promised to them that love him?",
+        "w": [
+          0.5264,
+          0.1593,
+          0.3144
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.0619,
+        "y": -0.323
+      },
+      {
+        "id": "Jas.2.6",
+        "book": "James",
+        "osis_book": "Jas",
+        "testament": "NT",
+        "role": "branch_input",
+        "text": "But ye have despised the poor. Do not rich men oppress you, and draw you before the judgment seats?",
+        "w": [
+          0.7533,
+          0.197,
+          0.0497
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.4363,
+        "y": 0.035
+      },
+      {
+        "id": "Jer.22.16",
+        "book": "Jeremiah",
+        "osis_book": "Jer",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "He judged the cause of the poor and needy; then it was well with him: was not this to know me? saith the LORD.",
+        "w": [
+          0.869,
+          0.0845,
+          0.0465
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.4186,
+        "y": -0.3003
+      },
+      {
+        "id": "Job.24.14",
+        "book": "Job",
+        "osis_book": "Job",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "The murderer rising with the light killeth the poor and needy, and in the night is as a thief.",
+        "w": [
+          0.7153,
+          0.2026,
+          0.0821
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.3892,
+        "y": -0.0088
+      },
+      {
+        "id": "Job.24.4",
+        "book": "Job",
+        "osis_book": "Job",
+        "testament": "OT",
+        "role": "seed_input",
+        "text": "They turn the needy out of the way: the poor of the earth hide themselves together.",
+        "w": [
+          0.7836,
+          0.1726,
+          0.0439
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.4772,
+        "y": 0.0474
+      },
+      {
+        "id": "Job.36.10",
+        "book": "Job",
+        "osis_book": "Job",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "He openeth also their ear to discipline, and commandeth that they return from iniquity.",
+        "w": [
+          0.2883,
+          0.4968,
+          0.2149
+        ],
+        "dominant_cluster": "Hidden",
+        "x": -0.0345,
+        "y": 0.1079
+      },
+      {
+        "id": "Job.36.15",
+        "book": "Job",
+        "osis_book": "Job",
+        "testament": "OT",
+        "role": "seed_input",
+        "text": "He delivereth the poor in his affliction, and openeth their ears in oppression.",
+        "w": [
+          0.9179,
+          0.0602,
+          0.0218
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.4878,
+        "y": -0.1802
+      },
+      {
+        "id": "Job.4.10",
+        "book": "Job",
+        "osis_book": "Job",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "The roaring of the lion, and the voice of the fierce lion, and the teeth of the young lions, are broken.",
+        "w": [
+          0.377,
+          0.407,
+          0.216
+        ],
+        "dominant_cluster": "Hidden",
+        "x": -0.0719,
+        "y": 0.1134
+      },
+      {
+        "id": "Job.5.11",
+        "book": "Job",
+        "osis_book": "Job",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "To set up on high those that be low; that those which mourn may be exalted to safety.",
+        "w": [
+          0.3329,
+          0.5257,
+          0.1414
+        ],
+        "dominant_cluster": "Hidden",
+        "x": -0.1746,
+        "y": 0.2
+      },
+      {
+        "id": "Job.5.15",
+        "book": "Job",
+        "osis_book": "Job",
+        "testament": "OT",
+        "role": "seed_input",
+        "text": "But he saveth the poor from the sword, from their mouth, and from the hand of the mighty.",
+        "w": [
+          0.775,
+          0.1224,
+          0.1026
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.3186,
+        "y": -0.2712
+      },
+      {
+        "id": "Luke.1.52",
+        "book": "Luke",
+        "osis_book": "Luke",
+        "testament": "NT",
+        "role": "branch_input",
+        "text": "He hath put down the mighty from their seats, and exalted them of low degree.",
+        "w": [
+          0.4184,
+          0.3853,
+          0.1963
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.1445,
+        "y": -0.0132
+      },
+      {
+        "id": "Luke.1.53",
+        "book": "Luke",
+        "osis_book": "Luke",
+        "testament": "NT",
+        "role": "branch_input",
+        "text": "He hath filled the hungry with good things; and the rich he hath sent empty away.",
+        "w": [
+          0.828,
+          0.095,
+          0.0771
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.3802,
+        "y": -0.3441
+      },
+      {
+        "id": "Luke.12.21",
+        "book": "Luke",
+        "osis_book": "Luke",
+        "testament": "NT",
+        "role": "branch_input",
+        "text": "So is he that layeth up treasure for himself, and is not rich toward God.",
+        "w": [
+          0.7803,
+          0.1076,
+          0.1121
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.2581,
+        "y": -0.3411
+      },
+      {
+        "id": "Luke.4.18",
+        "book": "Luke",
+        "osis_book": "Luke",
+        "testament": "NT",
+        "role": "branch_input",
+        "text": "The Spirit of the Lord is upon me, because he hath anointed me to preach the gospel to the poor; he hath sent me to heal the brokenhearted, to preach deliverance to the captives, and recovering of sight to the blind, to set at liberty them that are bruised,",
+        "w": [
+          0.2586,
+          0.541,
+          0.2004
+        ],
+        "dominant_cluster": "Hidden",
+        "x": -0.0061,
+        "y": 0.1356
+      },
+      {
+        "id": "Luke.6.20",
+        "book": "Luke",
+        "osis_book": "Luke",
+        "testament": "NT",
+        "role": "branch_input",
+        "text": "And he lifted up his eyes on his disciples, and said, Blessed be ye poor: for yours is the kingdom of God.",
+        "w": [
+          0.5736,
+          0.0884,
+          0.338
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.0778,
+        "y": -0.498
+      },
+      {
+        "id": "Matt.18.10",
+        "book": "Matthew",
+        "osis_book": "Matt",
+        "testament": "NT",
+        "role": "branch_input",
+        "text": "Take heed that ye despise not one of these little ones; for I say unto you, That in heaven their angels do always behold the face of my Father which is in heaven.",
+        "w": [
+          0.172,
+          0.4919,
+          0.3361
+        ],
+        "dominant_cluster": "Hidden",
+        "x": 0.1953,
+        "y": 0.244
+      },
+      {
+        "id": "Prov.18.23",
+        "book": "Proverbs",
+        "osis_book": "Prov",
+        "testament": "OT",
+        "role": "seed_input",
+        "text": "The poor useth intreaties; but the rich answereth roughly.",
+        "w": [
+          0.5803,
+          0.2777,
+          0.1419
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.2632,
+        "y": -0.005
+      },
+      {
+        "id": "Prov.19.17",
+        "book": "Proverbs",
+        "osis_book": "Prov",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "He that hath pity upon the poor lendeth unto the LORD; and that which he hath given will he pay him again.",
+        "w": [
+          0.8335,
+          0.1006,
+          0.0659
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.3181,
+        "y": -0.252
+      },
+      {
+        "id": "Prov.22.9",
+        "book": "Proverbs",
+        "osis_book": "Prov",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "He that hath a bountiful eye shall be blessed; for he giveth of his bread to the poor.",
+        "w": [
+          0.8181,
+          0.12,
+          0.0619
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.3582,
+        "y": -0.1989
+      },
+      {
+        "id": "Prov.23.10",
+        "book": "Proverbs",
+        "osis_book": "Prov",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "Remove not the old landmark; and enter not into the fields of the fatherless:",
+        "w": [
+          0.3609,
+          0.3583,
+          0.2808
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.0058,
+        "y": 0.021
+      },
+      {
+        "id": "Prov.23.18",
+        "book": "Proverbs",
+        "osis_book": "Prov",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "For surely there is an end; and thine expectation shall not be cut off.",
+        "w": [
+          0.2939,
+          0.4644,
+          0.2417
+        ],
+        "dominant_cluster": "Hidden",
+        "x": -0.0186,
+        "y": 0.2256
+      },
+      {
+        "id": "Prov.24.14",
+        "book": "Proverbs",
+        "osis_book": "Prov",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "So shall the knowledge of wisdom be unto thy soul: when thou hast found it, then there shall be a reward, and thy expectation shall not be cut off.",
+        "w": [
+          0.183,
+          0.6128,
+          0.2042
+        ],
+        "dominant_cluster": "Hidden",
+        "x": 0.0425,
+        "y": 0.2174
+      },
+      {
+        "id": "Prov.28.28",
+        "book": "Proverbs",
+        "osis_book": "Prov",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "When the wicked rise, men hide themselves: but when they perish, the righteous increase.",
+        "w": [
+          0.3225,
+          0.5579,
+          0.1196
+        ],
+        "dominant_cluster": "Hidden",
+        "x": -0.197,
+        "y": 0.194
+      },
+      {
+        "id": "Prov.31.20",
+        "book": "Proverbs",
+        "osis_book": "Prov",
+        "testament": "OT",
+        "role": "seed_input",
+        "text": "She stretcheth out her hand to the poor; yea, she reacheth forth her hands to the needy.",
+        "w": [
+          0.7562,
+          0.178,
+          0.0659
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.4245,
+        "y": -0.0219
+      },
+      {
+        "id": "Prov.5.22",
+        "book": "Proverbs",
+        "osis_book": "Prov",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "His own iniquities shall take the wicked himself, and he shall be holden with the cords of his sins.",
+        "w": [
+          0.3424,
+          0.3286,
+          0.329
+        ],
+        "dominant_cluster": "Input",
+        "x": 0.0077,
+        "y": -0.0294
+      },
+      {
+        "id": "Ps.10.17",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "LORD, thou hast heard the desire of the humble: thou wilt prepare their heart, thou wilt cause thine ear to hear:",
+        "w": [
+          0.2016,
+          0.7193,
+          0.0791
+        ],
+        "dominant_cluster": "Hidden",
+        "x": -0.1623,
+        "y": 0.2051
+      },
+      {
+        "id": "Ps.10.2",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "seed_input",
+        "text": "The wicked in his pride doth persecute the poor: let them be taken in the devices that they have imagined.",
+        "w": [
+          0.7114,
+          0.2343,
+          0.0543
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.4494,
+        "y": 0.0394
+      },
+      {
+        "id": "Ps.101.5",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "Whoso privily slandereth his neighbour, him will I cut off: him that hath an high look and a proud heart will not I suffer.",
+        "w": [
+          0.3398,
+          0.5663,
+          0.0938
+        ],
+        "dominant_cluster": "Hidden",
+        "x": -0.2504,
+        "y": 0.2681
+      },
+      {
+        "id": "Ps.107.41",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "Yet setteth he the poor on high from affliction, and maketh him families like a flock.",
+        "w": [
+          0.8526,
+          0.1022,
+          0.0452
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.4401,
+        "y": -0.1609
+      },
+      {
+        "id": "Ps.109.16",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "Because that he remembered not to shew mercy, but persecuted the poor and needy man, that he might even slay the broken in heart.",
+        "w": [
+          0.6524,
+          0.2332,
+          0.1144
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.3082,
+        "y": -0.204
+      },
+      {
+        "id": "Ps.109.31",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "For he shall stand at the right hand of the poor, to save him from those that condemn his soul.",
+        "w": [
+          0.7812,
+          0.1585,
+          0.0603
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.3566,
+        "y": -0.0737
+      },
+      {
+        "id": "Ps.113.7",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "seed_input",
+        "text": "He raiseth up the poor out of the dust, and lifteth the needy out of the dunghill;",
+        "w": [
+          0.9194,
+          0.0607,
+          0.0199
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.5982,
+        "y": -0.1883
+      },
+      {
+        "id": "Ps.119.122",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "Be surety for thy servant for good: let not the proud oppress me.",
+        "w": [
+          0.3012,
+          0.6216,
+          0.0772
+        ],
+        "dominant_cluster": "Hidden",
+        "x": -0.2604,
+        "y": 0.2521
+      },
+      {
+        "id": "Ps.12.5",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "For the oppression of the poor, for the sighing of the needy, now will I arise, saith the LORD; I will set him in safety from him that puffeth at him.",
+        "w": [
+          0.6455,
+          0.2763,
+          0.0782
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.3036,
+        "y": 0.0763
+      },
+      {
+        "id": "Ps.14.6",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "seed_input",
+        "text": "Ye have shamed the counsel of the poor, because the LORD is his refuge.",
+        "w": [
+          0.725,
+          0.1991,
+          0.076
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.3372,
+        "y": -0.0938
+      },
+      {
+        "id": "Ps.140.12",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "seed_input",
+        "text": "I know that the LORD will maintain the cause of the afflicted, and the right of the poor.",
+        "w": [
+          0.6471,
+          0.272,
+          0.0809
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.2808,
+        "y": 0.0792
+      },
+      {
+        "id": "Ps.146.7",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "Which executeth judgment for the oppressed: which giveth food to the hungry. The LORD looseth the prisoners:",
+        "w": [
+          0.5979,
+          0.2743,
+          0.1278
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.2579,
+        "y": 0.0185
+      },
+      {
+        "id": "Ps.18.27",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "seed_input",
+        "text": "For thou wilt save the afflicted people; but wilt bring down high looks.",
+        "w": [
+          0.3774,
+          0.5272,
+          0.0954
+        ],
+        "dominant_cluster": "Hidden",
+        "x": -0.2398,
+        "y": 0.2413
+      },
+      {
+        "id": "Ps.22.7",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "All they that see me laugh me to scorn: they shoot out the lip, they shake the head, saying,",
+        "w": [
+          0.2501,
+          0.5073,
+          0.2426
+        ],
+        "dominant_cluster": "Hidden",
+        "x": 0.0514,
+        "y": 0.2725
+      },
+      {
+        "id": "Ps.3.4",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "I cried unto the LORD with my voice, and he heard me out of his holy hill. Selah.",
+        "w": [
+          0.2291,
+          0.3922,
+          0.3786
+        ],
+        "dominant_cluster": "Hidden",
+        "x": 0.1873,
+        "y": 0.0417
+      },
+      {
+        "id": "Ps.31.18",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "Let the lying lips be put to silence; which speak grievous things proudly and contemptuously against the righteous.",
+        "w": [
+          0.1294,
+          0.7378,
+          0.1328
+        ],
+        "dominant_cluster": "Hidden",
+        "x": 0.0496,
+        "y": 0.4084
+      },
+      {
+        "id": "Ps.34.17",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "The righteous cry, and the LORD heareth, and delivereth them out of all their troubles.",
+        "w": [
+          0.2311,
+          0.5441,
+          0.2249
+        ],
+        "dominant_cluster": "Hidden",
+        "x": 0.0424,
+        "y": 0.1872
+      },
+      {
+        "id": "Ps.34.6",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "seed_input",
+        "text": "This poor man cried, and the LORD heard him, and saved him out of all his troubles.",
+        "w": [
+          0.6156,
+          0.2322,
+          0.1522
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.2161,
+        "y": -0.2401
+      },
+      {
+        "id": "Ps.35.10",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "All my bones shall say, LORD, who is like unto thee, which deliverest the poor from him that is too strong for him, yea, the poor and the needy from him that spoileth him?",
+        "w": [
+          0.8674,
+          0.0821,
+          0.0505
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.3668,
+        "y": -0.1734
+      },
+      {
+        "id": "Ps.36.11",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "Let not the foot of pride come against me, and let not the hand of the wicked remove me.",
+        "w": [
+          0.2113,
+          0.6865,
+          0.1022
+        ],
+        "dominant_cluster": "Hidden",
+        "x": -0.1429,
+        "y": 0.4243
+      },
+      {
+        "id": "Ps.4.2",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "O ye sons of men, how long will ye turn my glory into shame? how long will ye love vanity, and seek after leasing? Selah.",
+        "w": [
+          0.2882,
+          0.5419,
+          0.1699
+        ],
+        "dominant_cluster": "Hidden",
+        "x": -0.0875,
+        "y": 0.2825
+      },
+      {
+        "id": "Ps.40.17",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "But I am poor and needy; yet the Lord thinketh upon me: thou art my help and my deliverer; make no tarrying, O my God.",
+        "w": [
+          0.7564,
+          0.1923,
+          0.0513
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.3588,
+        "y": -0.0048
+      },
+      {
+        "id": "Ps.41.1",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "Blessed is he that considereth the poor: the LORD will deliver him in time of trouble.",
+        "w": [
+          0.9741,
+          0.0198,
+          0.0061
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.5346,
+        "y": -0.1899
+      },
+      {
+        "id": "Ps.42.10",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "As with a sword in my bones, mine enemies reproach me; while they say daily unto me, Where is thy God?",
+        "w": [
+          0.2363,
+          0.4433,
+          0.3204
+        ],
+        "dominant_cluster": "Hidden",
+        "x": 0.1292,
+        "y": 0.1809
+      },
+      {
+        "id": "Ps.46.1",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "God is our refuge and strength, a very present help in trouble.",
+        "w": [
+          0.3764,
+          0.4931,
+          0.1304
+        ],
+        "dominant_cluster": "Hidden",
+        "x": -0.1584,
+        "y": 0.1073
+      },
+      {
+        "id": "Ps.59.12",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "For the sin of their mouth and the words of their lips let them even be taken in their pride: and for cursing and lying which they speak.",
+        "w": [
+          0.1594,
+          0.6768,
+          0.1638
+        ],
+        "dominant_cluster": "Hidden",
+        "x": 0.0495,
+        "y": 0.3509
+      },
+      {
+        "id": "Ps.66.16",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "Come and hear, all ye that fear God, and I will declare what he hath done for my soul.",
+        "w": [
+          0.1554,
+          0.6021,
+          0.2424
+        ],
+        "dominant_cluster": "Hidden",
+        "x": 0.1533,
+        "y": 0.3028
+      },
+      {
+        "id": "Ps.68.6",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "God setteth the solitary in families: he bringeth out those which are bound with chains: but the rebellious dwell in a dry land.",
+        "w": [
+          0.49,
+          0.2272,
+          0.2828
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.0811,
+        "y": -0.1871
+      },
+      {
+        "id": "Ps.69.33",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "seed_input",
+        "text": "For the LORD heareth the poor, and despiseth not his prisoners.",
+        "w": [
+          0.7939,
+          0.1462,
+          0.0599
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.3543,
+        "y": -0.1034
+      },
+      {
+        "id": "Ps.7.16",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "His mischief shall return upon his own head, and his violent dealing shall come down upon his own pate.",
+        "w": [
+          0.4279,
+          0.3948,
+          0.1773
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.1617,
+        "y": 0.1152
+      },
+      {
+        "id": "Ps.72.13",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "seed_input",
+        "text": "He shall spare the poor and needy, and shall save the souls of the needy.",
+        "w": [
+          0.9293,
+          0.0534,
+          0.0173
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.4874,
+        "y": -0.0956
+      },
+      {
+        "id": "Ps.72.4",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "He shall judge the poor of the people, he shall save the children of the needy, and shall break in pieces the oppressor.",
+        "w": [
+          0.8377,
+          0.1159,
+          0.0463
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.3836,
+        "y": -0.0768
+      },
+      {
+        "id": "Ps.9.18",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "seed_input",
+        "text": "For the needy shall not alway be forgotten: the expectation of the poor shall not perish for ever.",
+        "w": [
+          0.7094,
+          0.2411,
+          0.0495
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.4415,
+        "y": 0.1475
+      },
+      {
+        "id": "Ps.9.4",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "For thou hast maintained my right and my cause; thou satest in the throne judging right.",
+        "w": [
+          0.2421,
+          0.4795,
+          0.2784
+        ],
+        "dominant_cluster": "Hidden",
+        "x": 0.0639,
+        "y": 0.1645
+      },
+      {
+        "id": "Ps.9.9",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "The LORD also will be a refuge for the oppressed, a refuge in times of trouble.",
+        "w": [
+          0.4358,
+          0.3651,
+          0.1991
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.1192,
+        "y": 0.0305
+      },
+      {
+        "id": "Rev.2.10",
+        "book": "Revelation",
+        "osis_book": "Rev",
+        "testament": "NT",
+        "role": "branch_input",
+        "text": "Fear none of those things which thou shalt suffer: behold, the devil shall cast some of you into prison, that ye may be tried; and ye shall have tribulation ten days: be thou faithful unto death, and I will give thee a crown of life.",
+        "w": [
+          0.1535,
+          0.5658,
+          0.2807
+        ],
+        "dominant_cluster": "Hidden",
+        "x": 0.2128,
+        "y": 0.3686
+      },
+      {
+        "id": "Rev.2.9",
+        "book": "Revelation",
+        "osis_book": "Rev",
+        "testament": "NT",
+        "role": "branch_input",
+        "text": "I know thy works, and tribulation, and poverty, (but thou art rich) and I know the blasphemy of them which say they are Jews, and are not, but are the synagogue of Satan.",
+        "w": [
+          0.2645,
+          0.3208,
+          0.4147
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.1772,
+        "y": 0.0451
+      },
+      {
+        "id": "Rom.12.13",
+        "book": "Romans",
+        "osis_book": "Rom",
+        "testament": "NT",
+        "role": "branch_input",
+        "text": "Distributing to the necessity of saints; given to hospitality.",
+        "w": [
+          0.4436,
+          0.3853,
+          0.1711
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.1646,
+        "y": 0.1038
+      },
+      {
+        "id": "Zech.9.11",
+        "book": "Zechariah",
+        "osis_book": "Zech",
+        "testament": "OT",
+        "role": "branch_input",
+        "text": "As for thee also, by the blood of thy covenant I have sent forth thy prisoners out of the pit wherein is no water.",
+        "w": [
+          0.2466,
+          0.3298,
+          0.4236
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.184,
+        "y": 0.0699
+      },
+      {
+        "id": "2Chr.34.27",
+        "book": "2Chronicles",
+        "osis_book": "2Chr",
+        "testament": "OT",
+        "role": "branch_root",
+        "text": "Because thine heart was tender, and thou didst humble thyself before God, when thou heardest his words against this place, and against the inhabitants thereof, and humbledst thyself before me, and didst rend thy clothes, and weep before me; I have even heard thee also, saith the LORD.",
+        "w": [
+          0.2869,
+          0.5171,
+          0.1961
+        ],
+        "dominant_cluster": "Hidden",
+        "x": -0.0413,
+        "y": 0.071
+      },
+      {
+        "id": "2Chr.7.14",
+        "book": "2Chronicles",
+        "osis_book": "2Chr",
+        "testament": "OT",
+        "role": "branch_root",
+        "text": "If my people, which are called by my name, shall humble themselves, and pray, and seek my face, and turn from their wicked ways; then will I hear from heaven, and will forgive their sin, and will heal their land.",
+        "w": [
+          0.1203,
+          0.6188,
+          0.2609
+        ],
+        "dominant_cluster": "Hidden",
+        "x": 0.1692,
+        "y": 0.333
+      },
+      {
+        "id": "Isa.61.1",
+        "book": "Isaiah",
+        "osis_book": "Isa",
+        "testament": "OT",
+        "role": "branch_output",
+        "text": "The Spirit of the Lord GOD is upon me; because the LORD hath anointed me to preach good tidings unto the meek; he hath sent me to bind up the brokenhearted, to proclaim liberty to the captives, and the opening of the prison to them that are bound;",
+        "w": [
+          0.2234,
+          0.5138,
+          0.2627
+        ],
+        "dominant_cluster": "Hidden",
+        "x": 0.0726,
+        "y": 0.1407
+      },
+      {
+        "id": "Luke.18.14",
+        "book": "Luke",
+        "osis_book": "Luke",
+        "testament": "NT",
+        "role": "branch_root",
+        "text": "I tell you, this man went down to his house justified rather than the other: for every one that exalteth himself shall be abased; and he that humbleth himself shall be exalted.",
+        "w": [
+          0.3665,
+          0.4271,
+          0.2064
+        ],
+        "dominant_cluster": "Hidden",
+        "x": -0.1032,
+        "y": -0.0256
+      },
+      {
+        "id": "Matt.18.1",
+        "book": "Matthew",
+        "osis_book": "Matt",
+        "testament": "NT",
+        "role": "branch_root",
+        "text": "At the same time came the disciples unto Jesus, saying, Who is the greatest in the kingdom of heaven?",
+        "w": [
+          0.0409,
+          0.0449,
+          0.9142
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.4776,
+        "y": -0.3339
+      },
+      {
+        "id": "Mic.6.8",
+        "book": "Micah",
+        "osis_book": "Mic",
+        "testament": "OT",
+        "role": "branch_root",
+        "text": "He hath shewed thee, O man, what is good; and what doth the LORD require of thee, but to do justly, and to love mercy, and to walk humbly with thy God?",
+        "w": [
+          0.3731,
+          0.4012,
+          0.2257
+        ],
+        "dominant_cluster": "Hidden",
+        "x": -0.0552,
+        "y": -0.0054
+      },
+      {
+        "id": "Prov.16.19",
+        "book": "Proverbs",
+        "osis_book": "Prov",
+        "testament": "OT",
+        "role": "branch_root",
+        "text": "Better it is to be of an humble spirit with the lowly, than to divide the spoil with the proud.",
+        "w": [
+          0.2634,
+          0.6341,
+          0.1025
+        ],
+        "dominant_cluster": "Hidden",
+        "x": -0.1962,
+        "y": 0.1906
+      },
+      {
+        "id": "Prov.29.23",
+        "book": "Proverbs",
+        "osis_book": "Prov",
+        "testament": "OT",
+        "role": "branch_root",
+        "text": "A man\u2019s pride shall bring him low: but honour shall uphold the humble in spirit.",
+        "w": [
+          0.2459,
+          0.6909,
+          0.0631
+        ],
+        "dominant_cluster": "Hidden",
+        "x": -0.2733,
+        "y": 0.2211
+      },
+      {
+        "id": "Ps.34.18",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "branch_root",
+        "text": "The LORD is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit.",
+        "w": [
+          0.2533,
+          0.5851,
+          0.1616
+        ],
+        "dominant_cluster": "Hidden",
+        "x": -0.0436,
+        "y": 0.1744
+      },
+      {
+        "id": "Ps.51.17",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "branch_root",
+        "text": "The sacrifices of God are a broken spirit: a broken and a contrite heart, O God, thou wilt not despise.",
+        "w": [
+          0.3515,
+          0.4902,
+          0.1583
+        ],
+        "dominant_cluster": "Hidden",
+        "x": -0.1187,
+        "y": 0.1362
+      },
+      {
+        "id": "1Cor.3.6",
+        "book": "1Corinthians",
+        "osis_book": "1Cor",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "I have planted, Apollos watered; but God gave the increase.",
+        "w": [
+          0.3438,
+          0.3747,
+          0.2816
+        ],
+        "dominant_cluster": "Hidden",
+        "x": 0.0068,
+        "y": 0.0259
+      },
+      {
+        "id": "1Cor.5.12",
+        "book": "1Corinthians",
+        "osis_book": "1Cor",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "For what have I to do to judge them also that are without? do not ye judge them that are within?",
+        "w": [
+          0.2425,
+          0.5731,
+          0.1844
+        ],
+        "dominant_cluster": "Hidden",
+        "x": -0.027,
+        "y": 0.2925
+      },
+      {
+        "id": "1Pet.1.23",
+        "book": "1Peter",
+        "osis_book": "1Pet",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "Being born again, not of corruptible seed, but of incorruptible, by the word of God, which liveth and abideth for ever.",
+        "w": [
+          0.3107,
+          0.3692,
+          0.3201
+        ],
+        "dominant_cluster": "Hidden",
+        "x": 0.0402,
+        "y": 0.0207
+      },
+      {
+        "id": "1Pet.2.9",
+        "book": "1Peter",
+        "osis_book": "1Pet",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "But ye are a chosen generation, a royal priesthood, an holy nation, a peculiar people; that ye should shew forth the praises of him who hath called you out of darkness into his marvellous light:",
+        "w": [
+          0.2142,
+          0.287,
+          0.4988
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.1678,
+        "y": -0.0619
+      },
+      {
+        "id": "1Thess.4.12",
+        "book": "1Thessalonians",
+        "osis_book": "1Thess",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "That ye may walk honestly toward them that are without, and that ye may have lack of nothing.",
+        "w": [
+          0.1772,
+          0.6995,
+          0.1233
+        ],
+        "dominant_cluster": "Hidden",
+        "x": -0.0552,
+        "y": 0.3807
+      },
+      {
+        "id": "1Thess.5.18",
+        "book": "1Thessalonians",
+        "osis_book": "1Thess",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "In every thing give thanks: for this is the will of God in Christ Jesus concerning you.",
+        "w": [
+          0.2154,
+          0.5797,
+          0.2049
+        ],
+        "dominant_cluster": "Hidden",
+        "x": 0.0335,
+        "y": 0.2537
+      },
+      {
+        "id": "1Tim.1.13",
+        "book": "1Timothy",
+        "osis_book": "1Tim",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "Who was before a blasphemer, and a persecutor, and injurious: but I obtained mercy, because I did it ignorantly in unbelief.",
+        "w": [
+          0.2803,
+          0.4274,
+          0.2923
+        ],
+        "dominant_cluster": "Hidden",
+        "x": 0.0668,
+        "y": 0.0652
+      },
+      {
+        "id": "2Tim.4.2",
+        "book": "2Timothy",
+        "osis_book": "2Tim",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "Preach the word; be instant in season, out of season; reprove, rebuke, exhort with all longsuffering and doctrine.",
+        "w": [
+          0.1504,
+          0.7037,
+          0.1459
+        ],
+        "dominant_cluster": "Hidden",
+        "x": 0.0255,
+        "y": 0.3684
+      },
+      {
+        "id": "Acts.10.38",
+        "book": "Acts",
+        "osis_book": "Acts",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "How God anointed Jesus of Nazareth with the Holy Ghost and with power: who went about doing good, and healing all that were oppressed of the devil; for God was with him.",
+        "w": [
+          0.3665,
+          0.3488,
+          0.2847
+        ],
+        "dominant_cluster": "Input",
+        "x": 0.0122,
+        "y": -0.0828
+      },
+      {
+        "id": "Acts.2.36",
+        "book": "Acts",
+        "osis_book": "Acts",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "Therefore let all the house of Israel know assuredly, that God hath made that same Jesus, whom ye have crucified, both Lord and Christ.",
+        "w": [
+          0.2318,
+          0.2637,
+          0.5046
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.2846,
+        "y": -0.0998
+      },
+      {
+        "id": "Acts.20.21",
+        "book": "Acts",
+        "osis_book": "Acts",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "Testifying both to the Jews, and also to the Greeks, repentance toward God, and faith toward our Lord Jesus Christ.",
+        "w": [
+          0.197,
+          0.4394,
+          0.3636
+        ],
+        "dominant_cluster": "Hidden",
+        "x": 0.2105,
+        "y": 0.1426
+      },
+      {
+        "id": "Col.1.13",
+        "book": "Colossians",
+        "osis_book": "Col",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "Who hath delivered us from the power of darkness, and hath translated us into the kingdom of his dear Son:",
+        "w": [
+          0.2675,
+          0.2185,
+          0.5139
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.1731,
+        "y": -0.2187
+      },
+      {
+        "id": "Col.4.5",
+        "book": "Colossians",
+        "osis_book": "Col",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "Walk in wisdom toward them that are without, redeeming the time.",
+        "w": [
+          0.1253,
+          0.8139,
+          0.0608
+        ],
+        "dominant_cluster": "Hidden",
+        "x": -0.1113,
+        "y": 0.4292
+      },
+      {
+        "id": "Dan.7.14",
+        "book": "Daniel",
+        "osis_book": "Dan",
+        "testament": "OT",
+        "role": "branch_output",
+        "text": "And there was given him dominion, and glory, and a kingdom, that all people, nations, and languages, should serve him: his dominion is an everlasting dominion, which shall not pass away, and his kingdom that which shall not be destroyed.",
+        "w": [
+          0.2475,
+          0.1359,
+          0.6166
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.1743,
+        "y": -0.3802
+      },
+      {
+        "id": "Eph.1.10",
+        "book": "Ephesians",
+        "osis_book": "Eph",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "That in the dispensation of the fulness of times he might gather together in one all things in Christ, both which are in heaven, and which are on earth; even in him:",
+        "w": [
+          0.2668,
+          0.2283,
+          0.5048
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.1736,
+        "y": -0.1731
+      },
+      {
+        "id": "Heb.10.36",
+        "book": "Hebrews",
+        "osis_book": "Heb",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "For ye have need of patience, that, after ye have done the will of God, ye might receive the promise.",
+        "w": [
+          0.174,
+          0.6508,
+          0.1752
+        ],
+        "dominant_cluster": "Hidden",
+        "x": 0.0327,
+        "y": 0.2824
+      },
+      {
+        "id": "Heb.2.9",
+        "book": "Hebrews",
+        "osis_book": "Heb",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "But we see Jesus, who was made a little lower than the angels for the suffering of death, crowned with glory and honour; that he by the grace of God should taste death for every man.",
+        "w": [
+          0.2912,
+          0.3621,
+          0.3467
+        ],
+        "dominant_cluster": "Hidden",
+        "x": 0.049,
+        "y": -0.0241
+      },
+      {
+        "id": "Isa.26.2",
+        "book": "Isaiah",
+        "osis_book": "Isa",
+        "testament": "OT",
+        "role": "branch_output",
+        "text": "Open ye the gates, that the righteous nation which keepeth the truth may enter in.",
+        "w": [
+          0.1609,
+          0.4951,
+          0.3441
+        ],
+        "dominant_cluster": "Hidden",
+        "x": 0.17,
+        "y": 0.2048
+      },
+      {
+        "id": "Isa.32.20",
+        "book": "Isaiah",
+        "osis_book": "Isa",
+        "testament": "OT",
+        "role": "branch_output",
+        "text": "Blessed are ye that sow beside all waters, that send forth thither the feet of the ox and the ass.",
+        "w": [
+          0.3085,
+          0.4939,
+          0.1976
+        ],
+        "dominant_cluster": "Hidden",
+        "x": -0.0528,
+        "y": 0.2006
+      },
+      {
+        "id": "Jas.1.16",
+        "book": "James",
+        "osis_book": "Jas",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "Do not err, my beloved brethren.",
+        "w": [
+          0.2243,
+          0.5778,
+          0.198
+        ],
+        "dominant_cluster": "Hidden",
+        "x": 0.0177,
+        "y": 0.3566
+      },
+      {
+        "id": "Jas.3.18",
+        "book": "James",
+        "osis_book": "Jas",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "And the fruit of righteousness is sown in peace of them that make peace.",
+        "w": [
+          0.2045,
+          0.5461,
+          0.2494
+        ],
+        "dominant_cluster": "Hidden",
+        "x": 0.08,
+        "y": 0.2164
+      },
+      {
+        "id": "Jer.13.23",
+        "book": "Jeremiah",
+        "osis_book": "Jer",
+        "testament": "OT",
+        "role": "branch_output",
+        "text": "Can the Ethiopian change his skin, or the leopard his spots? then may ye also do good, that are accustomed to do evil.",
+        "w": [
+          0.414,
+          0.3321,
+          0.2539
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.0663,
+        "y": 0.0304
+      },
+      {
+        "id": "Joel.3.18",
+        "book": "Joel",
+        "osis_book": "Joel",
+        "testament": "OT",
+        "role": "branch_output",
+        "text": "And it shall come to pass in that day, that the mountains shall drop down new wine, and the hills shall flow with milk, and all the rivers of Judah shall flow with waters, and a fountain shall come forth of the house of the LORD, and shall water the valley of Shittim.",
+        "w": [
+          0.316,
+          0.2656,
+          0.4184
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.1469,
+        "y": -0.0068
+      },
+      {
+        "id": "John.20.21",
+        "book": "John",
+        "osis_book": "John",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "Then said Jesus to them again, Peace be unto you: as my Father hath sent me, even so send I you.",
+        "w": [
+          0.1796,
+          0.3405,
+          0.4799
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.2788,
+        "y": 0.0517
+      },
+      {
+        "id": "John.3.3",
+        "book": "John",
+        "osis_book": "John",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "Jesus answered and said unto him, Verily, verily, I say unto thee, Except a man be born again, he cannot see the kingdom of God.",
+        "w": [
+          0.032,
+          0.0312,
+          0.9368
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.4807,
+        "y": -0.4002
+      },
+      {
+        "id": "John.4.34",
+        "book": "John",
+        "osis_book": "John",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "Jesus saith unto them, My meat is to do the will of him that sent me, and to finish his work.",
+        "w": [
+          0.2092,
+          0.4154,
+          0.3754
+        ],
+        "dominant_cluster": "Hidden",
+        "x": 0.1571,
+        "y": 0.1932
+      },
+      {
+        "id": "John.5.44",
+        "book": "John",
+        "osis_book": "John",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "How can ye believe, which receive honour one of another, and seek not the honour that cometh from God only?",
+        "w": [
+          0.1766,
+          0.5155,
+          0.3078
+        ],
+        "dominant_cluster": "Hidden",
+        "x": 0.1647,
+        "y": 0.1546
+      },
+      {
+        "id": "John.6.38",
+        "book": "John",
+        "osis_book": "John",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "For I came down from heaven, not to do mine own will, but the will of him that sent me.",
+        "w": [
+          0.1842,
+          0.3942,
+          0.4216
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.1771,
+        "y": 0.1154
+      },
+      {
+        "id": "John.6.40",
+        "book": "John",
+        "osis_book": "John",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "And this is the will of him that sent me, that every one which seeth the Son, and believeth on him, may have everlasting life: and I will raise him up at the last day.",
+        "w": [
+          0.28,
+          0.375,
+          0.3449
+        ],
+        "dominant_cluster": "Hidden",
+        "x": 0.0846,
+        "y": 0.0212
+      },
+      {
+        "id": "Luke.11.20",
+        "book": "Luke",
+        "osis_book": "Luke",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "But if I with the finger of God cast out devils, no doubt the kingdom of God is come upon you.",
+        "w": [
+          0.0994,
+          0.168,
+          0.7326
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.3593,
+        "y": 0.0127
+      },
+      {
+        "id": "Luke.17.20",
+        "book": "Luke",
+        "osis_book": "Luke",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "And when he was demanded of the Pharisees, when the kingdom of God should come, he answered them and said, The kingdom of God cometh not with observation:",
+        "w": [
+          0.1525,
+          0.1031,
+          0.7444
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.3247,
+        "y": -0.4413
+      },
+      {
+        "id": "Luke.18.25",
+        "book": "Luke",
+        "osis_book": "Luke",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "For it is easier for a camel to go through a needle\u2019s eye, than for a rich man to enter into the kingdom of God.",
+        "w": [
+          0.5108,
+          0.1553,
+          0.3338
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.0636,
+        "y": -0.3216
+      },
+      {
+        "id": "Luke.2.26",
+        "book": "Luke",
+        "osis_book": "Luke",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "And it was revealed unto him by the Holy Ghost, that he should not see death, before he had seen the Lord\u2019s Christ.",
+        "w": [
+          0.1776,
+          0.1833,
+          0.6391
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.3352,
+        "y": -0.2461
+      },
+      {
+        "id": "Luke.22.16",
+        "book": "Luke",
+        "osis_book": "Luke",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "For I say unto you, I will not any more eat thereof, until it be fulfilled in the kingdom of God.",
+        "w": [
+          0.1207,
+          0.2778,
+          0.6016
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.3111,
+        "y": 0.195
+      },
+      {
+        "id": "Luke.22.18",
+        "book": "Luke",
+        "osis_book": "Luke",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "For I say unto you, I will not drink of the fruit of the vine, until the kingdom of God shall come.",
+        "w": [
+          0.1281,
+          0.3079,
+          0.5641
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.2902,
+        "y": 0.1851
+      },
+      {
+        "id": "Luke.22.29",
+        "book": "Luke",
+        "osis_book": "Luke",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "And I appoint unto you a kingdom, as my Father hath appointed unto me;",
+        "w": [
+          0.0808,
+          0.1104,
+          0.8088
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.3879,
+        "y": -0.0905
+      },
+      {
+        "id": "Luke.4.43",
+        "book": "Luke",
+        "osis_book": "Luke",
+        "testament": "NT",
+        "role": "seed_output",
+        "text": "And he said unto them, I must preach the kingdom of God to other cities also: for therefore am I sent.",
+        "w": [
+          0.0925,
+          0.0905,
+          0.8169
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.3567,
+        "y": -0.2765
+      },
+      {
+        "id": "Luke.7.29",
+        "book": "Luke",
+        "osis_book": "Luke",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "And all the people that heard him, and the publicans, justified God, being baptized with the baptism of John.",
+        "w": [
+          0.214,
+          0.2662,
+          0.5198
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.2395,
+        "y": -0.1677
+      },
+      {
+        "id": "Luke.7.37",
+        "book": "Luke",
+        "osis_book": "Luke",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "And, behold, a woman in the city, which was a sinner, when she knew that Jesus sat at meat in the Pharisee\u2019s house, brought an alabaster box of ointment,",
+        "w": [
+          0.3925,
+          0.2926,
+          0.3149
+        ],
+        "dominant_cluster": "Input",
+        "x": 0.0274,
+        "y": -0.086
+      },
+      {
+        "id": "Luke.8.10",
+        "book": "Luke",
+        "osis_book": "Luke",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "And he said, Unto you it is given to know the mysteries of the kingdom of God: but to others in parables; that seeing they might not see, and hearing they might not understand.",
+        "w": [
+          0.0988,
+          0.1026,
+          0.7986
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.3603,
+        "y": -0.3276
+      },
+      {
+        "id": "Luke.8.11",
+        "book": "Luke",
+        "osis_book": "Luke",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "Now the parable is this: The seed is the word of God.",
+        "w": [
+          0.3117,
+          0.3005,
+          0.3878
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.0701,
+        "y": -0.0938
+      },
+      {
+        "id": "Luke.9.27",
+        "book": "Luke",
+        "osis_book": "Luke",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "But I tell you of a truth, there be some standing here, which shall not taste of death, till they see the kingdom of God.",
+        "w": [
+          0.0819,
+          0.1858,
+          0.7323
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.3764,
+        "y": 0.0783
+      },
+      {
+        "id": "Mark.1.14",
+        "book": "Mark",
+        "osis_book": "Mark",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "Now after that John was put in prison, Jesus came into Galilee, preaching the gospel of the kingdom of God,",
+        "w": [
+          0.1791,
+          0.1634,
+          0.6575
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.297,
+        "y": -0.2693
+      },
+      {
+        "id": "Mark.1.15",
+        "book": "Mark",
+        "osis_book": "Mark",
+        "testament": "NT",
+        "role": "seed_output",
+        "text": "And saying, The time is fulfilled, and the kingdom of God is at hand: repent ye, and believe the gospel.",
+        "w": [
+          0.0776,
+          0.3252,
+          0.5972
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.3841,
+        "y": 0.1605
+      },
+      {
+        "id": "Mark.1.38",
+        "book": "Mark",
+        "osis_book": "Mark",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "And he said unto them, Let us go into the next towns, that I may preach there also: for therefore came I forth.",
+        "w": [
+          0.18,
+          0.2353,
+          0.5846
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.2423,
+        "y": -0.0748
+      },
+      {
+        "id": "Mark.10.24",
+        "book": "Mark",
+        "osis_book": "Mark",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "And the disciples were astonished at his words. But Jesus answereth again, and saith unto them, Children, how hard is it for them that trust in riches to enter into the kingdom of God!",
+        "w": [
+          0.3461,
+          0.1304,
+          0.5235
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.0708,
+        "y": -0.4264
+      },
+      {
+        "id": "Mark.13.30",
+        "book": "Mark",
+        "osis_book": "Mark",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "Verily I say unto you, that this generation shall not pass, till all these things be done.",
+        "w": [
+          0.1743,
+          0.5745,
+          0.2512
+        ],
+        "dominant_cluster": "Hidden",
+        "x": 0.0951,
+        "y": 0.3304
+      },
+      {
+        "id": "Mark.14.25",
+        "book": "Mark",
+        "osis_book": "Mark",
+        "testament": "NT",
+        "role": "seed_output",
+        "text": "Verily I say unto you, I will drink no more of the fruit of the vine, until that day that I drink it new in the kingdom of God.",
+        "w": [
+          0.1295,
+          0.3367,
+          0.5338
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.2918,
+        "y": 0.1939
+      },
+      {
+        "id": "Mark.4.11",
+        "book": "Mark",
+        "osis_book": "Mark",
+        "testament": "NT",
+        "role": "seed_output",
+        "text": "And he said unto them, Unto you it is given to know the mystery of the kingdom of God: but unto them that are without, all these things are done in parables:",
+        "w": [
+          0.0891,
+          0.0838,
+          0.8271
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.3607,
+        "y": -0.3183
+      },
+      {
+        "id": "Mark.4.26",
+        "book": "Mark",
+        "osis_book": "Mark",
+        "testament": "NT",
+        "role": "seed_output",
+        "text": "And he said, So is the kingdom of God, as if a man should cast seed into the ground;",
+        "w": [
+          0.187,
+          0.1173,
+          0.6957
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.1833,
+        "y": -0.361
+      },
+      {
+        "id": "Mark.9.1",
+        "book": "Mark",
+        "osis_book": "Mark",
+        "testament": "NT",
+        "role": "seed_output",
+        "text": "And he said unto them, Verily I say unto you, That there be some of them that stand here, which shall not taste of death, till they have seen the kingdom of God come with power.",
+        "w": [
+          0.0538,
+          0.0738,
+          0.8725
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.4385,
+        "y": -0.1464
+      },
+      {
+        "id": "Matt.10.7",
+        "book": "Matthew",
+        "osis_book": "Matt",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "And as ye go, preach, saying, The kingdom of heaven is at hand.",
+        "w": [
+          0.0222,
+          0.0488,
+          0.929
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.4509,
+        "y": -0.0843
+      },
+      {
+        "id": "Matt.11.25",
+        "book": "Matthew",
+        "osis_book": "Matt",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "At that time Jesus answered and said, I thank thee, O Father, Lord of heaven and earth, because thou hast hid these things from the wise and prudent, and hast revealed them unto babes.",
+        "w": [
+          0.208,
+          0.2785,
+          0.5135
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.2678,
+        "y": -0.0856
+      },
+      {
+        "id": "Matt.12.28",
+        "book": "Matthew",
+        "osis_book": "Matt",
+        "testament": "NT",
+        "role": "seed_output",
+        "text": "But if I cast out devils by the Spirit of God, then the kingdom of God is come unto you.",
+        "w": [
+          0.0678,
+          0.1545,
+          0.7778
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.397,
+        "y": 0.047
+      },
+      {
+        "id": "Matt.12.50",
+        "book": "Matthew",
+        "osis_book": "Matt",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "For whosoever shall do the will of my Father which is in heaven, the same is my brother, and sister, and mother.",
+        "w": [
+          0.1462,
+          0.2703,
+          0.5835
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.2693,
+        "y": 0.0972
+      },
+      {
+        "id": "Matt.13.24",
+        "book": "Matthew",
+        "osis_book": "Matt",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "Another parable put he forth unto them, saying, The kingdom of heaven is likened unto a man which sowed good seed in his field:",
+        "w": [
+          0.1373,
+          0.0967,
+          0.766
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.179,
+        "y": -0.3293
+      },
+      {
+        "id": "Matt.16.28",
+        "book": "Matthew",
+        "osis_book": "Matt",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "Verily I say unto you, There be some standing here, which shall not taste of death, till they see the Son of man coming in his kingdom.",
+        "w": [
+          0.0647,
+          0.124,
+          0.8112
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.4038,
+        "y": 0.0307
+      },
+      {
+        "id": "Matt.19.24",
+        "book": "Matthew",
+        "osis_book": "Matt",
+        "testament": "NT",
+        "role": "seed_output",
+        "text": "And again I say unto you, It is easier for a camel to go through the eye of a needle, than for a rich man to enter into the kingdom of God.",
+        "w": [
+          0.4834,
+          0.1393,
+          0.3773
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.0371,
+        "y": -0.328
+      },
+      {
+        "id": "Matt.19.26",
+        "book": "Matthew",
+        "osis_book": "Matt",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "But Jesus beheld them, and said unto them, With men this is impossible; but with God all things are possible.",
+        "w": [
+          0.2038,
+          0.3189,
+          0.4774
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.2399,
+        "y": 0.023
+      },
+      {
+        "id": "Matt.21.31",
+        "book": "Matthew",
+        "osis_book": "Matt",
+        "testament": "NT",
+        "role": "seed_output",
+        "text": "Whether of them twain did the will of his father? They say unto him, The first. Jesus saith unto them, Verily I say unto you, That the publicans and the harlots go into the kingdom of God before you.",
+        "w": [
+          0.1235,
+          0.1269,
+          0.7495
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.3111,
+        "y": -0.1927
+      },
+      {
+        "id": "Matt.21.41",
+        "book": "Matthew",
+        "osis_book": "Matt",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "They say unto him, He will miserably destroy those wicked men, and will let out his vineyard unto other husbandmen, which shall render him the fruits in their seasons.",
+        "w": [
+          0.3528,
+          0.2943,
+          0.3529
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.0198,
+        "y": -0.0437
+      },
+      {
+        "id": "Matt.21.43",
+        "book": "Matthew",
+        "osis_book": "Matt",
+        "testament": "NT",
+        "role": "seed_output",
+        "text": "Therefore say I unto you, The kingdom of God shall be taken from you, and given to a nation bringing forth the fruits thereof.",
+        "w": [
+          0.05,
+          0.0747,
+          0.8752
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.4135,
+        "y": -0.0753
+      },
+      {
+        "id": "Matt.23.24",
+        "book": "Matthew",
+        "osis_book": "Matt",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "Ye blind guides, which strain at a gnat, and swallow a camel.",
+        "w": [
+          0.3242,
+          0.3875,
+          0.2883
+        ],
+        "dominant_cluster": "Hidden",
+        "x": 0.0257,
+        "y": 0.0907
+      },
+      {
+        "id": "Matt.26.29",
+        "book": "Matthew",
+        "osis_book": "Matt",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "But I say unto you, I will not drink henceforth of this fruit of the vine, until that day when I drink it new with you in my Father\u2019s kingdom.",
+        "w": [
+          0.1531,
+          0.3493,
+          0.4976
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.248,
+        "y": 0.1973
+      },
+      {
+        "id": "Matt.26.42",
+        "book": "Matthew",
+        "osis_book": "Matt",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "He went away again the second time, and prayed, saying, O my Father, if this cup may not pass away from me, except I drink it, thy will be done.",
+        "w": [
+          0.3115,
+          0.3784,
+          0.3101
+        ],
+        "dominant_cluster": "Hidden",
+        "x": 0.0736,
+        "y": 0.0276
+      },
+      {
+        "id": "Matt.3.2",
+        "book": "Matthew",
+        "osis_book": "Matt",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "And saying, Repent ye: for the kingdom of heaven is at hand.",
+        "w": [
+          0.064,
+          0.1659,
+          0.7701
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.375,
+        "y": 0.0266
+      },
+      {
+        "id": "Matt.4.17",
+        "book": "Matthew",
+        "osis_book": "Matt",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "From that time Jesus began to preach, and to say, Repent: for the kingdom of heaven is at hand.",
+        "w": [
+          0.0449,
+          0.0873,
+          0.8678
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.4495,
+        "y": -0.1299
+      },
+      {
+        "id": "Matt.6.10",
+        "book": "Matthew",
+        "osis_book": "Matt",
+        "testament": "NT",
+        "role": "seed_output",
+        "text": "Thy kingdom come. Thy will be done in earth, as it is in heaven.",
+        "w": [
+          0.0526,
+          0.1022,
+          0.8452
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.4173,
+        "y": -0.0041
+      },
+      {
+        "id": "Matt.6.33",
+        "book": "Matthew",
+        "osis_book": "Matt",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "But seek ye first the kingdom of God, and his righteousness; and all these things shall be added unto you.",
+        "w": [
+          0.0704,
+          0.239,
+          0.6907
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.3404,
+        "y": 0.1456
+      },
+      {
+        "id": "Matt.7.21",
+        "book": "Matthew",
+        "osis_book": "Matt",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "Not every one that saith unto me, Lord, Lord, shall enter into the kingdom of heaven; but he that doeth the will of my Father which is in heaven.",
+        "w": [
+          0.0387,
+          0.0479,
+          0.9134
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.4224,
+        "y": -0.1753
+      },
+      {
+        "id": "Matt.8.11",
+        "book": "Matthew",
+        "osis_book": "Matt",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "And I say unto you, That many shall come from the east and west, and shall sit down with Abraham, and Isaac, and Jacob, in the kingdom of heaven.",
+        "w": [
+          0.0911,
+          0.1029,
+          0.806
+        ],
+        "dominant_cluster": "Output",
+        "x": 0.4645,
+        "y": -0.1198
+      },
+      {
+        "id": "Ps.104.15",
+        "book": "Psalms",
+        "osis_book": "Ps",
+        "testament": "OT",
+        "role": "branch_output",
+        "text": "And wine that maketh glad the heart of man, and oil to make his face to shine, and bread which strengtheneth man\u2019s heart.",
+        "w": [
+          0.4447,
+          0.3493,
+          0.2061
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.1213,
+        "y": -0.021
+      },
+      {
+        "id": "Rom.3.19",
+        "book": "Romans",
+        "osis_book": "Rom",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "Now we know that what things soever the law saith, it saith to them who are under the law: that every mouth may be stopped, and all the world may become guilty before God.",
+        "w": [
+          0.1894,
+          0.4709,
+          0.3398
+        ],
+        "dominant_cluster": "Hidden",
+        "x": 0.1615,
+        "y": 0.226
+      },
+      {
+        "id": "Rom.9.30",
+        "book": "Romans",
+        "osis_book": "Rom",
+        "testament": "NT",
+        "role": "branch_output",
+        "text": "What shall we say then? That the Gentiles, which followed not after righteousness, have attained to righteousness, even the righteousness which is of faith.",
+        "w": [
+          0.1722,
+          0.5396,
+          0.2882
+        ],
+        "dominant_cluster": "Hidden",
+        "x": 0.1406,
+        "y": 0.2196
+      },
+      {
+        "id": "Zech.9.17",
+        "book": "Zechariah",
+        "osis_book": "Zech",
+        "testament": "OT",
+        "role": "branch_output",
+        "text": "For how great is his goodness, and how great is his beauty! corn shall make the young men cheerful, and new wine the maids.",
+        "w": [
+          0.5557,
+          0.3107,
+          0.1336
+        ],
+        "dominant_cluster": "Input",
+        "x": -0.2707,
+        "y": 0.0114
+      }
+    ],
+    "edges": [
+      {
+        "source": "Matt.5.3",
+        "target": "Isa.66.2",
+        "weight": 167
+      },
+      {
+        "source": "Matt.5.3",
+        "target": "Prov.29.23",
+        "weight": 160
+      },
+      {
+        "source": "Matt.5.3",
+        "target": "Ps.34.18",
+        "weight": 134
+      },
+      {
+        "source": "Matt.5.3",
+        "target": "Prov.16.19",
+        "weight": 113
+      },
+      {
+        "source": "Matt.5.3",
+        "target": "Luke.18.14",
+        "weight": 97
+      },
+      {
+        "source": "Matt.5.3",
+        "target": "2Chr.7.14",
+        "weight": 80
+      },
+      {
+        "source": "1Cor.1.26",
+        "target": "Jas.2.5",
+        "weight": 17
+      },
+      {
+        "source": "1Cor.1.26",
+        "target": "Jas.1.9",
+        "weight": 8
+      },
+      {
+        "source": "1Cor.1.26",
+        "target": "Matt.11.25",
+        "weight": 7
+      },
+      {
+        "source": "1Kgs.8.45",
+        "target": "Ps.9.4",
+        "weight": 1
+      },
+      {
+        "source": "1Kgs.8.49",
+        "target": "1Kgs.8.45",
+        "weight": 2
+      },
+      {
+        "source": "1Sam.2.7",
+        "target": "Job.5.11",
+        "weight": 13
+      },
+      {
+        "source": "1Sam.2.7",
+        "target": "Jas.1.9",
+        "weight": 6
+      },
+      {
+        "source": "1Sam.2.8",
+        "target": "Ps.113.7",
+        "weight": 25
+      },
+      {
+        "source": "1Sam.2.8",
+        "target": "Dan.2.48",
+        "weight": 16
+      },
+      {
+        "source": "1Sam.2.8",
+        "target": "Jas.2.5",
+        "weight": 16
+      },
+      {
+        "source": "1Sam.2.8",
+        "target": "Dan.6.3",
+        "weight": 12
+      },
+      {
+        "source": "1Sam.2.8",
+        "target": "1Sam.15.17",
+        "weight": 11
+      },
+      {
+        "source": "1Sam.2.8",
+        "target": "Eccl.4.14",
+        "weight": 11
+      },
+      {
+        "source": "2Cor.8.9",
+        "target": "Jas.2.5",
+        "weight": 12
+      },
+      {
+        "source": "2Sam.22.28",
+        "target": "Isa.61.1",
+        "weight": 2
+      },
+      {
+        "source": "2Sam.22.28",
+        "target": "Matt.5.3",
+        "weight": 2
+      },
+      {
+        "source": "2Sam.22.28",
+        "target": "Ps.12.5",
+        "weight": 2
+      },
+      {
+        "source": "2Sam.22.28",
+        "target": "Ps.140.12",
+        "weight": 2
+      },
+      {
+        "source": "Acts.5.18",
+        "target": "Rev.2.10",
+        "weight": 2
+      },
+      {
+        "source": "Amos.2.7",
+        "target": "Isa.10.2",
+        "weight": 4
+      },
+      {
+        "source": "Eccl.4.13",
+        "target": "Eccl.9.15",
+        "weight": 2
+      },
+      {
+        "source": "Eccl.4.14",
+        "target": "Ps.113.7",
+        "weight": 8
+      },
+      {
+        "source": "Eccl.4.14",
+        "target": "Job.5.11",
+        "weight": 6
+      },
+      {
+        "source": "Eccl.9.15",
+        "target": "Eccl.4.13",
+        "weight": 6
+      },
+      {
+        "source": "Eccl.9.15",
+        "target": "Gen.40.23",
+        "weight": 6
+      },
+      {
+        "source": "Eccl.9.15",
+        "target": "Esth.6.2",
+        "weight": 5
+      },
+      {
+        "source": "Eccl.9.15",
+        "target": "2Sam.20.22",
+        "weight": 3
+      },
+      {
+        "source": "Eccl.9.15",
+        "target": "Eccl.2.16",
+        "weight": 2
+      },
+      {
+        "source": "Eph.4.28",
+        "target": "Rom.12.13",
+        "weight": 4
+      },
+      {
+        "source": "Ezek.17.24",
+        "target": "Luke.1.52",
+        "weight": 4
+      },
+      {
+        "source": "Ezek.17.24",
+        "target": "1Sam.2.7",
+        "weight": 3
+      },
+      {
+        "source": "Ezek.17.24",
+        "target": "Job.5.11",
+        "weight": 2
+      },
+      {
+        "source": "Ezek.22.29",
+        "target": "Isa.10.2",
+        "weight": 3
+      },
+      {
+        "source": "Ezek.34.16",
+        "target": "Isa.61.1",
+        "weight": 5
+      },
+      {
+        "source": "Ezek.34.16",
+        "target": "Matt.18.10",
+        "weight": 4
+      },
+      {
+        "source": "Heb.13.16",
+        "target": "Rom.12.13",
+        "weight": 46
+      },
+      {
+        "source": "Heb.13.16",
+        "target": "Eph.4.28",
+        "weight": 27
+      },
+      {
+        "source": "Heb.13.16",
+        "target": "Acts.10.38",
+        "weight": 17
+      },
+      {
+        "source": "Isa.10.2",
+        "target": "Amos.2.7",
+        "weight": 2
+      },
+      {
+        "source": "Isa.57.15",
+        "target": "Ps.34.18",
+        "weight": 50
+      },
+      {
+        "source": "Isa.57.15",
+        "target": "Ps.51.17",
+        "weight": 21
+      },
+      {
+        "source": "Isa.57.15",
+        "target": "2Chr.34.27",
+        "weight": 17
+      },
+      {
+        "source": "Isa.57.15",
+        "target": "Matt.5.3",
+        "weight": 17
+      },
+      {
+        "source": "Isa.57.15",
+        "target": "Isa.61.1",
+        "weight": 10
+      },
+      {
+        "source": "Isa.57.15",
+        "target": "Luke.4.18",
+        "weight": 8
+      },
+      {
+        "source": "Isa.66.2",
+        "target": "Isa.57.15",
+        "weight": 50
+      },
+      {
+        "source": "Isa.66.2",
+        "target": "Ps.34.18",
+        "weight": 45
+      },
+      {
+        "source": "Isa.66.2",
+        "target": "Ps.51.17",
+        "weight": 43
+      },
+      {
+        "source": "Isa.66.2",
+        "target": "Matt.5.3",
+        "weight": 39
+      },
+      {
+        "source": "Isa.66.2",
+        "target": "2Chr.34.27",
+        "weight": 32
+      },
+      {
+        "source": "Isa.66.2",
+        "target": "Isa.61.1",
+        "weight": 17
+      },
+      {
+        "source": "Jas.1.9",
+        "target": "Jas.2.5",
+        "weight": 15
+      },
+      {
+        "source": "Jas.1.9",
+        "target": "Luke.1.52",
+        "weight": 7
+      },
+      {
+        "source": "Jas.1.9",
+        "target": "Ps.113.7",
+        "weight": 7
+      },
+      {
+        "source": "Jas.1.9",
+        "target": "Rev.2.9",
+        "weight": 6
+      },
+      {
+        "source": "Jas.1.9",
+        "target": "1Sam.2.8",
+        "weight": 3
+      },
+      {
+        "source": "Jas.1.9",
+        "target": "1Pet.2.9",
+        "weight": 1
+      },
+      {
+        "source": "Jas.2.3",
+        "target": "2Cor.8.9",
+        "weight": 11
+      },
+      {
+        "source": "Jas.2.3",
+        "target": "Jas.2.6",
+        "weight": 6
+      },
+      {
+        "source": "Jas.2.5",
+        "target": "Matt.5.3",
+        "weight": 39
+      },
+      {
+        "source": "Jas.2.5",
+        "target": "Luke.6.20",
+        "weight": 31
+      },
+      {
+        "source": "Jas.2.5",
+        "target": "Rev.2.9",
+        "weight": 18
+      },
+      {
+        "source": "Jas.2.5",
+        "target": "1Cor.1.26",
+        "weight": 15
+      },
+      {
+        "source": "Jas.2.5",
+        "target": "2Cor.8.9",
+        "weight": 15
+      },
+      {
+        "source": "Jas.2.5",
+        "target": "Luke.12.21",
+        "weight": 11
+      },
+      {
+        "source": "Jas.2.6",
+        "target": "Ps.14.6",
+        "weight": 5
+      },
+      {
+        "source": "Jas.2.6",
+        "target": "Eccl.9.15",
+        "weight": 3
+      },
+      {
+        "source": "Jas.2.6",
+        "target": "Jas.2.3",
+        "weight": 3
+      },
+      {
+        "source": "Jas.2.6",
+        "target": "Ps.12.5",
+        "weight": 3
+      },
+      {
+        "source": "Jas.2.6",
+        "target": "Ps.10.2",
+        "weight": 2
+      },
+      {
+        "source": "Jer.22.16",
+        "target": "Ps.109.31",
+        "weight": 5
+      },
+      {
+        "source": "Job.24.4",
+        "target": "Prov.28.28",
+        "weight": 7
+      },
+      {
+        "source": "Job.24.4",
+        "target": "Job.24.14",
+        "weight": 4
+      },
+      {
+        "source": "Job.24.4",
+        "target": "Amos.2.7",
+        "weight": 3
+      },
+      {
+        "source": "Job.24.4",
+        "target": "Ezek.22.29",
+        "weight": 3
+      },
+      {
+        "source": "Job.24.4",
+        "target": "Isa.10.2",
+        "weight": 2
+      },
+      {
+        "source": "Job.24.4",
+        "target": "Ps.109.16",
+        "weight": 2
+      },
+      {
+        "source": "Job.36.10",
+        "target": "Job.36.15",
+        "weight": 4
+      },
+      {
+        "source": "Job.36.15",
+        "target": "Job.36.10",
+        "weight": 8
+      },
+      {
+        "source": "Job.4.10",
+        "target": "Job.5.15",
+        "weight": 2
+      },
+      {
+        "source": "Job.5.11",
+        "target": "Ps.113.7",
+        "weight": 8
+      },
+      {
+        "source": "Job.5.11",
+        "target": "1Sam.2.7",
+        "weight": 5
+      },
+      {
+        "source": "Job.5.11",
+        "target": "Luke.1.52",
+        "weight": 5
+      },
+      {
+        "source": "Job.5.11",
+        "target": "Ps.107.41",
+        "weight": 5
+      },
+      {
+        "source": "Job.5.11",
+        "target": "Ezek.17.24",
+        "weight": 4
+      },
+      {
+        "source": "Job.5.11",
+        "target": "Jas.1.9",
+        "weight": 3
+      },
+      {
+        "source": "Job.5.15",
+        "target": "Ps.35.10",
+        "weight": 7
+      },
+      {
+        "source": "Job.5.15",
+        "target": "Ps.140.12",
+        "weight": 5
+      },
+      {
+        "source": "Job.5.15",
+        "target": "Ps.109.31",
+        "weight": 4
+      },
+      {
+        "source": "Job.5.15",
+        "target": "Job.4.10",
+        "weight": 3
+      },
+      {
+        "source": "Job.5.15",
+        "target": "Ps.10.17",
+        "weight": 3
+      },
+      {
+        "source": "Job.5.15",
+        "target": "Ps.107.41",
+        "weight": 3
+      },
+      {
+        "source": "Luke.1.52",
+        "target": "Ezek.17.24",
+        "weight": 17
+      },
+      {
+        "source": "Luke.1.52",
+        "target": "Luke.18.14",
+        "weight": 11
+      },
+      {
+        "source": "Luke.1.52",
+        "target": "Eccl.4.14",
+        "weight": 10
+      },
+      {
+        "source": "Luke.1.52",
+        "target": "Job.5.11",
+        "weight": 8
+      },
+      {
+        "source": "Luke.1.52",
+        "target": "Jas.1.9",
+        "weight": 7
+      },
+      {
+        "source": "Luke.1.53",
+        "target": "1Cor.1.26",
+        "weight": 5
+      },
+      {
+        "source": "Luke.1.53",
+        "target": "Jas.2.5",
+        "weight": 4
+      },
+      {
+        "source": "Luke.1.53",
+        "target": "Ps.146.7",
+        "weight": 3
+      },
+      {
+        "source": "Luke.12.21",
+        "target": "Jas.2.5",
+        "weight": 8
+      },
+      {
+        "source": "Luke.12.21",
+        "target": "Rev.2.9",
+        "weight": 6
+      },
+      {
+        "source": "Luke.4.18",
+        "target": "Isa.61.1",
+        "weight": 251
+      },
+      {
+        "source": "Luke.4.18",
+        "target": "Ps.146.7",
+        "weight": 106
+      },
+      {
+        "source": "Luke.4.18",
+        "target": "Acts.10.38",
+        "weight": 96
+      },
+      {
+        "source": "Luke.4.18",
+        "target": "1Pet.2.9",
+        "weight": 54
+      },
+      {
+        "source": "Luke.4.18",
+        "target": "Col.1.13",
+        "weight": 42
+      },
+      {
+        "source": "Luke.4.18",
+        "target": "Luke.6.20",
+        "weight": 18
+      },
+      {
+        "source": "Luke.6.20",
+        "target": "Jas.2.5",
+        "weight": 12
+      },
+      {
+        "source": "Luke.6.20",
+        "target": "2Cor.8.9",
+        "weight": 11
+      },
+      {
+        "source": "Luke.6.20",
+        "target": "Jas.1.9",
+        "weight": 7
+      },
+      {
+        "source": "Luke.6.20",
+        "target": "Rev.2.9",
+        "weight": 7
+      },
+      {
+        "source": "Luke.6.20",
+        "target": "1Cor.1.26",
+        "weight": 3
+      },
+      {
+        "source": "Luke.6.20",
+        "target": "1Sam.2.8",
+        "weight": 3
+      },
+      {
+        "source": "Prov.18.23",
+        "target": "Jas.2.3",
+        "weight": 5
+      },
+      {
+        "source": "Prov.18.23",
+        "target": "Exod.5.2",
+        "weight": 4
+      },
+      {
+        "source": "Prov.18.23",
+        "target": "Jas.1.9",
+        "weight": 4
+      },
+      {
+        "source": "Prov.18.23",
+        "target": "Jas.2.6",
+        "weight": 4
+      },
+      {
+        "source": "Prov.18.23",
+        "target": "1Sam.25.17",
+        "weight": 3
+      },
+      {
+        "source": "Prov.18.23",
+        "target": "Isa.66.2",
+        "weight": 3
+      },
+      {
+        "source": "Prov.22.9",
+        "target": "Prov.19.17",
+        "weight": 19
+      },
+      {
+        "source": "Prov.22.9",
+        "target": "Heb.13.16",
+        "weight": 11
+      },
+      {
+        "source": "Prov.22.9",
+        "target": "Ps.41.1",
+        "weight": 7
+      },
+      {
+        "source": "Prov.23.18",
+        "target": "Ps.9.18",
+        "weight": 28
+      },
+      {
+        "source": "Prov.23.18",
+        "target": "Prov.24.14",
+        "weight": 19
+      },
+      {
+        "source": "Prov.24.14",
+        "target": "Prov.23.18",
+        "weight": 6
+      },
+      {
+        "source": "Prov.28.28",
+        "target": "Job.24.4",
+        "weight": 9
+      },
+      {
+        "source": "Prov.31.20",
+        "target": "Eph.4.28",
+        "weight": 9
+      },
+      {
+        "source": "Prov.31.20",
+        "target": "Heb.13.16",
+        "weight": 8
+      },
+      {
+        "source": "Prov.31.20",
+        "target": "Prov.19.17",
+        "weight": 7
+      },
+      {
+        "source": "Prov.31.20",
+        "target": "Prov.22.9",
+        "weight": 7
+      },
+      {
+        "source": "Prov.31.20",
+        "target": "Ps.41.1",
+        "weight": 5
+      },
+      {
+        "source": "Prov.31.20",
+        "target": "Rom.12.13",
+        "weight": 5
+      },
+      {
+        "source": "Ps.10.17",
+        "target": "2Chr.34.27",
+        "weight": 14
+      },
+      {
+        "source": "Ps.10.17",
+        "target": "Jas.1.16",
+        "weight": 7
+      },
+      {
+        "source": "Ps.10.17",
+        "target": "Matt.5.3",
+        "weight": 5
+      },
+      {
+        "source": "Ps.10.17",
+        "target": "Ps.9.18",
+        "weight": 4
+      },
+      {
+        "source": "Ps.10.2",
+        "target": "Ps.59.12",
+        "weight": 16
+      },
+      {
+        "source": "Ps.10.2",
+        "target": "Ps.36.11",
+        "weight": 12
+      },
+      {
+        "source": "Ps.10.2",
+        "target": "Ps.7.16",
+        "weight": 11
+      },
+      {
+        "source": "Ps.10.2",
+        "target": "Prov.5.22",
+        "weight": 10
+      },
+      {
+        "source": "Ps.10.2",
+        "target": "Ps.31.18",
+        "weight": 8
+      },
+      {
+        "source": "Ps.10.2",
+        "target": "Ps.119.122",
+        "weight": 7
+      },
+      {
+        "source": "Ps.101.5",
+        "target": "Ps.18.27",
+        "weight": 7
+      },
+      {
+        "source": "Ps.101.5",
+        "target": "Luke.18.14",
+        "weight": 5
+      },
+      {
+        "source": "Ps.101.5",
+        "target": "Ps.10.2",
+        "weight": 1
+      },
+      {
+        "source": "Ps.107.41",
+        "target": "1Sam.2.8",
+        "weight": 9
+      },
+      {
+        "source": "Ps.107.41",
+        "target": "Job.5.11",
+        "weight": 5
+      },
+      {
+        "source": "Ps.107.41",
+        "target": "Ps.113.7",
+        "weight": 3
+      },
+      {
+        "source": "Ps.109.16",
+        "target": "Ps.34.18",
+        "weight": 4
+      },
+      {
+        "source": "Ps.109.16",
+        "target": "Ps.10.2",
+        "weight": 2
+      },
+      {
+        "source": "Ps.109.31",
+        "target": "Ps.140.12",
+        "weight": 10
+      },
+      {
+        "source": "Ps.109.31",
+        "target": "Ps.72.4",
+        "weight": 7
+      },
+      {
+        "source": "Ps.109.31",
+        "target": "Ps.109.16",
+        "weight": 6
+      },
+      {
+        "source": "Ps.113.7",
+        "target": "1Sam.2.7",
+        "weight": 22
+      },
+      {
+        "source": "Ps.113.7",
+        "target": "Luke.1.52",
+        "weight": 19
+      },
+      {
+        "source": "Ps.113.7",
+        "target": "Ps.107.41",
+        "weight": 17
+      },
+      {
+        "source": "Ps.113.7",
+        "target": "Job.5.11",
+        "weight": 11
+      },
+      {
+        "source": "Ps.113.7",
+        "target": "2Sam.7.8",
+        "weight": 10
+      },
+      {
+        "source": "Ps.113.7",
+        "target": "Ezek.17.24",
+        "weight": 9
+      },
+      {
+        "source": "Ps.119.122",
+        "target": "Ps.36.11",
+        "weight": 2
+      },
+      {
+        "source": "Ps.12.5",
+        "target": "Ps.34.6",
+        "weight": 32
+      },
+      {
+        "source": "Ps.12.5",
+        "target": "Ps.146.7",
+        "weight": 23
+      },
+      {
+        "source": "Ps.12.5",
+        "target": "Job.5.15",
+        "weight": 21
+      },
+      {
+        "source": "Ps.14.6",
+        "target": "Ps.9.9",
+        "weight": 4
+      },
+      {
+        "source": "Ps.14.6",
+        "target": "Ps.4.2",
+        "weight": 3
+      },
+      {
+        "source": "Ps.14.6",
+        "target": "Ps.42.10",
+        "weight": 3
+      },
+      {
+        "source": "Ps.14.6",
+        "target": "Ezek.35.10",
+        "weight": 2
+      },
+      {
+        "source": "Ps.14.6",
+        "target": "Ps.22.7",
+        "weight": 2
+      },
+      {
+        "source": "Ps.14.6",
+        "target": "Ps.40.17",
+        "weight": 2
+      },
+      {
+        "source": "Ps.140.12",
+        "target": "Ps.9.4",
+        "weight": 12
+      },
+      {
+        "source": "Ps.140.12",
+        "target": "1Kgs.8.49",
+        "weight": 9
+      },
+      {
+        "source": "Ps.140.12",
+        "target": "1Kgs.8.45",
+        "weight": 8
+      },
+      {
+        "source": "Ps.140.12",
+        "target": "Prov.23.10",
+        "weight": 8
+      },
+      {
+        "source": "Ps.140.12",
+        "target": "Jer.22.16",
+        "weight": 7
+      },
+      {
+        "source": "Ps.140.12",
+        "target": "Ps.35.10",
+        "weight": 6
+      },
+      {
+        "source": "Ps.146.7",
+        "target": "Ps.68.6",
+        "weight": 13
+      },
+      {
+        "source": "Ps.146.7",
+        "target": "Isa.61.1",
+        "weight": 10
+      },
+      {
+        "source": "Ps.146.7",
+        "target": "Zech.9.11",
+        "weight": 7
+      },
+      {
+        "source": "Ps.146.7",
+        "target": "Luke.4.18",
+        "weight": 6
+      },
+      {
+        "source": "Ps.146.7",
+        "target": "Luke.1.53",
+        "weight": 2
+      },
+      {
+        "source": "Ps.146.7",
+        "target": "Prov.23.10",
+        "weight": 2
+      },
+      {
+        "source": "Ps.18.27",
+        "target": "Isa.66.2",
+        "weight": 9
+      },
+      {
+        "source": "Ps.18.27",
+        "target": "Isa.57.15",
+        "weight": 8
+      },
+      {
+        "source": "Ps.18.27",
+        "target": "Jas.2.5",
+        "weight": 8
+      },
+      {
+        "source": "Ps.18.27",
+        "target": "2Sam.22.28",
+        "weight": 7
+      },
+      {
+        "source": "Ps.18.27",
+        "target": "Ps.101.5",
+        "weight": 6
+      },
+      {
+        "source": "Ps.18.27",
+        "target": "2Cor.8.9",
+        "weight": 4
+      },
+      {
+        "source": "Ps.22.7",
+        "target": "Ps.31.18",
+        "weight": 1
+      },
+      {
+        "source": "Ps.3.4",
+        "target": "Ps.34.6",
+        "weight": 9
+      },
+      {
+        "source": "Ps.31.18",
+        "target": "Ps.59.12",
+        "weight": 4
+      },
+      {
+        "source": "Ps.34.17",
+        "target": "Ps.34.6",
+        "weight": 40
+      },
+      {
+        "source": "Ps.34.6",
+        "target": "Ps.34.17",
+        "weight": 29
+      },
+      {
+        "source": "Ps.34.6",
+        "target": "Ps.3.4",
+        "weight": 25
+      },
+      {
+        "source": "Ps.34.6",
+        "target": "Ps.10.17",
+        "weight": 22
+      },
+      {
+        "source": "Ps.34.6",
+        "target": "Ps.66.16",
+        "weight": 19
+      },
+      {
+        "source": "Ps.34.6",
+        "target": "Ps.40.17",
+        "weight": 16
+      },
+      {
+        "source": "Ps.34.6",
+        "target": "2Sam.22.1",
+        "weight": 13
+      },
+      {
+        "source": "Ps.35.10",
+        "target": "Ps.109.31",
+        "weight": 6
+      },
+      {
+        "source": "Ps.35.10",
+        "target": "Ps.140.12",
+        "weight": 6
+      },
+      {
+        "source": "Ps.35.10",
+        "target": "Job.5.15",
+        "weight": 2
+      },
+      {
+        "source": "Ps.35.10",
+        "target": "Ps.34.6",
+        "weight": 2
+      },
+      {
+        "source": "Ps.35.10",
+        "target": "Ps.69.33",
+        "weight": 2
+      },
+      {
+        "source": "Ps.36.11",
+        "target": "Ps.10.2",
+        "weight": 3
+      },
+      {
+        "source": "Ps.36.11",
+        "target": "Ps.119.122",
+        "weight": 3
+      },
+      {
+        "source": "Ps.4.2",
+        "target": "Ps.14.6",
+        "weight": 5
+      },
+      {
+        "source": "Ps.40.17",
+        "target": "Ps.34.6",
+        "weight": 16
+      },
+      {
+        "source": "Ps.40.17",
+        "target": "Jas.2.5",
+        "weight": 9
+      },
+      {
+        "source": "Ps.40.17",
+        "target": "Ps.69.33",
+        "weight": 9
+      },
+      {
+        "source": "Ps.40.17",
+        "target": "2Cor.8.9",
+        "weight": 8
+      },
+      {
+        "source": "Ps.41.1",
+        "target": "Prov.19.17",
+        "weight": 31
+      },
+      {
+        "source": "Ps.46.1",
+        "target": "Ps.9.9",
+        "weight": 141
+      },
+      {
+        "source": "Ps.46.1",
+        "target": "Ps.14.6",
+        "weight": 24
+      },
+      {
+        "source": "Ps.59.12",
+        "target": "Ps.10.2",
+        "weight": 3
+      },
+      {
+        "source": "Ps.68.6",
+        "target": "Ps.69.33",
+        "weight": 21
+      },
+      {
+        "source": "Ps.68.6",
+        "target": "Isa.61.1",
+        "weight": 19
+      },
+      {
+        "source": "Ps.68.6",
+        "target": "Ps.146.7",
+        "weight": 17
+      },
+      {
+        "source": "Ps.69.33",
+        "target": "Acts.5.18",
+        "weight": 11
+      },
+      {
+        "source": "Ps.69.33",
+        "target": "Ps.68.6",
+        "weight": 11
+      },
+      {
+        "source": "Ps.69.33",
+        "target": "Zech.9.11",
+        "weight": 10
+      },
+      {
+        "source": "Ps.69.33",
+        "target": "Rev.2.10",
+        "weight": 9
+      },
+      {
+        "source": "Ps.69.33",
+        "target": "Luke.4.18",
+        "weight": 7
+      },
+      {
+        "source": "Ps.69.33",
+        "target": "Ps.146.7",
+        "weight": 7
+      },
+      {
+        "source": "Ps.72.13",
+        "target": "Ezek.34.16",
+        "weight": 6
+      },
+      {
+        "source": "Ps.72.13",
+        "target": "Matt.5.3",
+        "weight": 5
+      },
+      {
+        "source": "Ps.72.13",
+        "target": "Ps.109.31",
+        "weight": 5
+      },
+      {
+        "source": "Ps.72.13",
+        "target": "Job.5.15",
+        "weight": 4
+      },
+      {
+        "source": "Ps.72.13",
+        "target": "Jas.2.5",
+        "weight": 3
+      },
+      {
+        "source": "Ps.72.13",
+        "target": "Matt.18.10",
+        "weight": 2
+      },
+      {
+        "source": "Ps.72.4",
+        "target": "Ps.109.31",
+        "weight": 6
+      },
+      {
+        "source": "Ps.9.18",
+        "target": "Ps.12.5",
+        "weight": 15
+      },
+      {
+        "source": "Ps.9.18",
+        "target": "Prov.23.18",
+        "weight": 13
+      },
+      {
+        "source": "Ps.9.18",
+        "target": "Jas.2.5",
+        "weight": 9
+      },
+      {
+        "source": "Ps.9.18",
+        "target": "Prov.24.14",
+        "weight": 9
+      },
+      {
+        "source": "Ps.9.18",
+        "target": "Luke.1.53",
+        "weight": 8
+      },
+      {
+        "source": "Ps.9.18",
+        "target": "Luke.6.20",
+        "weight": 8
+      },
+      {
+        "source": "Ps.9.4",
+        "target": "Ps.140.12",
+        "weight": 12
+      },
+      {
+        "source": "Ps.9.9",
+        "target": "Ps.46.1",
+        "weight": 19
+      },
+      {
+        "source": "Rev.2.10",
+        "target": "Rev.2.9",
+        "weight": 17
+      },
+      {
+        "source": "Rev.2.9",
+        "target": "Jas.2.5",
+        "weight": 18
+      },
+      {
+        "source": "Rev.2.9",
+        "target": "2Cor.8.9",
+        "weight": 17
+      },
+      {
+        "source": "Rev.2.9",
+        "target": "Luke.4.18",
+        "weight": 9
+      },
+      {
+        "source": "Rev.2.9",
+        "target": "Luke.6.20",
+        "weight": 7
+      },
+      {
+        "source": "Rev.2.9",
+        "target": "1Tim.1.13",
+        "weight": 5
+      },
+      {
+        "source": "Rev.2.9",
+        "target": "Luke.12.21",
+        "weight": 3
+      },
+      {
+        "source": "Rom.12.13",
+        "target": "Heb.13.16",
+        "weight": 28
+      },
+      {
+        "source": "Rom.12.13",
+        "target": "Ps.41.1",
+        "weight": 5
+      },
+      {
+        "source": "Zech.9.11",
+        "target": "Isa.61.1",
+        "weight": 8
+      },
+      {
+        "source": "Zech.9.11",
+        "target": "Ps.69.33",
+        "weight": 8
+      },
+      {
+        "source": "Zech.9.11",
+        "target": "Col.1.13",
+        "weight": 5
+      },
+      {
+        "source": "Zech.9.11",
+        "target": "Luke.4.18",
+        "weight": 5
+      },
+      {
+        "source": "2Chr.34.27",
+        "target": "Ps.34.18",
+        "weight": 5
+      },
+      {
+        "source": "2Chr.34.27",
+        "target": "Isa.57.15",
+        "weight": 3
+      },
+      {
+        "source": "2Chr.34.27",
+        "target": "Isa.66.2",
+        "weight": 3
+      },
+      {
+        "source": "2Chr.34.27",
+        "target": "Ps.10.17",
+        "weight": 3
+      },
+      {
+        "source": "2Chr.34.27",
+        "target": "Ps.51.17",
+        "weight": 3
+      },
+      {
+        "source": "Isa.61.1",
+        "target": "Luke.4.18",
+        "weight": 301
+      },
+      {
+        "source": "Isa.61.1",
+        "target": "Zech.9.11",
+        "weight": 91
+      },
+      {
+        "source": "Isa.61.1",
+        "target": "Acts.10.38",
+        "weight": 89
+      },
+      {
+        "source": "Isa.61.1",
+        "target": "Isa.57.15",
+        "weight": 87
+      },
+      {
+        "source": "Isa.61.1",
+        "target": "Ps.34.18",
+        "weight": 78
+      },
+      {
+        "source": "Isa.61.1",
+        "target": "Matt.5.3",
+        "weight": 51
+      },
+      {
+        "source": "Luke.18.14",
+        "target": "Prov.29.23",
+        "weight": 13
+      },
+      {
+        "source": "Luke.18.14",
+        "target": "Luke.1.52",
+        "weight": 10
+      },
+      {
+        "source": "Luke.18.14",
+        "target": "Isa.57.15",
+        "weight": 7
+      },
+      {
+        "source": "Luke.18.14",
+        "target": "Matt.5.3",
+        "weight": 7
+      },
+      {
+        "source": "Matt.18.1",
+        "target": "Matt.7.21",
+        "weight": 4
+      },
+      {
+        "source": "Mic.6.8",
+        "target": "Isa.66.2",
+        "weight": 90
+      },
+      {
+        "source": "Mic.6.8",
+        "target": "Isa.57.15",
+        "weight": 39
+      },
+      {
+        "source": "Mic.6.8",
+        "target": "Matt.5.3",
+        "weight": 35
+      },
+      {
+        "source": "Mic.6.8",
+        "target": "2Chr.34.27",
+        "weight": 22
+      },
+      {
+        "source": "Prov.16.19",
+        "target": "Matt.5.3",
+        "weight": 10
+      },
+      {
+        "source": "Prov.16.19",
+        "target": "Isa.57.15",
+        "weight": 6
+      },
+      {
+        "source": "Prov.16.19",
+        "target": "Ps.34.18",
+        "weight": 4
+      },
+      {
+        "source": "Prov.16.19",
+        "target": "Prov.29.23",
+        "weight": 2
+      },
+      {
+        "source": "Prov.29.23",
+        "target": "Isa.66.2",
+        "weight": 136
+      },
+      {
+        "source": "Prov.29.23",
+        "target": "Luke.18.14",
+        "weight": 86
+      },
+      {
+        "source": "Prov.29.23",
+        "target": "Isa.57.15",
+        "weight": 64
+      },
+      {
+        "source": "Prov.29.23",
+        "target": "Matt.5.3",
+        "weight": 55
+      },
+      {
+        "source": "Ps.34.18",
+        "target": "Isa.57.15",
+        "weight": 89
+      },
+      {
+        "source": "Ps.34.18",
+        "target": "Isa.61.1",
+        "weight": 68
+      },
+      {
+        "source": "Ps.34.18",
+        "target": "Ps.51.17",
+        "weight": 65
+      },
+      {
+        "source": "Ps.34.18",
+        "target": "Isa.66.2",
+        "weight": 48
+      },
+      {
+        "source": "Ps.34.18",
+        "target": "Luke.4.18",
+        "weight": 36
+      },
+      {
+        "source": "Ps.51.17",
+        "target": "Ps.34.18",
+        "weight": 63
+      },
+      {
+        "source": "Ps.51.17",
+        "target": "Isa.66.2",
+        "weight": 53
+      },
+      {
+        "source": "Ps.51.17",
+        "target": "Matt.5.3",
+        "weight": 25
+      },
+      {
+        "source": "Ps.51.17",
+        "target": "Isa.57.15",
+        "weight": 20
+      },
+      {
+        "source": "Ps.51.17",
+        "target": "Heb.13.16",
+        "weight": 17
+      },
+      {
+        "source": "Ps.51.17",
+        "target": "Isa.61.1",
+        "weight": 11
+      },
+      {
+        "source": "1Cor.5.12",
+        "target": "Mark.4.11",
+        "weight": 5
+      },
+      {
+        "source": "1Cor.5.12",
+        "target": "1Thess.4.12",
+        "weight": 2
+      },
+      {
+        "source": "1Cor.5.12",
+        "target": "Col.4.5",
+        "weight": 2
+      },
+      {
+        "source": "1Pet.1.23",
+        "target": "John.3.3",
+        "weight": 21
+      },
+      {
+        "source": "1Pet.2.9",
+        "target": "Isa.26.2",
+        "weight": 36
+      },
+      {
+        "source": "1Pet.2.9",
+        "target": "Col.1.13",
+        "weight": 32
+      },
+      {
+        "source": "1Thess.4.12",
+        "target": "Col.4.5",
+        "weight": 12
+      },
+      {
+        "source": "1Thess.4.12",
+        "target": "Mark.4.11",
+        "weight": 4
+      },
+      {
+        "source": "2Tim.4.2",
+        "target": "Luke.4.18",
+        "weight": 10
+      },
+      {
+        "source": "2Tim.4.2",
+        "target": "Isa.61.1",
+        "weight": 6
+      },
+      {
+        "source": "Acts.10.38",
+        "target": "Luke.4.18",
+        "weight": 45
+      },
+      {
+        "source": "Acts.10.38",
+        "target": "Isa.61.1",
+        "weight": 40
+      },
+      {
+        "source": "Acts.10.38",
+        "target": "Matt.12.28",
+        "weight": 17
+      },
+      {
+        "source": "Acts.10.38",
+        "target": "Mark.1.38",
+        "weight": 9
+      },
+      {
+        "source": "Acts.20.21",
+        "target": "Mark.1.15",
+        "weight": 3
+      },
+      {
+        "source": "Acts.20.21",
+        "target": "Matt.4.17",
+        "weight": 3
+      },
+      {
+        "source": "Acts.20.21",
+        "target": "Matt.21.31",
+        "weight": 2
+      },
+      {
+        "source": "Acts.20.21",
+        "target": "Matt.3.2",
+        "weight": 2
+      },
+      {
+        "source": "Col.1.13",
+        "target": "1Pet.2.9",
+        "weight": 91
+      },
+      {
+        "source": "Col.4.5",
+        "target": "1Thess.4.12",
+        "weight": 28
+      },
+      {
+        "source": "Col.4.5",
+        "target": "1Cor.5.12",
+        "weight": 7
+      },
+      {
+        "source": "Col.4.5",
+        "target": "Mark.4.11",
+        "weight": 7
+      },
+      {
+        "source": "Eph.1.10",
+        "target": "Mark.1.15",
+        "weight": 16
+      },
+      {
+        "source": "Heb.10.36",
+        "target": "Matt.12.50",
+        "weight": 7
+      },
+      {
+        "source": "Heb.10.36",
+        "target": "Matt.21.31",
+        "weight": 7
+      },
+      {
+        "source": "Heb.10.36",
+        "target": "Matt.7.21",
+        "weight": 7
+      },
+      {
+        "source": "Heb.2.9",
+        "target": "Matt.16.28",
+        "weight": 4
+      },
+      {
+        "source": "Heb.2.9",
+        "target": "Mark.9.1",
+        "weight": 3
+      },
+      {
+        "source": "Heb.2.9",
+        "target": "Luke.9.27",
+        "weight": 2
+      },
+      {
+        "source": "Isa.26.2",
+        "target": "1Pet.2.9",
+        "weight": 9
+      },
+      {
+        "source": "Isa.32.20",
+        "target": "1Cor.3.6",
+        "weight": 2
+      },
+      {
+        "source": "Isa.32.20",
+        "target": "Jas.3.18",
+        "weight": 2
+      },
+      {
+        "source": "Jas.1.16",
+        "target": "Jas.2.5",
+        "weight": 6
+      },
+      {
+        "source": "Jer.13.23",
+        "target": "Matt.19.24",
+        "weight": 11
+      },
+      {
+        "source": "John.3.3",
+        "target": "1Pet.1.23",
+        "weight": 73
+      },
+      {
+        "source": "John.4.34",
+        "target": "John.6.38",
+        "weight": 37
+      },
+      {
+        "source": "John.4.34",
+        "target": "Isa.61.1",
+        "weight": 10
+      },
+      {
+        "source": "John.5.44",
+        "target": "Jer.13.23",
+        "weight": 1
+      },
+      {
+        "source": "John.6.38",
+        "target": "John.4.34",
+        "weight": 22
+      },
+      {
+        "source": "Luke.11.20",
+        "target": "Matt.12.28",
+        "weight": 9
+      },
+      {
+        "source": "Luke.11.20",
+        "target": "Matt.3.2",
+        "weight": 6
+      },
+      {
+        "source": "Luke.2.26",
+        "target": "Luke.9.27",
+        "weight": 9
+      },
+      {
+        "source": "Luke.2.26",
+        "target": "Acts.10.38",
+        "weight": 5
+      },
+      {
+        "source": "Luke.2.26",
+        "target": "Acts.2.36",
+        "weight": 3
+      },
+      {
+        "source": "Luke.2.26",
+        "target": "Isa.61.1",
+        "weight": 1
+      },
+      {
+        "source": "Luke.22.18",
+        "target": "Matt.26.29",
+        "weight": 8
+      },
+      {
+        "source": "Luke.22.18",
+        "target": "Luke.22.16",
+        "weight": 5
+      },
+      {
+        "source": "Luke.22.18",
+        "target": "Mark.14.25",
+        "weight": 4
+      },
+      {
+        "source": "Luke.22.18",
+        "target": "Col.1.13",
+        "weight": 3
+      },
+      {
+        "source": "Luke.22.18",
+        "target": "Luke.9.27",
+        "weight": 2
+      },
+      {
+        "source": "Luke.22.18",
+        "target": "Mark.9.1",
+        "weight": 2
+      },
+      {
+        "source": "Luke.22.29",
+        "target": "Jas.2.5",
+        "weight": 10
+      },
+      {
+        "source": "Luke.4.43",
+        "target": "Mark.1.38",
+        "weight": 15
+      },
+      {
+        "source": "Luke.4.43",
+        "target": "2Tim.4.2",
+        "weight": 9
+      },
+      {
+        "source": "Luke.4.43",
+        "target": "John.6.38",
+        "weight": 6
+      },
+      {
+        "source": "Luke.4.43",
+        "target": "John.20.21",
+        "weight": 5
+      },
+      {
+        "source": "Luke.4.43",
+        "target": "Acts.10.38",
+        "weight": 4
+      },
+      {
+        "source": "Luke.4.43",
+        "target": "Isa.61.1",
+        "weight": 4
+      },
+      {
+        "source": "Luke.7.29",
+        "target": "Matt.21.31",
+        "weight": 2
+      },
+      {
+        "source": "Luke.7.37",
+        "target": "Matt.21.31",
+        "weight": 5
+      },
+      {
+        "source": "Luke.8.10",
+        "target": "Mark.4.11",
+        "weight": 15
+      },
+      {
+        "source": "Luke.8.10",
+        "target": "Matt.11.25",
+        "weight": 13
+      },
+      {
+        "source": "Luke.8.11",
+        "target": "1Pet.1.23",
+        "weight": 11
+      },
+      {
+        "source": "Luke.8.11",
+        "target": "1Cor.3.6",
+        "weight": 5
+      },
+      {
+        "source": "Luke.9.27",
+        "target": "Matt.16.28",
+        "weight": 14
+      },
+      {
+        "source": "Luke.9.27",
+        "target": "Mark.9.1",
+        "weight": 9
+      },
+      {
+        "source": "Luke.9.27",
+        "target": "Luke.2.26",
+        "weight": 6
+      },
+      {
+        "source": "Luke.9.27",
+        "target": "Luke.22.18",
+        "weight": 5
+      },
+      {
+        "source": "Luke.9.27",
+        "target": "Heb.2.9",
+        "weight": 4
+      },
+      {
+        "source": "Luke.9.27",
+        "target": "Mark.14.25",
+        "weight": 4
+      },
+      {
+        "source": "Mark.1.14",
+        "target": "Isa.61.1",
+        "weight": 4
+      },
+      {
+        "source": "Mark.1.14",
+        "target": "Luke.4.43",
+        "weight": 3
+      },
+      {
+        "source": "Mark.1.15",
+        "target": "Matt.3.2",
+        "weight": 31
+      },
+      {
+        "source": "Mark.1.15",
+        "target": "Matt.4.17",
+        "weight": 25
+      },
+      {
+        "source": "Mark.1.15",
+        "target": "Acts.2.36",
+        "weight": 22
+      },
+      {
+        "source": "Mark.1.15",
+        "target": "Acts.20.21",
+        "weight": 16
+      },
+      {
+        "source": "Mark.1.15",
+        "target": "Eph.1.10",
+        "weight": 15
+      },
+      {
+        "source": "Mark.1.15",
+        "target": "Matt.10.7",
+        "weight": 13
+      },
+      {
+        "source": "Mark.1.38",
+        "target": "Luke.4.43",
+        "weight": 13
+      },
+      {
+        "source": "Mark.1.38",
+        "target": "Isa.61.1",
+        "weight": 6
+      },
+      {
+        "source": "Mark.1.38",
+        "target": "Luke.4.18",
+        "weight": 4
+      },
+      {
+        "source": "Mark.13.30",
+        "target": "Mark.9.1",
+        "weight": 3
+      },
+      {
+        "source": "Mark.13.30",
+        "target": "Matt.16.28",
+        "weight": 3
+      },
+      {
+        "source": "Mark.14.25",
+        "target": "Matt.26.29",
+        "weight": 11
+      },
+      {
+        "source": "Mark.14.25",
+        "target": "Luke.22.16",
+        "weight": 4
+      },
+      {
+        "source": "Mark.14.25",
+        "target": "Luke.22.29",
+        "weight": 4
+      },
+      {
+        "source": "Mark.14.25",
+        "target": "Ps.104.15",
+        "weight": 4
+      },
+      {
+        "source": "Mark.14.25",
+        "target": "Zech.9.17",
+        "weight": 3
+      },
+      {
+        "source": "Mark.14.25",
+        "target": "Joel.3.18",
+        "weight": 2
+      },
+      {
+        "source": "Mark.4.11",
+        "target": "Matt.11.25",
+        "weight": 9
+      },
+      {
+        "source": "Mark.4.11",
+        "target": "Luke.8.10",
+        "weight": 8
+      },
+      {
+        "source": "Mark.4.11",
+        "target": "1Cor.5.12",
+        "weight": 6
+      },
+      {
+        "source": "Mark.4.11",
+        "target": "1Thess.4.12",
+        "weight": 6
+      },
+      {
+        "source": "Mark.4.11",
+        "target": "Col.4.5",
+        "weight": 6
+      },
+      {
+        "source": "Mark.4.11",
+        "target": "Jas.1.16",
+        "weight": 6
+      },
+      {
+        "source": "Mark.4.26",
+        "target": "Matt.13.24",
+        "weight": 11
+      },
+      {
+        "source": "Mark.4.26",
+        "target": "1Cor.3.6",
+        "weight": 8
+      },
+      {
+        "source": "Mark.4.26",
+        "target": "1Pet.1.23",
+        "weight": 7
+      },
+      {
+        "source": "Mark.4.26",
+        "target": "Luke.8.11",
+        "weight": 6
+      },
+      {
+        "source": "Mark.4.26",
+        "target": "Isa.32.20",
+        "weight": 4
+      },
+      {
+        "source": "Mark.4.26",
+        "target": "Jas.3.18",
+        "weight": 4
+      },
+      {
+        "source": "Mark.9.1",
+        "target": "Luke.9.27",
+        "weight": 16
+      },
+      {
+        "source": "Mark.9.1",
+        "target": "Heb.2.9",
+        "weight": 11
+      },
+      {
+        "source": "Mark.9.1",
+        "target": "Mark.13.30",
+        "weight": 10
+      },
+      {
+        "source": "Mark.9.1",
+        "target": "Matt.16.28",
+        "weight": 9
+      },
+      {
+        "source": "Mark.9.1",
+        "target": "Luke.2.26",
+        "weight": 8
+      },
+      {
+        "source": "Mark.9.1",
+        "target": "Luke.22.18",
+        "weight": 8
+      },
+      {
+        "source": "Matt.10.7",
+        "target": "Matt.3.2",
+        "weight": 13
+      },
+      {
+        "source": "Matt.10.7",
+        "target": "Matt.4.17",
+        "weight": 9
+      },
+      {
+        "source": "Matt.10.7",
+        "target": "Isa.61.1",
+        "weight": 6
+      },
+      {
+        "source": "Matt.10.7",
+        "target": "Matt.21.31",
+        "weight": 5
+      },
+      {
+        "source": "Matt.10.7",
+        "target": "Matt.21.43",
+        "weight": 5
+      },
+      {
+        "source": "Matt.12.28",
+        "target": "Luke.11.20",
+        "weight": 14
+      },
+      {
+        "source": "Matt.12.28",
+        "target": "Dan.7.14",
+        "weight": 9
+      },
+      {
+        "source": "Matt.12.28",
+        "target": "Acts.10.38",
+        "weight": 8
+      },
+      {
+        "source": "Matt.12.28",
+        "target": "Matt.6.33",
+        "weight": 8
+      },
+      {
+        "source": "Matt.12.28",
+        "target": "Col.1.13",
+        "weight": 7
+      },
+      {
+        "source": "Matt.12.28",
+        "target": "Matt.21.43",
+        "weight": 7
+      },
+      {
+        "source": "Matt.12.50",
+        "target": "John.6.40",
+        "weight": 9
+      },
+      {
+        "source": "Matt.13.24",
+        "target": "1Pet.1.23",
+        "weight": 8
+      },
+      {
+        "source": "Matt.13.24",
+        "target": "Mark.4.26",
+        "weight": 8
+      },
+      {
+        "source": "Matt.13.24",
+        "target": "Matt.3.2",
+        "weight": 6
+      },
+      {
+        "source": "Matt.16.28",
+        "target": "Luke.9.27",
+        "weight": 39
+      },
+      {
+        "source": "Matt.16.28",
+        "target": "Mark.9.1",
+        "weight": 36
+      },
+      {
+        "source": "Matt.16.28",
+        "target": "Luke.2.26",
+        "weight": 7
+      },
+      {
+        "source": "Matt.16.28",
+        "target": "Heb.2.9",
+        "weight": 5
+      },
+      {
+        "source": "Matt.19.24",
+        "target": "John.5.44",
+        "weight": 10
+      },
+      {
+        "source": "Matt.19.24",
+        "target": "Luke.18.25",
+        "weight": 8
+      },
+      {
+        "source": "Matt.19.24",
+        "target": "Mark.10.24",
+        "weight": 7
+      },
+      {
+        "source": "Matt.19.24",
+        "target": "Jer.13.23",
+        "weight": 6
+      },
+      {
+        "source": "Matt.19.24",
+        "target": "Matt.19.26",
+        "weight": 6
+      },
+      {
+        "source": "Matt.19.24",
+        "target": "Matt.23.24",
+        "weight": 4
+      },
+      {
+        "source": "Matt.21.31",
+        "target": "Luke.7.29",
+        "weight": 8
+      },
+      {
+        "source": "Matt.21.31",
+        "target": "Luke.7.37",
+        "weight": 7
+      },
+      {
+        "source": "Matt.21.31",
+        "target": "Matt.7.21",
+        "weight": 6
+      },
+      {
+        "source": "Matt.21.31",
+        "target": "1Tim.1.13",
+        "weight": 4
+      },
+      {
+        "source": "Matt.21.31",
+        "target": "Rom.3.19",
+        "weight": 4
+      },
+      {
+        "source": "Matt.21.31",
+        "target": "Rom.9.30",
+        "weight": 4
+      },
+      {
+        "source": "Matt.21.41",
+        "target": "Matt.21.43",
+        "weight": 4
+      },
+      {
+        "source": "Matt.21.41",
+        "target": "Matt.8.11",
+        "weight": 2
+      },
+      {
+        "source": "Matt.21.43",
+        "target": "Matt.21.41",
+        "weight": 18
+      },
+      {
+        "source": "Matt.21.43",
+        "target": "Matt.8.11",
+        "weight": 12
+      },
+      {
+        "source": "Matt.21.43",
+        "target": "1Pet.2.9",
+        "weight": 9
+      },
+      {
+        "source": "Matt.21.43",
+        "target": "John.3.3",
+        "weight": 7
+      },
+      {
+        "source": "Matt.21.43",
+        "target": "Isa.26.2",
+        "weight": 6
+      },
+      {
+        "source": "Matt.21.43",
+        "target": "Luke.17.20",
+        "weight": 6
+      },
+      {
+        "source": "Matt.23.24",
+        "target": "Matt.19.24",
+        "weight": 9
+      },
+      {
+        "source": "Matt.26.29",
+        "target": "Mark.14.25",
+        "weight": 11
+      },
+      {
+        "source": "Matt.26.29",
+        "target": "Luke.22.29",
+        "weight": 7
+      },
+      {
+        "source": "Matt.26.29",
+        "target": "Matt.16.28",
+        "weight": 2
+      },
+      {
+        "source": "Matt.26.29",
+        "target": "Ps.104.15",
+        "weight": 2
+      },
+      {
+        "source": "Matt.26.29",
+        "target": "Zech.9.17",
+        "weight": 2
+      },
+      {
+        "source": "Matt.3.2",
+        "target": "Mark.1.15",
+        "weight": 25
+      },
+      {
+        "source": "Matt.3.2",
+        "target": "Matt.4.17",
+        "weight": 23
+      },
+      {
+        "source": "Matt.3.2",
+        "target": "Matt.10.7",
+        "weight": 15
+      },
+      {
+        "source": "Matt.3.2",
+        "target": "Matt.6.10",
+        "weight": 15
+      },
+      {
+        "source": "Matt.3.2",
+        "target": "Acts.20.21",
+        "weight": 9
+      },
+      {
+        "source": "Matt.3.2",
+        "target": "John.3.3",
+        "weight": 9
+      },
+      {
+        "source": "Matt.4.17",
+        "target": "Matt.3.2",
+        "weight": 41
+      },
+      {
+        "source": "Matt.4.17",
+        "target": "Mark.1.14",
+        "weight": 29
+      },
+      {
+        "source": "Matt.4.17",
+        "target": "Acts.20.21",
+        "weight": 10
+      },
+      {
+        "source": "Matt.4.17",
+        "target": "Matt.10.7",
+        "weight": 9
+      },
+      {
+        "source": "Matt.4.17",
+        "target": "Matt.13.24",
+        "weight": 6
+      },
+      {
+        "source": "Matt.6.10",
+        "target": "Heb.10.36",
+        "weight": 60
+      },
+      {
+        "source": "Matt.6.10",
+        "target": "Matt.26.42",
+        "weight": 51
+      },
+      {
+        "source": "Matt.6.10",
+        "target": "Matt.12.50",
+        "weight": 50
+      },
+      {
+        "source": "Matt.6.10",
+        "target": "John.4.34",
+        "weight": 48
+      },
+      {
+        "source": "Matt.6.10",
+        "target": "1Thess.5.18",
+        "weight": 46
+      },
+      {
+        "source": "Matt.6.10",
+        "target": "John.6.40",
+        "weight": 41
+      },
+      {
+        "source": "Matt.6.33",
+        "target": "Col.1.13",
+        "weight": 113
+      },
+      {
+        "source": "Matt.6.33",
+        "target": "Matt.4.17",
+        "weight": 75
+      },
+      {
+        "source": "Matt.6.33",
+        "target": "Matt.3.2",
+        "weight": 71
+      },
+      {
+        "source": "Matt.7.21",
+        "target": "John.6.40",
+        "weight": 50
+      },
+      {
+        "source": "Matt.7.21",
+        "target": "Matt.12.50",
+        "weight": 37
+      },
+      {
+        "source": "Matt.7.21",
+        "target": "1Thess.5.18",
+        "weight": 18
+      },
+      {
+        "source": "Matt.7.21",
+        "target": "Luke.18.25",
+        "weight": 10
+      },
+      {
+        "source": "Matt.7.21",
+        "target": "Matt.19.24",
+        "weight": 10
+      },
+      {
+        "source": "Matt.7.21",
+        "target": "Matt.18.10",
+        "weight": 8
+      },
+      {
+        "source": "Matt.8.11",
+        "target": "Matt.3.2",
+        "weight": 3
+      },
+      {
+        "source": "Zech.9.17",
+        "target": "Joel.3.18",
+        "weight": 2
+      }
+    ]
+  }
+}
