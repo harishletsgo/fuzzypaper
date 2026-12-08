@@ -1349,7 +1349,499 @@
   }
 
   /* ------------------------------------------------------------------------
-     14. Bootstrap
+     14. Interactive Beatitudes Scripture & Inference Studio
+     ------------------------------------------------------------------------ */
+  function initStudyStudio(studio) {
+    const pickerEl = document.getElementById("studio-beatitude-picker");
+    const crumbList = document.getElementById("studio-breadcrumb-list");
+    const spotlightEl = document.getElementById("studio-spotlight");
+    const sliderPanel = document.getElementById("studio-slider-panel");
+    const sliderEl = document.getElementById("triadic-blend-slider");
+    const sliderReadout = document.getElementById("slider-readout");
+    const channelBar = document.getElementById("studio-channel-filters");
+    const testBtns = Array.from(document.querySelectorAll("[data-st-testament]"));
+    const searchEl = document.getElementById("studio-search");
+    const statusEl = document.getElementById("studio-status");
+    const gridEl = document.getElementById("studio-support-grid");
+    const surpriseBtn = document.getElementById("studio-surprise-btn");
+    const copyTrailBtn = document.getElementById("studio-copy-trail-btn");
+    const copyStatus = document.getElementById("studio-copy-status");
+
+    if (!pickerEl || !studio || !studio.beatitudes) return;
+
+    const beatitudes = studio.beatitudes;
+    const verses = studio.verses;
+    const beatByRef = new Map(beatitudes.map((b) => [b.verse_ref, b]));
+    const beatByIndex = new Map(beatitudes.map((b) => [b.index, b]));
+    const allUniverseIds = Object.keys(verses);
+
+    let activeBeatIdx = 1;
+    let trail = [beatitudes[0].verse_ref];
+    let blend = 50;
+    let channelFilter = "all";
+    let testamentFilter = "all";
+    let searchQuery = "";
+
+    function syncSliderProps() {
+      if (!sliderEl) return;
+      sliderEl.style.setProperty("--attr-min", sliderEl.min || "0");
+      sliderEl.style.setProperty("--attr-max", sliderEl.max || "100");
+      sliderEl.style.setProperty("--control-value", String(blend));
+
+      let phase = "Geodesic Hidden Bridge";
+      if (blend <= 20) phase = "Premise Roots (Input Pole)";
+      else if (blend < 45) phase = "Premise → Bridge Blend";
+      else if (blend <= 55) phase = "Geodesic Hidden Bridge (m_IO)";
+      else if (blend < 80) phase = "Bridge → Promise Blend";
+      else phase = "Promise Echoes (Output Pole)";
+
+      if (sliderReadout) sliderReadout.textContent = `${blend}% · ${phase}`;
+      sliderEl.setAttribute("aria-valuetext", `${blend} percent — ${phase}`);
+    }
+
+    function bernsteinScore(item, alpha) {
+      const oneMinus = 1 - alpha;
+      return (
+        oneMinus * oneMinus * item.sim_in +
+        2 * alpha * oneMinus * item.sim_bridge +
+        alpha * alpha * item.sim_out
+      );
+    }
+
+    function selectBeatitude(idx, focusSpotlight = false) {
+      const b = beatByIndex.get(idx) || beatitudes[0];
+      activeBeatIdx = b.index;
+      trail = [b.verse_ref];
+      channelFilter = "all";
+      searchQuery = "";
+      if (searchEl) searchEl.value = "";
+      renderAll();
+      if (focusSpotlight && spotlightEl) {
+        spotlightEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function drillIntoVerse(ref) {
+      if (!verses[ref]) return;
+      // If clicking one of the 10 Beatitudes directly, jump to that Beatitude cleanly
+      if (beatByRef.has(ref) && trail.length > 0 && trail[0] !== ref) {
+        selectBeatitude(beatByRef.get(ref).index, true);
+        return;
+      }
+      const existingPos = trail.indexOf(ref);
+      if (existingPos !== -1) {
+        trail = trail.slice(0, existingPos + 1);
+      } else {
+        trail = [...trail, ref];
+      }
+      channelFilter = "all";
+      searchQuery = "";
+      if (searchEl) searchEl.value = "";
+      renderAll();
+      if (spotlightEl) {
+        spotlightEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function renderPicker() {
+      pickerEl.innerHTML = beatitudes
+        .map((b) => {
+          const isActive = b.index === activeBeatIdx;
+          const regCls =
+            b.regime === "Paradoxical Polarity" ? "input" :
+            b.regime === "Symmetric Coupling" ? "hidden" : "output";
+          return `
+            <button type="button" class="beat-card" data-beat-idx="${b.index}" aria-pressed="${isActive}">
+              <div class="beat-card-top">
+                <span class="beat-ref">${escapeHtml(b.pretty_ref)}</span>
+                <span class="chip ${regCls}">${escapeHtml(b.regime)}</span>
+              </div>
+              <p class="beat-quote">“${escapeHtml(b.verse_text)}”</p>
+              <div class="beat-pair">
+                <span>${escapeHtml(b.input_label)}</span>
+                <span aria-hidden="true">→</span>
+                <span>${escapeHtml(b.output_label)}</span>
+              </div>
+            </button>`;
+        })
+        .join("");
+
+      pickerEl.querySelectorAll("[data-beat-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectBeatitude(Number(btn.dataset.beatIdx), true);
+        });
+      });
+    }
+
+    function renderBreadcrumbs() {
+      if (!crumbList) return;
+      crumbList.innerHTML = trail
+        .map((ref, idx) => {
+          const isLast = idx === trail.length - 1;
+          const label = verses[ref] ? verses[ref].p : ref;
+          const hopTag = idx === 0 ? "" : ` (k=${idx})`;
+          return `
+            <li>
+              <button type="button" class="trail-link" data-crumb-idx="${idx}" ${isLast ? 'aria-current="step"' : ""}>
+                ${escapeHtml(label + hopTag)}
+              </button>
+            </li>`;
+        })
+        .join("");
+
+      crumbList.querySelectorAll("[data-crumb-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const pos = Number(btn.dataset.crumbIdx);
+          if (pos < trail.length - 1) {
+            trail = trail.slice(0, pos + 1);
+            channelFilter = "all";
+            renderAll();
+          }
+        });
+      });
+    }
+
+    function renderChannelButtons(isRootBeatitude) {
+      if (!channelBar) return;
+      const defs = isRootBeatitude
+        ? [
+            { id: "all", label: "All Supporting (32)" },
+            { id: "input", label: "Input Roots" },
+            { id: "bridge", label: "Hidden Bridge" },
+            { id: "output", label: "Output Echoes" },
+            { id: "inferred", label: "AI Discoveries (No TSK Link)" },
+          ]
+        : [
+            { id: "all", label: "All Connected" },
+            { id: "tsk", label: "TSK Cross-References" },
+            { id: "inferred", label: "AI Model Echoes (No TSK Link)" },
+          ];
+
+      if (!defs.some((d) => d.id === channelFilter)) {
+        channelFilter = "all";
+      }
+
+      channelBar.innerHTML = defs
+        .map(
+          (d) => `
+          <button type="button" class="pill-btn" data-st-channel="${d.id}" aria-pressed="${channelFilter === d.id}">
+            ${escapeHtml(d.label)}
+          </button>`
+        )
+        .join("");
+
+      channelBar.querySelectorAll("[data-st-channel]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          channelFilter = btn.dataset.stChannel;
+          renderChannelButtons(isRootBeatitude);
+          renderCards();
+        });
+      });
+    }
+
+    function renderSpotlight() {
+      const currentRef = trail[trail.length - 1];
+      const isRoot = trail.length === 1 && beatByRef.has(currentRef);
+
+      if (sliderPanel) sliderPanel.hidden = !isRoot;
+
+      if (isRoot) {
+        const b = beatByRef.get(currentRef);
+        spotlightEl.innerHTML = `
+          <div class="spotlight-head">
+            <h3 class="spotlight-title">${escapeHtml(b.pretty_ref)} · ${escapeHtml(b.input_label)} → ${escapeHtml(b.output_label)}</h3>
+            <span class="chip hidden">${escapeHtml(b.regime)}</span>
+          </div>
+          <blockquote class="spotlight-quote">“${escapeHtml(b.verse_text)}”</blockquote>
+          <p class="spotlight-insight">${escapeHtml(b.study_insight)}</p>
+          <div class="triad-strip">
+            <div class="triad-pill in"><strong>Input Layer (Premise)</strong>${escapeHtml(b.input_concept)}</div>
+            <div class="triad-pill hid"><strong>Hidden Layer (Geodesic Bridge)</strong>${escapeHtml(b.hidden_concepts)}</div>
+            <div class="triad-pill out"><strong>Output Layer (Promise)</strong>${escapeHtml(b.output_concept)}</div>
+          </div>`;
+      } else {
+        const v = verses[currentRef];
+        const rootBeat = beatByIndex.get(activeBeatIdx);
+        const resonantBeat = beatByIndex.get(v.b);
+        const hopDepth = trail.length - 1;
+        spotlightEl.innerHTML = `
+          <div class="spotlight-head">
+            <h3 class="spotlight-title">${escapeHtml(v.p)}</h3>
+            <div class="verse-card-badges">
+              <span class="chip">${v.t === "OT" ? "Old Testament" : "New Testament"}</span>
+              <span class="chip hidden">Hop k = ${hopDepth} from ${escapeHtml(rootBeat.pretty_ref)}</span>
+            </div>
+          </div>
+          <blockquote class="spotlight-quote">“${escapeHtml(v.tx)}”</blockquote>
+          <p class="spotlight-insight">
+            Closest Beatitude resonance across all 10 geodesic bridges:
+            <strong>${escapeHtml(resonantBeat.pretty_ref)}</strong> (${escapeHtml(resonantBeat.input_label)} → ${escapeHtml(resonantBeat.output_label)}).
+            Click any connected verse below to keep traversing the Bible model, or return to the root Beatitude.
+          </p>
+          <div class="trail-actions">
+            <button type="button" class="btn" id="studio-back-root-btn">← Back to ${escapeHtml(rootBeat.pretty_ref)}</button>
+            ${
+              resonantBeat.index !== rootBeat.index
+                ? `<button type="button" class="btn" id="studio-jump-resonant-btn">Jump to ${escapeHtml(resonantBeat.pretty_ref)}</button>`
+                : ""
+            }
+          </div>`;
+
+        document.getElementById("studio-back-root-btn")?.addEventListener("click", () => {
+          trail = [rootBeat.verse_ref];
+          channelFilter = "all";
+          renderAll();
+        });
+        document.getElementById("studio-jump-resonant-btn")?.addEventListener("click", () => {
+          selectBeatitude(resonantBeat.index, true);
+        });
+      }
+    }
+
+    function renderCards() {
+      const currentRef = trail[trail.length - 1];
+      const isRoot = trail.length === 1 && beatByRef.has(currentRef);
+      const q = searchQuery.trim().toLowerCase();
+
+      let items = [];
+
+      if (isRoot) {
+        const b = beatByRef.get(currentRef);
+        const alpha = blend / 100;
+        items = b.supporting
+          .map((s) => {
+            const v = verses[s.id];
+            return {
+              id: s.id,
+              pretty: v.p,
+              testament: v.t,
+              text: v.tx,
+              channel: s.channel,
+              source: s.source,
+              votes: s.tsk_votes,
+              score: bernsteinScore(s, alpha),
+              w: s.w,
+              globalMatch: false,
+            };
+          })
+          .filter((it) => {
+            if (channelFilter !== "all" && it.channel !== channelFilter) return false;
+            if (testamentFilter !== "all" && it.testament !== testamentFilter) return false;
+            if (q && !it.pretty.toLowerCase().includes(q) && !it.text.toLowerCase().includes(q)) return false;
+            return true;
+          })
+          .sort((a, b2) => b2.score - a.score);
+      } else {
+        const vCur = verses[currentRef];
+        items = (vCur.links || [])
+          .filter((ln) => verses[ln.id])
+          .map((ln) => {
+            const v = verses[ln.id];
+            return {
+              id: ln.id,
+              pretty: v.p,
+              testament: v.t,
+              text: v.tx,
+              channel: ln.kind, // "tsk" | "inferred"
+              source: ln.kind,
+              votes: ln.votes,
+              score: ln.sim,
+              w: null,
+              globalMatch: false,
+            };
+          })
+          .filter((it) => {
+            if (channelFilter !== "all" && it.channel !== channelFilter) return false;
+            if (testamentFilter !== "all" && it.testament !== testamentFilter) return false;
+            if (q && !it.pretty.toLowerCase().includes(q) && !it.text.toLowerCase().includes(q)) return false;
+            return true;
+          });
+      }
+
+      // If user typed a search query and local neighborhood has < 4 matches, append global study-universe matches
+      let globalCount = 0;
+      if (q.length >= 2 && items.length < 4) {
+        const seen = new Set(items.map((x) => x.id));
+        seen.add(currentRef);
+        for (const id of allUniverseIds) {
+          if (seen.has(id)) continue;
+          const v = verses[id];
+          if (testamentFilter !== "all" && v.t !== testamentFilter) continue;
+          if (v.p.toLowerCase().includes(q) || v.tx.toLowerCase().includes(q)) {
+            items.push({
+              id,
+              pretty: v.p,
+              testament: v.t,
+              text: v.tx,
+              channel: "global",
+              source: "global",
+              votes: 0,
+              score: null,
+              w: null,
+              globalMatch: true,
+            });
+            globalCount++;
+            if (globalCount >= 8) break;
+          }
+        }
+      }
+
+      if (statusEl) {
+        const focusName = verses[currentRef] ? verses[currentRef].p : currentRef;
+        if (items.length === 0) {
+          statusEl.textContent = `No verses match your current filter/search for ${focusName}. Try clearing the search or switching filters.`;
+        } else if (isRoot) {
+          statusEl.textContent = `Showing ${items.length} supporting Bible verses for ${focusName} (ranked at ${blend}% Triadic Lens${globalCount ? ` · includes ${globalCount} universe search matches` : ""}). Click any verse to explore its own supporting scriptures.`;
+        } else {
+          statusEl.textContent = `Showing ${items.length} connected Bible verses for ${focusName} (TSK cross-references + whole-Bible AI echoes${globalCount ? ` · +${globalCount} search matches` : ""}). Click any verse to continue your trail.`;
+        }
+      }
+
+      gridEl.innerHTML = items
+        .map((it) => {
+          let srcBadge = "";
+          if (it.globalMatch) {
+            srcBadge = `<span class="chip">Study Universe Match</span>`;
+          } else if (it.source === "inferred") {
+            srcBadge = `<span class="chip hidden">AI Discovery · Unlinked</span>`;
+          } else if (it.source === "seed") {
+            srcBadge = `<span class="chip input">2013 Seed · TSK</span>`;
+          } else {
+            srcBadge = `<span class="chip output">TSK · ${it.votes} votes</span>`;
+          }
+
+          let roleChip = "";
+          if (it.channel === "input") roleChip = `<span class="chip input">Premise</span>`;
+          else if (it.channel === "bridge") roleChip = `<span class="chip hidden">Bridge</span>`;
+          else if (it.channel === "output") roleChip = `<span class="chip output">Promise</span>`;
+
+          const miniBar = it.w
+            ? `
+              <div class="triadic-mini-bar" title="Fuzzy membership: Input ${(it.w[0] * 100).toFixed(0)}% · Hidden ${(it.w[1] * 100).toFixed(0)}% · Output ${(it.w[2] * 100).toFixed(0)}%" aria-hidden="true">
+                <span style="width:${(it.w[0] * 100).toFixed(1)}%; background:var(--c-input)"></span>
+                <span style="width:${(it.w[1] * 100).toFixed(1)}%; background:var(--c-hidden)"></span>
+                <span style="width:${(it.w[2] * 100).toFixed(1)}%; background:var(--c-output)"></span>
+              </div>`
+            : "";
+
+          const scoreTxt = it.score !== null ? `Resonance ${fmtSigned(it.score, 3)}` : "Cross-corpus search";
+
+          return `
+            <button type="button" class="verse-card" data-drill-ref="${escapeAttr(it.id)}">
+              <div>
+                <div class="verse-card-head">
+                  <span class="verse-card-ref">${escapeHtml(it.pretty)}</span>
+                  <div class="verse-card-badges">
+                    <span class="chip">${it.testament}</span>
+                    ${roleChip}
+                    ${srcBadge}
+                  </div>
+                </div>
+                <p class="verse-card-text" style="margin-top:0.55rem">“${escapeHtml(it.text)}”</p>
+              </div>
+              <div>
+                ${miniBar}
+                <div class="verse-card-foot" style="margin-top:0.5rem">
+                  <span>${escapeHtml(scoreTxt)}</span>
+                  <span class="verse-card-cta">Explore links →</span>
+                </div>
+              </div>
+            </button>`;
+        })
+        .join("");
+
+      gridEl.querySelectorAll("[data-drill-ref]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          drillIntoVerse(btn.dataset.drillRef);
+        });
+      });
+    }
+
+    function renderAll() {
+      const currentRef = trail[trail.length - 1];
+      const isRoot = trail.length === 1 && beatByRef.has(currentRef);
+      renderPicker();
+      renderBreadcrumbs();
+      renderSpotlight();
+      renderChannelButtons(isRoot);
+      renderCards();
+    }
+
+    // Event bindings
+    if (sliderEl) {
+      sliderEl.addEventListener("input", () => {
+        blend = Number(sliderEl.value);
+        syncSliderProps();
+        renderCards();
+      });
+      syncSliderProps();
+    }
+
+    document.querySelectorAll("[data-slider-stop]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        blend = Number(btn.dataset.sliderStop);
+        if (sliderEl) sliderEl.value = String(blend);
+        syncSliderProps();
+        renderCards();
+      });
+    });
+
+    testBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        testamentFilter = btn.dataset.stTestament;
+        testBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        renderCards();
+      });
+    });
+
+    if (searchEl) {
+      searchEl.addEventListener("input", () => {
+        searchQuery = searchEl.value;
+        renderCards();
+      });
+    }
+
+    if (surpriseBtn) {
+      surpriseBtn.addEventListener("click", () => {
+        const randBeat = beatitudes[Math.floor(Math.random() * beatitudes.length)];
+        const gems = randBeat.supporting.filter((s) => s.channel === "inferred");
+        const pick = gems[Math.floor(Math.random() * gems.length)] || randBeat.supporting[0];
+        activeBeatIdx = randBeat.index;
+        trail = [randBeat.verse_ref, pick.id];
+        channelFilter = "all";
+        testamentFilter = "all";
+        testBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.stTestament === "all")));
+        searchQuery = "";
+        if (searchEl) searchEl.value = "";
+        renderAll();
+      });
+    }
+
+    if (copyTrailBtn) {
+      copyTrailBtn.addEventListener("click", async () => {
+        const lines = [
+          "# Beatitudes Scripture Study Trail (2013 → 2026 Model)",
+          "",
+          ...trail.map((ref, idx) => {
+            const v = verses[ref];
+            return `${idx + 1}. **${v.p}** [${v.t}] — “${v.tx}”`;
+          }),
+        ];
+        try {
+          await navigator.clipboard.writeText(lines.join("\n"));
+          if (copyStatus) copyStatus.textContent = "Copied study trail!";
+        } catch (_) {
+          if (copyStatus) copyStatus.textContent = "Copy unavailable in this browser context.";
+        }
+        setTimeout(() => { if (copyStatus) copyStatus.textContent = ""; }, 3000);
+      });
+    }
+
+    renderAll();
+  }
+
+  /* ------------------------------------------------------------------------
+     15. Bootstrap
      ------------------------------------------------------------------------ */
   async function boot() {
     initThemeToggle();
@@ -1361,8 +1853,11 @@
     renderMath();
 
     try {
-      const resp = await fetch("./data/results.json");
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const [resp, studioResp] = await Promise.all([
+        fetch("./data/results.json"),
+        fetch("./data/study_studio.json"),
+      ]);
+      if (!resp.ok) throw new Error(`results.json HTTP ${resp.status}`);
       const data = await resp.json();
 
       renderAnisotropy(data.anisotropy_audit);
@@ -1373,13 +1868,18 @@
       renderAblationCharts(data.beatitudes, data.triadic_ablation);
       renderMultihop(data.multihop_decay);
 
+      if (studioResp.ok) {
+        const studioData = await studioResp.json();
+        initStudyStudio(studioData);
+      }
+
       const footerMeta = document.getElementById("footer-meta");
       if (footerMeta && data.metadata) {
         footerMeta.textContent =
           `Verified dataset: ${data.metadata.tsk_nodes.toLocaleString()} TSK nodes · ${data.metadata.tsk_directed_edges.toLocaleString()} directed edges · ${data.metadata.kjv_total_verses.toLocaleString()} KJV verses · ${data.metadata.model_name} (Python ${data.metadata.python_version}).`;
       }
     } catch (err) {
-      console.error("Failed to load results.json:", err);
+      console.error("Failed to load yellowpaper data:", err);
       const insp = document.getElementById("insp-text");
       if (insp) {
         insp.textContent = "Unable to load ./data/results.json. Serve this directory over HTTP (e.g. python -m http.server 8000 --directory docs) or via GitHub Pages.";

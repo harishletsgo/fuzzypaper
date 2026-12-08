@@ -39,11 +39,11 @@
       </a>
       <div class="header-actions">
         <nav class="header-nav" aria-label="Quick sections">
+          <a href="#studio">Study Studio</a>
           <a href="#timeline">Timeline</a>
           <a href="#formalization">Math</a>
           <a href="#anisotropy">Audit</a>
           <a href="#explorer">Explorer</a>
-          <a href="#ablation">Ablation</a>
           <a href="#multihop">Multi-Hop</a>
           <a href="#errata">Errata</a>
         </nav>
@@ -70,6 +70,7 @@
       <p class="toc-heading">Yellowpaper Contents</p>
       <nav aria-label="Table of contents">
         <ol class="toc-list" id="toc-list">
+          <li><a href="#studio"><span class="toc-num">★</span>Scripture Study Studio</a></li>
           <li><a href="#origin"><span class="toc-num">§1</span>Origin &amp; 2013 Context</a></li>
           <li><a href="#timeline"><span class="toc-num">§2</span>Impact &amp; 2013–2026 Timeline</a></li>
           <li><a href="#formalization"><span class="toc-num">§3</span>Formal Specification</a></li>
@@ -124,10 +125,10 @@
         </dl>
 
         <div class="masthead-cta">
-          <a class="btn btn-primary" href="#explorer">Explore Matthew 5:3 Graph</a>
-          <a class="btn" href="./assets/Rajkumar-Devadoss-Prasanna-2013-IJARCSSE.pdf" download>Download Original 2013 PDF (541 KB)</a>
-          <a class="btn" href="#timeline">View 2013–2026 Timeline</a>
-          <a class="btn" href="#errata">Read 2013→2026 Errata Ledger</a>
+          <a class="btn btn-primary" href="#studio">Interactive Scripture Studio</a>
+          <a class="btn" href="#explorer">Explore Matt. 5:3 Graph</a>
+          <a class="btn" href="./assets/Rajkumar-Devadoss-Prasanna-2013-IJARCSSE.pdf" download>Download 2013 PDF</a>
+          <a class="btn" href="#timeline">2013–2026 Timeline</a>
         </div>
       </header>
 
@@ -164,6 +165,79 @@
           <p class="kpi-desc">Expanding past 1 hop triggers small-world graph oversmoothing: separation margin collapses from <code>0.369</code> (k=0) and <code>0.195</code> (k=1) to <code>0.019</code> (k=3).</p>
         </article>
       </div>
+
+      <!-- ==================== INTERACTIVE SCRIPTURE STUDY STUDIO ==================== -->
+      <section class="yp-section" id="studio">
+        <h2><span class="sec-num">★</span>Interactive Scripture Studio: Infer &amp; Explore Matthew 5:3–12</h2>
+        <div class="prose-col">
+          <p>
+            Use our 2026 anisotropy-corrected spherical model directly as a Bible study companion. <strong>Click any Beatitude below</strong> to reveal supporting verses elsewhere across the 66-book KJV corpus—both classical <strong>Treasury of Scripture Knowledge (TSK) cross-references</strong> and <strong>pure AI model discoveries</strong> (semantically resonant verses across all 31,102 verses with <em>no direct TSK edge</em>). Then <strong>click any supporting verse</strong> to follow its cross-references and semantic echoes deeper through the Bible.
+          </p>
+        </div>
+
+        <div class="studio-shell">
+          <div class="beatitude-picker" id="studio-beatitude-picker" role="group" aria-label="Choose a Beatitude from Matthew 5:3 to 5:12"></div>
+
+          <div class="study-trail-bar">
+            <nav class="study-breadcrumb" aria-label="Scripture study trail">
+              <ol id="studio-breadcrumb-list"></ol>
+            </nav>
+            <div class="trail-actions">
+              <button type="button" class="btn" id="studio-surprise-btn">Surprise Discovery</button>
+              <button type="button" class="btn" id="studio-copy-trail-btn">Copy Study Notes</button>
+              <span class="copy-status" id="studio-copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <article class="studio-spotlight" id="studio-spotlight" aria-live="polite"></article>
+
+          <div class="slider-panel" id="studio-slider-panel">
+            <div class="slider-top">
+              <label for="triadic-blend-slider">Triadic Model Inference Lens (Re-ranks supporting verses continuously)</label>
+              <span class="slider-readout" id="slider-readout">50% · Geodesic Hidden Bridge</span>
+            </div>
+            <input
+              type="range"
+              id="triadic-blend-slider"
+              class="studio-range"
+              min="0"
+              max="100"
+              step="5"
+              value="50"
+              aria-valuetext="50 percent — Geodesic Hidden Bridge"
+            >
+            <div class="slider-stops">
+              <button type="button" class="stop-btn" data-slider-stop="0">0% Premise (Input)</button>
+              <button type="button" class="stop-btn" data-slider-stop="50">50% Geodesic Bridge (Hidden)</button>
+              <button type="button" class="stop-btn" data-slider-stop="100">100% Promise (Output)</button>
+            </div>
+          </div>
+
+          <div class="studio-controls">
+            <div>
+              <div class="filter-bar" style="margin:0 0 0.45rem" id="studio-channel-filters" role="group" aria-label="Filter supporting verse type">
+                <button type="button" class="pill-btn" data-st-channel="all" aria-pressed="true">All Supporting</button>
+                <button type="button" class="pill-btn" data-st-channel="input" aria-pressed="false">Input Roots</button>
+                <button type="button" class="pill-btn" data-st-channel="bridge" aria-pressed="false">Hidden Bridge</button>
+                <button type="button" class="pill-btn" data-st-channel="output" aria-pressed="false">Output Echoes</button>
+                <button type="button" class="pill-btn" data-st-channel="inferred" aria-pressed="false">AI Discoveries (No TSK Link)</button>
+              </div>
+              <div class="filter-bar" style="margin:0" id="studio-testament-filters" role="group" aria-label="Filter by Testament">
+                <button type="button" class="pill-btn" data-st-testament="all" aria-pressed="true">OT + NT</button>
+                <button type="button" class="pill-btn" data-st-testament="OT" aria-pressed="false">Old Testament</button>
+                <button type="button" class="pill-btn" data-st-testament="NT" aria-pressed="false">New Testament</button>
+              </div>
+            </div>
+            <div class="studio-search-wrap">
+              <label for="studio-search">Search verses, books, or themes</label>
+              <input type="search" id="studio-search" class="studio-search-input" placeholder="e.g. Isaiah, comfort, humble, mercy…">
+            </div>
+          </div>
+
+          <p class="studio-status" id="studio-status" aria-live="polite">Loading 31,102-verse Bible inference graph…</p>
+          <div class="support-grid" id="studio-support-grid"></div>
+        </div>
+      </section>
 
       <!-- ==================== §1 ORIGIN STORY ==================== -->
       <section class="yp-section" id="origin">
